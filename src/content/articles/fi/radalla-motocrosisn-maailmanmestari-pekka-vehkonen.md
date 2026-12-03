@@ -33,4 +33,4 @@ Sekä myös siitä, kun ura motocross-kuljettajana on ohi ja arki ”siviilissä
 
 Kirja sopii erinomaisesti kaikille moottoriurheilusta kiinnostuneille ja varsinkin niille, jotka haluavat kurkistaa kuka ja millainen ihminen on nimeltä Pekka Vahkonen. Kirja sopii hyvin myös niille elämänkerta-kirjojen kahlaajille joita kiinnostaa ylipäätään erilaiset ihmiset ja kasvot naamioiden takana.
 
-> Kirjassa on 160 sivua, runsas kuvitus ja lopussa taulukot suomalaisten motocrossmenestyksestä. Kirjan on kustantanut Alfamer.
+> Kirjassa on 160 sivua, runsas kuvitus ja lopussa taulukot suomalaisten motocrossmenestyksestä. [Kirjan on kustantanut Alfamer.](https://www.alfamer.fi/products/radalla-motocrossin-maailmanmestari-pekka-vehkonen?srsltid=AY6E961g6BjaGh3kUvHuGZmKUucVmlNHZLmkxRoGXY76q7JY8vW29o2M)

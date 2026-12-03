@@ -33,4 +33,4 @@ And also about when the career as a motocross rider is over and everyday life "i
 
 The book is excellently suited for anyone interested in motorsports and especially for those who want to peek into who and what kind of person Pekka Vehkonen is. The book is also well-suited for those biography readers who are generally interested in different people and the faces behind the masks.
 
-> The book has 160 pages, abundant illustrations, and tables of Finnish motocross success at the end. The book is published by Alfamer.
+> The book has 160 pages, abundant illustrations, and tables of Finnish motocross success at the end. [The book is published by Alfamer.](https://www.alfamer.fi/products/radalla-motocrossin-maailmanmestari-pekka-vehkonen?srsltid=AY6E961g6BjaGh3kUvHuGZmKUucVmlNHZLmkxRoGXY76q7JY8vW29o2M)
