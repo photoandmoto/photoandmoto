@@ -26,6 +26,7 @@ Miten saavutetaan motocrossin maailmanmestaruus, mitä se vaatii ja mikä on sen
 
 > Nita Korhosen kirjoittamassa Radalla motocrossin maailmanmestari Pekka Vehkonen-kirjassa päästään lähelle sitä kuka ja mikä mies on Pekka Vehkonen, motocrossin maailmanmestari.
 
+![Pekka Vehkonen  Mäntyharjun  SM 250 kisassa 1989](/images/Pekka%20Vehkonen.jpg "Pekka Vehkonen  Mäntyharjun  SM 250 kisassa 1989")
 
 Kirja sisältää herkullisia tarinoita kustkin Pekka Vehkosen elämänvaiheesta; nuoruudesta ennen varsinaista motocrossuraa, uran huippuhetket, loukkantumiset ja niistä paluu starttipuomin taakse. Esimerkkinä vaikkapa se kuinka Vehkonen loukkaantuu USA:n MM-osakilpailussa erittäin vakavasti ja saa kaikenlisäksi silloisen 200 000 markan laskun kipujen kaupanpäälliseksi.
 Sekä myös siitä, kun ura motocross-kuljettajana on ohi ja arki ”siviilissä” alkaa ja elämä ilman kisa-aikatauluja. Harvalla huippu-urheilijalla paluu uran jälkeiseen tavalliseen elämään sujuu aivan mutkitta. Niin kävi myös Pekka Vehkoselle.
