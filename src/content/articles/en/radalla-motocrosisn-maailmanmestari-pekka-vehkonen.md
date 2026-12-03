@@ -26,6 +26,7 @@ How is a motocross world championship achieved, what does it demand, and what is
 
 > In the book _Radalla motocrossin maailmanmestari Pekka Vehkonen_, written by Nita Korhonen, we get close to who and what kind of man Pekka Vehkonen, the motocross world champion, is.
 
+![Pekka Vehkonen at the 1989 Mäntyharju Finnish Championship 250cc race.](/images/Pekka%20Vehkonen.jpg "Pekka Vehkonen at the 1989 Mäntyharju Finnish Championship 250cc race.")
 
 The book contains delicious stories from each phase of Pekka Vehkonen's life; his youth before his actual motocross career, the peak moments of his career, injuries, and the return from them behind the starting gate. For example, how Vehkonen is very seriously injured at the US World Championship round and, on top of everything else, gets a bill of 200,000 marks as a bonus for the pain.
 And also about when the career as a motocross rider is over and everyday life "in civvies" begins and life without race schedules. For few top athletes does the return to ordinary life after their career go completely without a hitch. That is also what happened to Pekka Vehkonen.
