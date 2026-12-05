@@ -63,6 +63,44 @@ Sen vieressä Motul-sininen vuoden 1979 MBA 125 osoittaa, miten pienistä kilpap
 
 Sitten tulee suosikkikummajaisemme – sama pyörä, joka komeilee jutun alussa: Beeline Yamaha 97cc Sprinter, kirkkaankeltainen brittiläinen kiihdytyspyörä täynnä "Duckhams"-tarroja, rakennettu pienen moottorin ja erittäin pitkän rungon ympärille. Se näyttää sarjakuvalta, ja se rakennettiin vain yhtä tarkoitusta varten: taittamaan lyhyt matka niin nopeasti sarjassaan kuin inhimillisesti mahdollista.
 
-**[#7, MSM V-twin speedway bike]**
+![Maailman ainoa MSM V-twin -moottori vuodelta 1967 – varastettu, kadonnut ja lopulta löydetty.](/images/Spewa.jpg "Maailman ainoa MSM V-twin -moottori vuodelta 1967 – varastettu, kadonnut ja lopulta löydetty.")
 
 Älä myöskään kävele speedway-pyörän ohi. Paljas runko, vaaleanruskea satula, kapeat renkaat eikä mainitsemisen arvoisia jarruja – ja sen sydämenä yksi rakennuksen harvinaisimmista moottoreista: MSM V-twin. Niitä valmistui vain yksi, vuonna 1967, ja sen tekivät australialainen isä ja poika, Clarry ja Allan Meirs. He kilpailivat myös yhdessä sivuvaunuspeedwayssa, Clarry ajajana ja Allan sivuvaunussa. Sitten tarina saa käänteen. Pian sen jälkeen moottori varastettiin, ja se katosi vuosikymmeniksi, kunnes putkahti esiin paikasta, josta kukaan ei osannut odottaa. Kun moottori löytyi, sen ostanut rakentaja Tilbury jäljitti yhä elossa olevan Allan Meirsin Australiasta, ja moottorinrakentaja Bill Combs entisöi sen alkuperäiseen asuunsa. Nykyään se asuu aivan Dallasin ulkopuolella, 1000cc V-twin, joka on rakennettu liukumaan sivuluisussa ovaaliradoilla. Pelkkä sen katsominen saa kämmenet hikoamaan.
+
+### Heikki Mikkolaa ei pääse pakoon edes Texasiin
+
+![Heikki Mikkolan vuoden 1974 maailmanmestaruus-Husqvarnan replika.](/images/Mikkola%20replica%201974.jpg "Heikki Mikkolan vuoden 1974 maailmanmestaruus-Husqvarnan replika.")
+
+Ja sitten, motocross-rivistöstä, löysimme tutut kasvot. Tai no, tutun pyörän. Suomalaiselle mikään matka missä päin maailmaa tahansa ei ole täydellinen ilman törmäämistä Heikki Mikkolaan, eikä Texas ole poikkeus.
+
+Siinä se seisoi: vuoden 1974 Husqvarna CR400, replika Mikkolan maailmanmestaruuspyörästä. Sinä vuonna Mikkola voitti ensimmäisen 500cc motocrossin maailmanmestaruutensa Husqvarnalla päihittäen hallitsevan mestarin Roger De Costerin yhdessä lajin historian tiukimmista mestaruustaisteluista. Mestaruus ratkesi vasta kauden viimeisessä Grand Prix'ssä.
+
+Hän ei pysähtynyt siihen. Mikkola voitti vielä 250cc-mestaruuden Husqvarnalla vuonna 1976 ja sitten 500cc-kruunun Yamahalla vuosina 1977 ja 1978, mikä teki hänestä nelinkertaisen maailmanmestarin. Hän oli myös ensimmäinen ajaja koskaan, joka voitti sekä 500cc- että 250cc-luokan motocrossin maailmanmestaruuden.
+
+Museo esittelee pyörän peilin päällä, joten näet jokaisen pinnan, jokaisen hitsaussauman ja alapuolen, jota useimmat eivät koskaan huomaa.
+
+![Motocross-klassikoita rivissä: 1974 Husqvarna CR400, 1974 Maico 450, noin vuoden 1975 Bultaco Pursang ja noin vuoden 1965 Greeves Challenger](/images/crosseja.jpg "Motocross-klassikoita rivissä: 1974 Husqvarna CR400, 1974 Maico 450, noin vuoden 1975 Bultaco Pursang ja noin vuoden 1965 Greeves Challenger")
+
+Rivistön takana varhaiset moottoripyörät riippuvat seinällä maalattujen varjojensa yläpuolella, aivan kuin vanhat koneet tarkkailisivat uutta sukupolvea. Tuhansien kilometrien päässä Mikkelistä pieni pala suomalaista motocross-historiaa seisoo ylpeänä Texasissa. Tietenkin seisoo. Heikki Mikkolaa ei pääse pakoon.
+
+### Kunnianosoitus sille, mistä kaikki alkoi
+
+**[#2, Mister Fahrenheit side view]**
+
+Sivuvaunualkovi on kunnianosoitus kolmipyöräisille, ja se sijaitsee Kilparadan ja Custom-pajan (The Custom Shop) välissä. Se saattaa olla rakennuksen hurmaavin huone. Tähtenä on "Mister Fahrenheit", jonka Craig Rodsmith rakensi yhdessä Bobby Haasin kanssa: kiillotetusta alumiinista tehty, limenvihreillä yksityiskohdilla ja Moto Guzzin moottorilla varustettu, nopeusennätyksiä varten rakennettu sivuvaunupyörä Bonnevillen suola-aavikoille. Siitä kertovan dokumentin juliste riippuu seinällä aivan sen takana **[#1]**.
+
+**[#19, Jim Gee Triumph sidecar]**
+
+Sitten on noin vuoden 1970 kaksimoottorinen Jim Gee Triumph -kilpasivuvaunu: kaksi Triumph-moottoria, numero 80 ja tasainen alusta, jolla matkustaja roikkui henkensä edestä. Kun sitä katsoo tarpeeksi kauan, alkaa ihailla matkustajia jopa enemmän kuin kuljettajia.
+
+Koska Bobbyn koko seikkailu alkoi Ural-sivuvaunupyörällä, tuntuu oikealta, että nämä koneet saavat oman huoneensa.
+
+### Custom-paja: museon sydän
+
+**[#4, Harley-based scrambler custom]**
+
+Tämä on päänumero. Custom-paja saa epätavallisen suuren osan lattiapinta-alasta, ja museo kohtelee uniikkeja rakennelmia moottoripyörämuotoilun ja -tekniikan huippukohtana. Noin 60 custom-pyörää tulee huippurakentajilta ympäri maailmaa, mukaan lukien Craig Rodsmith, Max Hazan ja Cristian Sosa. Tämä ei ole maailman suurin moottoripyörämuseo, mutta sillä on suurin custom-pyörien kokoelma.
+
+Läheltä katsottuna se tuntuu veistosgallerialta. Hazanin "Supercharged KTM" näyttää enemmän korulta kuin koneelta. Rodsmithin pikkuruinen "Corps Léger" todistaa, ettei pyörä tarvitse kokoa ollakseen vaikuttava. Walt Sieglin "Bedeveled" ja Cristian Sosan "Tochtli" vetävät puoleensa tutkimaan jokaista hitsaussaumaa. Rakennuksen uusin teos on Dirk Oehlerkingin "Hommage" vuodelta 2022. Stacey on kertonut sen olleen Dirkille tunteikas projekti.
+
+**[#9, three bikes lit like a stage]**
