@@ -9,7 +9,7 @@ tags:
   - motocross world champion
   - Pekka Vehkonen
 featured_image: /images/radalla-motocrosisn-maailmanmestari-pekka-vehkonen-radalla-motocrossin-maailmanmestari-pekka-vehkonen.jpg
-featured_image_focus: center
+featured_image_focus: top
 card_image: null
 card_image_focus: center
 show_hero: true

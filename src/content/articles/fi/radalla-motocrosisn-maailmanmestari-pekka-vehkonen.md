@@ -1,5 +1,5 @@
 ---
-title: Radalla Motocrosisn maailmanmestari Pekka Vehkonen
+title: Radalla Motocrossin maailmanmestari Pekka Vehkonen
 subtitle: Motocross on yksi vaativimmista urheilulajeista. Miten saavutetaan motocrossin maailmanmestaruus, mitä se vaatii ja mikä on sen hinta?
 author: Photo & Moto
 date: 2026-12-02
@@ -9,7 +9,7 @@ tags:
   - motocrossin maialmanmestari
   - Pekka Vehkonen
 featured_image: /images/radalla-motocrosisn-maailmanmestari-pekka-vehkonen-radalla-motocrossin-maailmanmestari-pekka-vehkonen.jpg
-featured_image_focus: center
+featured_image_focus: top
 card_image: null
 card_image_focus: center
 show_hero: true
