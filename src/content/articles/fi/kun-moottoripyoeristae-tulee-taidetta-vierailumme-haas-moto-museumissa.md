@@ -1,5 +1,5 @@
 ---
-title: 'Kun moottoripyöristä tulee taidetta: vierailumme Haas Moto Museumissa'
+title: Kun moottoripyöristä tulee taidetta. Vierailumme Haas Moto Museumissa
 subtitle: Bobby Haas ei halunnut rakentaa maailman suurinta moottoripyörämuseota. Hän halusi rakentaa parhaan. Aivan Dallasin pohjoispuolella hänen kokoelmansa harvinaisia kilpapyöriä, sivuvaunuja ja käsintehtyjä custom-pyöriä todistaa, että hän pääsi huomattavan lähelle. Kävimme katsomassa sen itse, ja ajattelemme sitä edelleen.
 author: Photo & Moto
 date: 2026-12-05
@@ -17,7 +17,7 @@ seo_description: 'Kun moottoripyöristä tulee taidetta: vierailumme Haas Moto M
 sources: 'Teksti ja Kuvat: Photo&Moto'
 ---
 
-Ollaan rehellisiä: "moottoripyörämuseo" kuulostaa pölyiseltä hallilta, joka on täynnä vanhoja pyöriä ja haalistuvia kylttejä. Suunnilleen sitä odotimme, kun kaarroimme osoitteeseen 4301 N. Beltwood Parkway Farmers Branchissa, aivan Dallasin pohjoispuolella. Sitten astuimme sisään, ja noin kymmenessä sekunnissa hiljenimme. Sellaiseen hiljaisuuteen, joka vallitsee taidegalleriassa, paitsi että tässä taiteessa on kaasuttimet.
+Ollaan rehellisiä: "moottoripyörämuseo" kuulostaa pölyiseltä hallilta, joka on täynnä vanhoja pyöriä ja haalistuvia kylttejä. Suunnilleen sitä odotimme, kun kaarroimme osoitteeseen [4301 N. Beltwood Parkway Farmers Branchissa](https://maps.app.goo.gl/fCdt5dBsL9G6bTZj7), aivan Dallasin pohjoispuolella. Sitten astuimme sisään, ja noin kymmenessä sekunnissa hiljenimme. Sellaiseen hiljaisuuteen, joka vallitsee taidegalleriassa, paitsi että tässä taiteessa on kaasuttimet.
 
 ### Mies, joka aloitti yhä uudelleen alusta
 
@@ -101,8 +101,32 @@ Koska Bobbyn koko seikkailu alkoi Ural-sivuvaunupyörällä, tuntuu oikealta, et
 
 ![Harley-Davidson scrambler-asussa – yksi Custom-pajan uniikeista rakennelmista.](/images/custom%20harley%201.jpg "Harley-Davidson scrambler-asussa – yksi Custom-pajan uniikeista rakennelmista.")
 
-Tämä on päänumero. Custom-paja saa epätavallisen suuren osan lattiapinta-alasta, ja museo kohtelee uniikkeja rakennelmia moottoripyörämuotoilun ja -tekniikan huippukohtana. Noin 60 custom-pyörää tulee huippurakentajilta ympäri maailmaa, mukaan lukien Craig Rodsmith, Max Hazan ja Cristian Sosa. Tämä ei ole maailman suurin moottoripyörämuseo, mutta sillä on suurin custom-pyörien kokoelma.
+Tämä on päänumero. Custom-paja saa epätavallisen suuren osan lattiapinta-alasta, ja museo kohtelee uniikkeja rakennelmia moottoripyörämuotoilun ja -tekniikan huippukohtana. Noin 60 custom-pyörää tulee huippurakentajilta ympäri maailmaa, mukaan lukien Craig Rodsmith, Max Hazan ja Cristian Sosa. Tämä ei ole maailman suurin moottoripyörämuseo, mutta sillä on suuri custom-pyörien kokoelma.
 
 Läheltä katsottuna se tuntuu veistosgallerialta. Hazanin "Supercharged KTM" näyttää enemmän korulta kuin koneelta. Rodsmithin pikkuruinen "Corps Léger" todistaa, ettei pyörä tarvitse kokoa ollakseen vaikuttava. Walt Sieglin "Bedeveled" ja Cristian Sosan "Tochtli" vetävät puoleensa tutkimaan jokaista hitsaussaumaa. Rakennuksen uusin teos on Dirk Oehlerkingin "Hommage" vuodelta 2022. Stacey on kertonut sen olleen Dirkille tunteikas projekti.
 
+### Taide, joka iskee takaisin
+
+Sitten tulee hetki, joka pysäyttää jokaisen kesken askeleen. "Through the Wall" on luonnollisen kokoinen installaatio, jossa moottoripyörät näyttävät juuri rysähtäneen läpi betonista, lasista ja kipsistä. Se on puhdasta teatteria, ja se tiivistää Haasin: puoliksi museo, puoliksi taidegalleria, ripauksella hulluutta.
+
+Älä jätä väliin myöskään maalauksia. Museossa on maailman suurin näyttely Makoto Endon töitä – hän maalaa moottoripyörämuotokuvia syömäpuikoilla. Kyllä, syömäpuikoilla. Jotenkin ne vangitsevat vauhdin paremmin kuin useimmat valokuvat.
+
 !["Through the Wall" – kun moottoripyörä ei jää odottamaan, että ovi avataan.](/images/seinan%20lapi.jpg "\"Through the Wall\" – kun moottoripyörä ei jää odottamaan, että ovi avataan.")
+
+### Studio todistaa, että paikka elää yhä
+
+Tämä erottaa Haasin todella "katso, älä koske" -museoista. Lasiseinäinen työpaja antaa sinun seurata rakentajien työtä livenä – museo kutsuu sitä "akvaariomaiseksi" – ja tiettyinä päivinä opastetut kierrokset vievät vierailijat lasin taakse. Sisällä työskentelevät mestarirakentaja Craig Rodsmith ja pääinsinööri Chris "Sparky" Williamson.
+
+Pyörä osina työpöydällä, muutaman metrin päässä valmiista mestariteoksista, muistuttaa siitä, että joku teki jokaisen näistä käsin. Ja jos et pääse Dallasiin, Sparkyn "Startups with Sparky" -videot löytyvät museon [YouTube-kanavalta.](https://www.youtube.com/channel/UCBMjUBTJlYWDTegOE8iXyaA)
+
+### Arviomme
+
+Museo kutsuu itseään eläväksi kulttuuritilaksi, joka kunnioittaa moottoripyörien taiteellisuutta sekä ihmisiä, jotka rakentavat, ajavat ja säilyttävät niitä. Yhden siellä vietetyn päivän jälkeen olemme samaa mieltä. Haasissa ei oikeastaan ole kyse moottoripyöristä. Kyse on miehestä, joka aloitti yhä uudelleen alusta, rakentajista, joita hän tuki, mestareista, joiden koneet elävät täällä edelleen, sekä tiimistä, joka kieltäytyi antamasta kaiken tämän hiipua pois.
+
+![Juttelimme hyvän tovin osaavan ja erittäin vieraanvaraisen henkilökunnan kanssa.](/images/welcome.jpg "Juttelimme hyvän tovin osaavan ja erittäin vieraanvaraisen henkilökunnan kanssa.")
+
+Jos olet missään Dallasin lähellä, mene. Se on avoinna torstaista sunnuntaihin klo 10–17. Varaa itsellesi muutama tunti, pidä silmällä "Haas After Dark" -iltaa ja selaile "The Motorcycle" -kirjaa museokaupassa ennen lähtöäsi.
+
+Saimme mahtumaan tähän juttuun vain kourallisen kuvistamme. Jos haluat nähdä lisää – Kawasaki H1R:stä Mister Fahrenheitiin ja tietenkin Heikki Mikkolan Husqvarnaan – selaa koko vierailumme kuva-albumia täällä: **[Haas Moto Museum – kuva-albumi](https://photos.app.goo.gl/tfHdCaPMyjMGdEkt5)**
+
+Me palaamme vielä. Todennäköisesti nopeammin kuin kehtaamme myöntää.
