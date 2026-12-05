@@ -14,6 +14,7 @@
  */
 import { getCollection } from 'astro:content';
 import fs from 'fs';
+import { COUNTRIES, flagSrc } from '../data/countries';
 
 interface Props { lang: 'fi' | 'en' }
 const { lang } = Astro.props;
@@ -73,7 +74,7 @@ const brief = (await getCollection('pikauutiset', (e) =>
 // Under the In Brief box: the next 3 races if the calendar has any (built at
 // deploy time, like UpcomingRaces), otherwise a Tunnista kuva teaser so the
 // column never ends half-way down the lead story in the off-season.
-let races: { day: number; mon: string; title: string; location: string }[] = [];
+let races: { day: number; mon: string; title: string; location: string; flag: string | null; country: string }[] = [];
 try {
   const MON = isFi
     ? ['TAM','HEL','MAA','HUH','TOU','KES','HEI','ELO','SYY','LOK','MAR','JOU']
@@ -84,7 +85,7 @@ try {
     .filter((e: any) => e.date >= today)
     .sort((a: any, b: any) => a.date.localeCompare(b.date))
     .slice(0, 3)
-    .map((e: any) => { const d = new Date(e.date); return { day: d.getDate(), mon: MON[d.getMonth()], title: e.title, location: e.location }; });
+    .map((e: any) => { const d = new Date(e.date); const f = flagSrc(e.country); return { day: d.getDate(), mon: MON[d.getMonth()], title: e.title, location: e.location, flag: f, country: f ? COUNTRIES[e.country.toLowerCase()][lang] : '' }; });
 } catch { races = []; }
 ---
 
@@ -149,7 +150,7 @@ try {
               {races.map((r) => (
                 <li class="nf-races__item">
                   <span class="nf-races__date"><b>{r.day}</b>{r.mon}</span>
-                  <span><span class="nf-races__title">{r.title}</span>{r.location && <span class="nf-races__loc">{r.location}</span>}</span>
+                  <span><span class="nf-races__title">{r.title}</span>{(r.location || r.flag) && <span class="nf-races__loc">{r.flag && <img class="nf-flag" src={r.flag} width="16" height="12" alt={r.country} title={r.country} />}{r.location}</span>}</span>
                 </li>
               ))}
             </ul>
@@ -310,6 +311,7 @@ try {
   .nf-races__date b { display: block; font-size: 1.3rem; font-weight: 900; color: #141414; line-height: 1; }
   .nf-races__title { display: block; font-weight: 800; text-transform: uppercase; }
   .nf-races__loc { display: block; color: #6B6B6B; }
+  .nf-flag { display: inline-block; width: 16px; height: 12px; margin-right: 6px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); }
   .nf .nf-id {
     display: block; border: 3px solid var(--brand-primary); padding: var(--space-3);
     color: #141414; transition: background var(--transition-fast);

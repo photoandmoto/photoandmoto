@@ -1,5 +1,6 @@
 ---
 import fs from 'fs';
+import { COUNTRIES, flagSrc } from '../data/countries';
 
 interface Props {
   lang?: 'fi' | 'en';
@@ -11,6 +12,7 @@ interface CalendarEvent {
   location: string;
   description?: string;
   category: string;
+  country?: string;
 }
 
 const { lang = 'fi' } = Astro.props;
@@ -52,6 +54,9 @@ const CAT_COLORS: Record<string, string> = {
   Motocross: '#D4537E',
   Enduro: '#7F77DD',
   Trial: '#639922',
+  Speedway: '#8B5E3C',
+  Supermoto: '#00838F',
+  Ratakilpailu: '#3949AB',
   Muu: '#888',
 };
 ---
@@ -76,7 +81,12 @@ const CAT_COLORS: Record<string, string> = {
               <div class="upcoming-info">
                 <span class="upcoming-cat" style={`background:${catColor}`}>{e.category}</span>
                 <div class="upcoming-race-title">{e.title}</div>
-                {e.location && <div class="upcoming-loc">{e.location}</div>}
+                {(e.location || flagSrc(e.country)) && (
+                  <div class="upcoming-loc">
+                    {flagSrc(e.country) && <img class="race-flag" src={flagSrc(e.country)} width="16" height="12" alt={COUNTRIES[e.country!.toLowerCase()][lang]} title={COUNTRIES[e.country!.toLowerCase()][lang]} />}
+                    {e.location}
+                  </div>
+                )}
               </div>
             </a>
           );
@@ -87,6 +97,7 @@ const CAT_COLORS: Record<string, string> = {
 )}
 
 <style>
+  .race-flag { display: inline-block; width: 16px; height: 12px; margin-right: 6px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); }
   /* Background and padding come from the landing pages' section rhythm. */
 
   .upcoming-header {
