@@ -108,6 +108,11 @@ try {
           <span class="nf-meta">{lead.date}</span>
         </article>
 
+        {/* Right-hand block: article stack + In Brief/races side by side, and
+            the Tunnista kuva box under both. The box lives INSIDE this block,
+            so it always sits on the right, under those two columns. */}
+        <div class="nf-right">
+        <div class="nf-right__cols">
         {secondary.length > 0 && (
           <div class="nf-stack">
             {secondary.map((a, i) => (
@@ -143,7 +148,7 @@ try {
           </aside>
         )}
 
-        {races.length > 0 ? (
+        {races.length > 0 && (
           <section class="nf-races" aria-labelledby={`nf-races-h-${lang}`}>
             <h3 class="nf-side__h" id={`nf-races-h-${lang}`}>{s.races}</h3>
             <ul class="nf-races__list">
@@ -156,13 +161,17 @@ try {
             </ul>
             <a href="/fi/kalenteri" class="nf-side__link">{s.racesAll}</a>
           </section>
-        ) : (
-          <a href={s.idHref} class="nf-id">
-            <span class="nf-side__h">{s.idH}</span>
-            <span class="nf-id__p">{s.idP}</span>
-            <span class="nf-side__link">{s.idCta}</span>
-          </a>
         )}
+        </div>
+
+        </div>
+
+        {/* Tunnista kuva shortcut: always shown. */}
+        <a href={s.idHref} class="nf-id">
+          <span class="nf-id__h">{s.idH}</span>
+          <span class="nf-id__p">{s.idP}</span>
+          <span class="nf-id__cta">{s.idCta}</span>
+        </a>
         </div>
       </div>
     </div>
@@ -202,9 +211,17 @@ try {
   .nf a { color: inherit; text-decoration: none; }
   .nf-row a { color: inherit; text-decoration: none; }
 
+  /* Lead story | right-hand block (stack + side columns, Tunnista box below). */
   .nf-grid {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.9fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .nf-right { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  .nf-right__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     gap: var(--space-4);
     align-items: start;
   }
@@ -313,11 +330,21 @@ try {
   .nf-races__loc { display: block; color: #6B6B6B; }
   .nf-flag { display: inline-block; width: 16px; height: 12px; margin-right: 6px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); }
   .nf .nf-id {
-    display: block; border: 3px solid var(--brand-primary); padding: var(--space-3);
-    color: #141414; transition: background var(--transition-fast);
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--space-3);
+    border: 3px solid var(--brand-primary);
+    padding: var(--space-2) var(--space-3); color: #141414;
+    transition: background var(--transition-fast);
   }
   .nf .nf-id:hover { background: #FFF5E6; }
-  .nf-id__p { display: block; font-size: 0.9rem; line-height: 1.45; color: #3d3d3d; margin-bottom: 12px; }
+  .nf-id__h {
+    flex: none; font-family: var(--font-headline); font-size: 0.95rem; font-weight: 900;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .nf-id__p { flex: 1 1 240px; font-size: 0.95rem; line-height: 1.45; color: #3d3d3d; }
+  .nf-id__cta {
+    flex: none; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; color: #A85D00;
+  }
 
   /* Aikakone row */
   .nf-head {
@@ -348,13 +375,11 @@ try {
   }
 
   @media (max-width: 1100px) {
-    .nf-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-    .nf-side { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .nf-grid { grid-template-columns: minmax(0, 1fr); }
     .nf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
-    .nf-grid { grid-template-columns: minmax(0, 1fr); }
-    .nf-side { grid-template-columns: minmax(0, 1fr); }
+    .nf-right__cols { grid-template-columns: minmax(0, 1fr); }
     .nf-stack { border-left: 0; padding-left: 0; border-top: 1px solid #E5E5E5; padding-top: var(--space-3); }
   }
   @media (max-width: 480px) {
