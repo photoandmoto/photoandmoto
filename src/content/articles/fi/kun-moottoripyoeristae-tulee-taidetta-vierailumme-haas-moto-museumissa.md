@@ -43,32 +43,26 @@ Staceyn sanoin: "Bobby on edelleen johtotähtemme."
 
 ### Kilparata on siellä, missä ääni kovenee
 
-**[#28, Kawasaki H1R side view]**
+![Kawasaki H1R 500 kolmesylinterisen kaksitahtipyörä vuodelta 1970](/images/PXL_20261205_171852300.MP.jpg "Kawasaki H1R 500 kolmesylinterisen kaksitahtipyörä vuodelta 1970")
 
-Seuraavaksi adrenaliinia. Kilparata on paikka, jossa museo lakkaa olemasta kohtelias.
+Seuraavaksi adrenaliinia. Kilparata on paikka, jossa kuski lakkaa olemasta liian kohtelias.
 
-Ensimmäinen pyörä, joka nappasi huomiomme, oli limenvihreä vuoden 1970 Kawasaki H1R 500, jota koristaa Kawasakin kilpahistorian kuuluisin numero: 17. Se numero kuului kanadalaislegendalle Yvon Duhamelille, ja hänen nimensä on aivan siinä katteessa. Kawasaki palkkasi hänet vuonna 1971 kesyttämään H1R:n, äkkipikaisen 500cc kolmesylinterisen kaksitahtipyörän, joka useimmiten heitti hänet selästään. Hän kesytti sen silti. 5. syyskuuta 1971 Talladegassa Duhamel toi Kawasakille sen ensimmäisen kansallisen AMA-voiton H1R:llä. Katteen toisella puolella **[#30]** on nimi Miguel, hänen poikansa, josta kasvoi mestari itsekin. Kun kävelee etupuolelle **[#29]**, pyörä on tuskin numerokilpeään leveämpi – pelkkää katetta ja asennetta.
+Ensimmäinen pyörä, joka nappasi huomiomme, oli limenvihreä vuoden 1970 Kawasaki H1R 500, jota koristaa Kawasakin kilpahistorian kuuluisin numero: 17. Se numero kuului kanadalaislegendalle Yvon Duhamelille, ja hänen nimensä on aivan siinä katteessa. Kawasaki palkkasi hänet vuonna 1971 kesyttämään H1R:n, äkkipikaisen 500cc kolmesylinterisen kaksitahtipyörän, joka useimmiten heitti hänet selästään. 
 
-Muutaman askeleen päässä tunnelma vaihtuu räväkästä kauniiksi. Punainen Moto Morini 250 noin vuodelta 1959 **[#26]** kantaa numeroaan 47 kuin korua. Se on italialaista muotoilua parhaimmillaan – jopa polttoainesäiliö näyttää pikemminkin veistetyltä kuin tehdyltä. Sen vieressä Motul-sininen vuoden 1979 MBA 125 **[#27]** osoittaa, miten pienistä kilpapyöristä oli tullut vakavasti otettavia aseita 1970-luvun loppuun mennessä.
+Hän kesytti sen silti. 5. syyskuuta 1971 Talladegassa Duhamel toi Kawasakille sen ensimmäisen kansallisen AMA-voiton H1R:llä. Katteen toisella puolella on nimi Miguel, hänen poikansa, josta kasvoi mestari itsekin.
 
-Sitten tulee suosikkikummajaisemme: Beeline Yamaha 97cc Sprinter, kirkkaankeltainen brittiläinen kiihdytyspyörä täynnä "Duckhams"-tarroja, rakennettu pienen moottorin ja erittäin pitkän rungon ympärille. Se näyttää sarjakuvalta, ja se rakennettiin vain yhtä tarkoitusta varten: taittamaan lyhyt matka niin nopeasti kuin inhimillisesti mahdollistaKilparata (The Race Track): missä ääni kovenee
+![Kun kävelee etupuolelle, pyörä on tuskin numerokilpeään leveämpi – pelkkää katetta ja asennetta.](/images/PXL_20261205_171859821.MP.jpg "Kun kävelee etupuolelle, pyörä on tuskin numerokilpeään leveämpi – pelkkää katetta ja asennetta.")
 
-**[#28, Kawasaki H1R side view]**
+Muutaman askeleen päässä tunnelma vaihtuu räväkästä kauniiksi. Punainen Moto Morini 250 noin vuodelta 1959 kantaa numeroaan 47 kuin korua. Se on italialaista muotoilua parhaimmillaan – jopa polttoainesäiliö näyttää pikemminkin huolella veistetyltä kuin väkisin tehdyltä.
 
-Seuraavaksi adrenaliinia. Kilparata on paikka, jossa museo lakkaa olemasta kohtelias.
+![Moto Morini 250 noin vuodelta 1959. Italialaista eleganssia, jossa jopa polttoainesäiliö on kuin veistos.](/images/Moto%20morini.jpg "Moto Morini 250 noin vuodelta 1959. Italialaista eleganssia, jossa jopa polttoainesäiliö on kuin veistos.")
 
-Ensimmäinen pyörä, joka nappasi huomiomme, oli limenvihreä vuoden 1970 Kawasaki H1R 500, jota koristaa Kawasakin kilpahistorian kuuluisin numero: 17. Se numero kuului kanadalaislegendalle Yvon Duhamelille, ja hänen nimensä on aivan siinä katteessa. Kawasaki palkkasi hänet vuonna 1971 kesyttämään H1R:n, äkkipikaisen 500cc kolmesylinterisen kaksitahtipyörän, joka useimmiten heitti hänet selästään. Hän kesytti sen silti. 5. syyskuuta 1971 Talladegassa Duhamel toi Kawasakille sen ensimmäisen kansallisen AMA-voiton H1R:llä. Katteen toisella puolella **[#30]** on nimi Miguel, hänen poikansa, josta kasvoi mestari itsekin. Kun kävelee etupuolelle **[#29]**, pyörä on tuskin numerokilpeään leveämpi – pelkkää katetta ja asennetta.
+Sen vieressä Motul-sininen vuoden 1979 MBA 125 osoittaa, miten pienistä kilpapyöristä oli tullut vakavasti otettavia aseita 1970-luvun loppuun mennessä.
 
-Muutaman askeleen päässä tunnelma vaihtuu räväkästä kauniiksi. Punainen Moto Morini 250 noin vuodelta 1959 **[#26]** kantaa numeroaan 47 kuin korua. Se on italialaista muotoilua parhaimmillaan – jopa polttoainesäiliö näyttää pikemminkin veistetyltä kuin tehdyltä. Sen vieressä Motul-sininen vuoden 1979 MBA 125 **[#27]** osoittaa, miten pienistä kilpapyöristä oli tullut vakavasti otettavia aseita 1970-luvun loppuun mennessä.
+![Motul-sininen MBA 125 vuodelta 1979 rakennettu voittamaan.](/images/Motul%20MBA.jpg "Motul-sininen MBA 125 vuodelta 1979 rakennettu voittamaan.")
 
-Sitten tulee suosikkikummajaisemme: Beeline Yamaha 97cc Sprinter, kirkkaankeltainen brittiläinen kiihdytyspyörä täynnä "Duckhams"-tarroja, rakennettu pienen moottorin ja erittäin pitkän rungon ympärille. Se näyttää sarjakuvalta, ja se rakennettiin vain yhtä tarkoitusta varten: taittamaan lyhyt matka niin nopeasti kuin inhimillisesti mahdollistamissä ääni kovenee
+Sitten tulee suosikkikummajaisemme – sama pyörä, joka komeilee jutun alussa: Beeline Yamaha 97cc Sprinter, kirkkaankeltainen brittiläinen kiihdytyspyörä täynnä "Duckhams"-tarroja, rakennettu pienen moottorin ja erittäin pitkän rungon ympärille. Se näyttää sarjakuvalta, ja se rakennettiin vain yhtä tarkoitusta varten: taittamaan lyhyt matka niin nopeasti sarjassaan kuin inhimillisesti mahdollista.
 
-**[#28, Kawasaki H1R side view]**
+**[#7, MSM V-twin speedway bike]**
 
-Seuraavaksi adrenaliinia. Kilparata on paikka, jossa museo lakkaa olemasta kohtelias.
-
-Ensimmäinen pyörä, joka nappasi huomiomme, oli limenvihreä vuoden 1970 Kawasaki H1R 500, jota koristaa Kawasakin kilpahistorian kuuluisin numero: 17. Se numero kuului kanadalaislegendalle Yvon Duhamelille, ja hänen nimensä on aivan siinä katteessa. Kawasaki palkkasi hänet vuonna 1971 kesyttämään H1R:n, äkkipikaisen 500cc kolmesylinterisen kaksitahtipyörän, joka useimmiten heitti hänet selästään. Hän kesytti sen silti. 5. syyskuuta 1971 Talladegassa Duhamel toi Kawasakille sen ensimmäisen kansallisen AMA-voiton H1R:llä. Katteen toisella puolella **[#30]** on nimi Miguel, hänen poikansa, josta kasvoi mestari itsekin. Kun kävelee etupuolelle **[#29]**, pyörä on tuskin numerokilpeään leveämpi – pelkkää katetta ja asennetta.
-
-Muutaman askeleen päässä tunnelma vaihtuu räväkästä kauniiksi. Punainen Moto Morini 250 noin vuodelta 1959 **[#26]** kantaa numeroaan 47 kuin korua. Se on italialaista muotoilua parhaimmillaan – jopa polttoainesäiliö näyttää pikemminkin veistetyltä kuin tehdyltä. Sen vieressä Motul-sininen vuoden 1979 MBA 125 **[#27]** osoittaa, miten pienistä kilpapyöristä oli tullut vakavasti otettavia aseita 1970-luvun loppuun mennessä.
-
-Sitten tulee suosikkikummajaisemme: Beeline Yamaha 97cc Sprinter, kirkkaankeltainen brittiläinen kiihdytyspyörä täynnä "Duckhams"-tarroja, rakennettu pienen moottorin ja erittäin pitkän rungon ympärille. Se näyttää sarjakuvalta, ja se rakennettiin vain yhtä tarkoitusta varten: taittamaan lyhyt matka niin nopeasti kuin inhimillisesti mahdollista
+Älä myöskään kävele speedway-pyörän ohi. Paljas runko, vaaleanruskea satula, kapeat renkaat eikä mainitsemisen arvoisia jarruja – ja sen sydämenä yksi rakennuksen harvinaisimmista moottoreista: MSM V-twin. Niitä valmistui vain yksi, vuonna 1967, ja sen tekivät australialainen isä ja poika, Clarry ja Allan Meirs. He kilpailivat myös yhdessä sivuvaunuspeedwayssa, Clarry ajajana ja Allan sivuvaunussa. Sitten tarina saa käänteen. Pian sen jälkeen moottori varastettiin, ja se katosi vuosikymmeniksi, kunnes putkahti esiin paikasta, josta kukaan ei osannut odottaa. Kun moottori löytyi, sen ostanut rakentaja Tilbury jäljitti yhä elossa olevan Allan Meirsin Australiasta, ja moottorinrakentaja Bill Combs entisöi sen alkuperäiseen asuunsa. Nykyään se asuu aivan Dallasin ulkopuolella, 1000cc V-twin, joka on rakennettu liukumaan sivuluisussa ovaaliradoilla. Pelkkä sen katsominen saa kämmenet hikoamaan.
