@@ -486,7 +486,9 @@ src/
   lib/
     articleSearch.ts    Build-time keyword blob for the article-listing filter
     galleryNews.ts      "New photos" per-photo 14-day window logic for the Galleria index
-    tickerItems.ts      "Nyt luetuimmat" ticker source
+    tickerItems.ts      "Nyt luetuimmat" ticker source (8 newest articles)
+  data/
+    podcastEpisodes.ts  Podcast episode list (podcast page + homepage)
   content/
     articles/{fi,en}/   Markdown articles
     pikauutiset/{fi,en}/  AI-generated news flashes (Lyhyesti / In Brief)
@@ -506,7 +508,8 @@ src/
   scripts/
     idle-timeout.js     Idle auto-logout (30 min) for gated pages
   layouts/              BaseLayout, ArticleLayout
-  components/           Shared components
+  components/           Shared components (homepage: NewsFront, GalleryBand,
+                        UpcomingRaces, MysteryHelpBlock)
   i18n/                 UI translations
   styles/               brand.css, global.css, components.css
 astro.config.mjs
@@ -538,13 +541,11 @@ shadows) live in `src/styles/brand.css`; shared component styles in
 The header is three black bands: the logo row, the main menu bar, and the
 "NYT LUETUIMMAT / TRENDING NOW" ticker. Only the menu bar is sticky (see
 Sticky main menu below). `PHOTO & MOTO` (orange, weight 900) is the
-dominant element and grows to `2.6rem` on wide screens (≥ 1100px), held at
-`2.2rem` below that so it never crowds the desktop nav. The homepage hero band
-beneath it carries a single short tagline (`Vauhtia ja elämää linssin läpi` /
-`Speed and life through the lens`) sized and weighted to sit *under* the logo,
-not compete with it — the logo always wins the eye first. Both language
-homepages mirror this; the header is a shared component so masthead changes
-apply site-wide.
+dominant element, left-aligned, with the date/clock (`HeaderClock.astro`) on
+the right of the same row. There is no visible tagline or hero band on the
+homepages (the page `<h1>` is screen-reader only). The header is a shared
+component, so masthead changes apply site-wide. (A centred newspaper masthead
+with a tagline was tried in Dec 2026 and reverted.)
 
 ### Sticky main menu
 
@@ -612,6 +613,7 @@ Keep new layers inside these bands so overlays stack predictably:
 | Page content (local stacking, e.g. sticky table headers) | 1–10 | various |
 | MUUTA dropdown | 100 | `Header.astro` (inside the bar's stacking context) |
 | **Sticky main menu bar** | **500** | `Header.astro` `.header-nav-row` |
+| Floating podcast player | 800 | `fi/index.astro` `.pod-bar` |
 | Photo viewers / modals (Tunnista kuva, ylläpito) | 1000–2000 | `.overlay` 1000, `.kt-modal` 1500, `.photo-viewer` 2000 |
 | Cookie banner / settings | 9000+ | `CookieConsent.astro` (9000, 9500) |
 | Gallery lightbox (PhotoSwipe default) | 100000 | PhotoSwipe `.pswp` |
@@ -639,49 +641,102 @@ UI so the Lighthouse Accessibility score (currently 100) doesn't regress:
 
 ### Landing page layout
 
-Applies to both `/fi` and `/en` (`src/pages/{fi,en}/index.astro`; the rules
-are duplicated in each page's `<style>`).
+Applies to both `/fi` and `/en` (`src/pages/{fi,en}/index.astro`; the shared
+rules are duplicated in each page's `<style>`). Newspaper-style layout since
+Dec 2026. Top to bottom:
 
-- **All sections white** (`#FFFFFF`). No alternating shaded bands. Header and
-  footer stay black.
-- **Dividers:** every section after the first opens with a **1px `#E5E5E5`**
-  line **the width of the content container** (not full-bleed), drawn as
-  `main > .section ~ .section > .container::before`.
-- **Spacing:** each section has `--space-6` (**48px**) vertical padding; sections
-  after the first have no top padding, and the divider has a 48px
-  `margin-bottom`. That gives **48px above and 48px below every divider**. The
-  first section keeps 64px (`--space-8`) below the header.
-- `UpcomingRaces` and `MysteryHelpBlock` carry the `.section` class so they
-  join this rhythm. The selector uses `~`, not `+`, because `MysteryHelpBlock`
-  is followed by its inline `<script>`. When the mystery block is hidden (no
-  photos waiting), only one divider shows in its place.
-- **Calendar cards** (`UpcomingRaces.astro`): white with a 1px `#E5E5E5` border.
-- **MysteryHelpBlock** (`MysteryHelpBlock.astro`): no card, border or eyebrow
-  label. Header row like the other sections: left-aligned h2 (same style as
-  "Ota yhteyttä"), the CTA pill top-right; description and the italic
-  "no registration" line below. Thumbnails in a **full-width grid** (6 columns,
-  3 at ≤ 900px, 2 at ≤ 540px), each a link to the identify page with an
-  `aria-label` ("Auta tunnistamaan kuva N" / "Help identify photo N"). The
-  identify pages can't open a single photo, so every thumbnail goes to the
-  page top. The count ("N kuvaa odottaa tunnistamista") sits below the grid
-  as plain grey text (`#6B6B6B`).
+1. **Front grid** (`NewsFront.astro`): lead story (newest article, big image +
+   headline + subtitle) | stack of articles 2–4 | right column with the
+   **Lyhyesti / In Brief** box (5 newest pikauutiset, black) and under it
+   either the **next 3 races** from `public/data/calendar.json` or, when no
+   race is upcoming, a **"Tunnetko tämän kuvan?"** shortcut box linking to the
+   identify page. (Open decision: whether to show both in race season.)
+2. **Aikakone / Time Machine row** (`NewsFront.astro`): articles 5–8 as cards.
+   Each article appears once on the page; everything is ordered by date only.
+   Category labels: `/fi` shows the Finnish `label` from the `categories`
+   collection, `/en` the English `name`.
+3. **Tulevat kilpailut** (`UpcomingRaces.astro`): next 5 races; hides itself
+   when the calendar has none (built at deploy time).
+4. **Galleria band** (`GalleryBand.astro`): see Front-page gallery band below.
+5. **Podcast** (FI only): see Podcast row and player below.
+6. **Tunnetko näitä kuvia?** (`MysteryHelpBlock.astro`): 6 thumbnails, hides
+   itself when no photos are waiting. Independent of the calendar.
+7. **Ota yhteyttä**: three black cards.
+
+Rhythm and style:
+
+- **Sections are white**; the Galleria band is the one black full-bleed band.
+  Header and footer stay black.
+- **Dividers:** every section after the first opens with a **3px `#141414`
+  rule** the width of the content container, with the uppercase heading 12px
+  below it, drawn as `main > .section ~ .section > .container::before`. The
+  selector uses `~`, not `+`, because `MysteryHelpBlock` is followed by its
+  inline `<script>`. `UpcomingRaces` and `MysteryHelpBlock` carry `.section`
+  to join this rhythm.
+- **Spacing:** sections have 48px (`--space-6`) vertical padding, later ones no
+  top padding. The front grid sits 32px (`--space-4`) below the header.
+- **Headings** are uppercase, weight 900; subheadings 1rem / 500, grey.
+- **Square corners** on cards and thumbnails (pills and round play buttons
+  excepted).
+- Small orange text on white uses the amber `#A85D00` (see Accessibility).
 
 ### Section "see all" links
 
 The section CTAs (Kaikki artikkelit, Koko kalenteri, Kaikki galleriat, Kaikki
-jaksot, Auta tunnistamaan, and their EN versions) are **filled pills**: background
-`#ff9900` (`--brand-primary`), text `#141414`, no border, darkening on hover to
-**`--brand-primary-hover` `#e68a00`** (defined in `brand.css`). Near-black on
-orange is ~8.6:1, so it passes AA as small text. `#ff9900` remains the brand
-orange everywhere. The style lives on `.section-all-link` (both homepages),
-`.upcoming-all` (`UpcomingRaces.astro`) and `.mhb-cta` (`MysteryHelpBlock.astro`).
+jaksot, Auta tunnistamaan, and their EN versions) are **filled pills**:
+background `#ff9900` (`--brand-primary`), text `#141414`, no border, darkening
+on hover to **`--brand-primary-hover` `#e68a00`** (defined in `brand.css`).
+Near-black on orange is ~8.6:1, so it passes AA as small text. The style lives
+on `.section-all-link` (both homepages), `.nf-pill` (`NewsFront.astro`),
+`.gb-pill` (`GalleryBand.astro`), `.upcoming-all` (`UpcomingRaces.astro`) and
+`.mhb-cta` (`MysteryHelpBlock.astro`).
 
-### Front-page gallery hero
+### Front-page gallery band
 
-The homepage Galleria section uses `RotatingHeroSplit` (sidebar variant): four
-gallery cards visible at once, rotating through **all** galleries (fed the full
-sorted `GALLERY_ORDER` set, not a slice) at a 6.5s interval. Pausing on hover is
-built into the component.
+`GalleryBand.astro`: one big tile + four small ones, rotating through **all**
+galleries (fed the full `GALLERY_ORDER` set from the page).
+
+- **Order:** the gallery with the most recently added photo (newest
+  `images[].added_at`) starts in the big tile; the rest follow `GALLERY_ORDER`.
+- **Rotation:** every **5 s** one tile (big, then the small ones in turn)
+  fades to the next gallery in the queue, so the band never flips at once.
+- **Pauses** while the pointer or keyboard focus is in the band, while it is
+  off screen or the tab is hidden; **never runs** with
+  `prefers-reduced-motion`. The next image is preloaded one step ahead.
+- **Images:** covers are 600px thumbs; the big tile uses the 1400px
+  `display/…_display.jpg` version of the same photo (derived from the cover
+  path). Small tiles keep the thumb.
+- Not a `.section` (that rule paints sections white); it carries its own 48px
+  bottom margin.
+
+### Podcast row and player
+
+FI homepage only. Episodes live in **`src/data/podcastEpisodes.ts`**, shared
+with `/fi/podcast`. Add new episodes at the **end** of the list: the position
+is the episode number and the `/fi/podcast#ep-<index>` anchor. Fields: `title`,
+`description` (podcast page), `short` (homepage card line), `file` (mp3 in
+`public/audio/`) and optional `image` (homepage card; without it the card shows
+a microphone tile). Danny "Magoo" Chandler uses the generated tile
+`public/images/podcast-magoo.jpg`.
+
+- **Row:** 4 cards, newest first; the rest rotate in, one card every **7 s**.
+  Rotation pauses while an episode is playing, on hover/focus, off screen or in
+  a hidden tab, never runs with `prefers-reduced-motion`, and never swaps the
+  card loaded in the player.
+- **Playback:** the round ▶ on a card plays that episode **on the homepage**
+  (one shared `<audio>`); the picture and title still link to `/fi/podcast`.
+- **Floating player** (`.pod-bar`): a 440px tile in the bottom-right corner on
+  desktop (picture, title, play/pause, seek, mute + volume, close); a slim
+  full-width strip with safe-area padding on phones (≤ 600px), where `body`
+  gets matching bottom padding while it is open. The volume slider is hidden on
+  touch devices (iOS ignores `audio.volume`); the level is remembered in
+  `localStorage` (`pm_pod_volume`).
+
+### Ticker
+
+"NYT LUETUIMMAT / TRENDING NOW" shows the **8 newest articles**
+(`src/lib/tickerItems.ts`). Pikauutiset were removed from it so the same
+headlines don't appear twice above the fold (they are in the Lyhyesti box).
 
 ---
 
@@ -833,7 +888,7 @@ new users" for `gemini-2.5-flash`. **Not started.** Files that use it:
 
 Plan: pick a current model (e.g. `gemini-3.5-flash` / `-flash-lite`), check the
 `thinkingBudget` and JSON-schema settings per model family, test on staging
-(generate a pikauutinen, run a search, run the scraper manually), then promote.
+(generate a pikauutinen, run the scraper manually), then promote.
 Sveltia's built-in Translate is not affected on Sveltia ≥ 0.172.3 (now 0.256.1).
 Details: `DEPLOYMENT.md` § Backlog.
 

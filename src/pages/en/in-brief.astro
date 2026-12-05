@@ -27,7 +27,9 @@ function extractFirstSentence(md: string) {
 const items = await Promise.all(
   latest.map(async (e) => {
     const { Content } = await render(e);
-    return { data: e.data, Content, firstSentence: extractFirstSentence(e.body || '') };
+    // Anchor id = file slug, so the homepage's Lyhyesti box can link to one
+    // entry (/fi/pikauutiset#<slug>); see the hash handler in the script.
+    return { data: e.data, Content, firstSentence: extractFirstSentence(e.body || ''), slug: e.id.replace(/^(fi|en)\//, '') };
   })
 );
 
@@ -51,7 +53,7 @@ const hiddenCount = Math.max(0, items.length - INITIAL_COUNT);
         <>
           <div class="pk-list">
             {items.map((item, i) => (
-              <article class="pk-card" data-expanded="false" data-overflow={i >= INITIAL_COUNT ? 'true' : 'false'}>
+              <article class="pk-card" id={item.slug} data-expanded="false" data-overflow={i >= INITIAL_COUNT ? 'true' : 'false'}>
                 <button type="button" class="pk-card__head" aria-expanded="false">
                   {item.data.photo ? (
                     <span class="pk-card__thumb"><img src={item.data.photo} alt={item.data.title} loading="lazy" /></span>
@@ -128,9 +130,34 @@ const hiddenCount = Math.max(0, items.length - INITIAL_COUNT);
     });
     moreBtn.closest('.pk-more')?.remove();
   });
+
+  // --- Deep link from the homepage --------------------------------------
+  // /fi/pikauutiset#<slug> (or /en/in-brief#<slug>): reveal the card if it
+  // is behind "Lue lisää", unfold it, scroll to it and highlight it briefly.
+  // html { scroll-padding-top } keeps it clear of the sticky menu bar.
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const card = document.getElementById(id);
+    if (!card || !card.classList.contains('pk-card')) return;
+    if (card.getAttribute('data-overflow') === 'true') moreBtn?.click();
+    if (card.getAttribute('data-expanded') !== 'true') {
+      card.setAttribute('data-expanded', 'true');
+      card.querySelector('.pk-card__head')?.setAttribute('aria-expanded', 'true');
+      expandPanel(card);
+    }
+    requestAnimationFrame(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    card.classList.add('pk-card--target');
+    window.setTimeout(() => card.classList.remove('pk-card--target'), 2400);
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 </script>
 
 <style>
+  /* Card opened from a homepage link: brief amber outline. */
+  .pk-card { transition: box-shadow .3s ease; }
+  .pk-card--target { box-shadow: 0 0 0 3px var(--brand-primary, #ff9900), 0 2px 8px rgba(0,0,0,.04); }
   .pk { padding: var(--space-5, 3rem) 0; }
   .pk-head { margin-bottom: 28px; }
   .pk-title { font-family: var(--font-headline); font-size: 2rem; font-weight: 900; margin: 0 0 6px; }
