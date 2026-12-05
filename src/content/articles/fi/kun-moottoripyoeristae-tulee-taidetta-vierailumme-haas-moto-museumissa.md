@@ -85,22 +85,24 @@ Rivistön takana varhaiset moottoripyörät riippuvat seinällä maalattujen var
 
 ### Kunnianosoitus sille, mistä kaikki alkoi
 
-**[#2, Mister Fahrenheit side view]**
+!["Mister Fahrenheit": kiillotettua alumiinia, limenvihreitä yksityiskohtia ja Moto Guzzin moottori – rakennettu Bonnevillen suolalle.](/images/Mr%20farenheit.jpg "\"Mister Fahrenheit\": kiillotettua alumiinia, limenvihreitä yksityiskohtia ja Moto Guzzin moottori – rakennettu Bonnevillen suolalle.")
 
-Sivuvaunualkovi on kunnianosoitus kolmipyöräisille, ja se sijaitsee Kilparadan ja Custom-pajan (The Custom Shop) välissä. Se saattaa olla rakennuksen hurmaavin huone. Tähtenä on "Mister Fahrenheit", jonka Craig Rodsmith rakensi yhdessä Bobby Haasin kanssa: kiillotetusta alumiinista tehty, limenvihreillä yksityiskohdilla ja Moto Guzzin moottorilla varustettu, nopeusennätyksiä varten rakennettu sivuvaunupyörä Bonnevillen suola-aavikoille. Siitä kertovan dokumentin juliste riippuu seinällä aivan sen takana **[#1]**.
+Sivuvaunualkovi on kunnianosoitus kolmipyöräisille, ja se sijaitsee Kilparadan ja Custom-pajan (The Custom Shop) välissä. Se saattaa olla rakennuksen hurmaavin huone. Tähtenä on "Mister Fahrenheit", jonka Craig Rodsmith rakensi yhdessä Bobby Haasin kanssa: kiillotetusta alumiinista tehty, limenvihreillä yksityiskohdilla ja Moto Guzzin moottorilla varustettu, nopeusennätyksiä varten rakennettu sivuvaunupyörä Bonnevillen suola-aavikoille. Siitä kertovan dokumentin juliste riippuu seinällä aivan sen takana.
 
-**[#19, Jim Gee Triumph sidecar]**
+![Harvalla moottoripyörällä on oma elokuvajuliste. "Mister Fahrenheitilla" on.](/images/Mr%20farheit%20juliste.jpg "Harvalla moottoripyörällä on oma elokuvajuliste. \"Mister Fahrenheitilla\" on.")
 
 Sitten on noin vuoden 1970 kaksimoottorinen Jim Gee Triumph -kilpasivuvaunu: kaksi Triumph-moottoria, numero 80 ja tasainen alusta, jolla matkustaja roikkui henkensä edestä. Kun sitä katsoo tarpeeksi kauan, alkaa ihailla matkustajia jopa enemmän kuin kuljettajia.
 
+![Kaksi Triumph-moottoria, yksi kuljettaja ja yksi hyvin rohkea matkustaja.](/images/Jim%20green.jpg "Kaksi Triumph-moottoria, yksi kuljettaja ja yksi hyvin rohkea matkustaja.")
+
 Koska Bobbyn koko seikkailu alkoi Ural-sivuvaunupyörällä, tuntuu oikealta, että nämä koneet saavat oman huoneensa.
 
-### Custom-paja: museon sydän
+### Custom-paja on museon sydän
 
-**[#4, Harley-based scrambler custom]**
+![Harley-Davidson scrambler-asussa – yksi Custom-pajan uniikeista rakennelmista.](/images/custom%20harley%201.jpg "Harley-Davidson scrambler-asussa – yksi Custom-pajan uniikeista rakennelmista.")
 
 Tämä on päänumero. Custom-paja saa epätavallisen suuren osan lattiapinta-alasta, ja museo kohtelee uniikkeja rakennelmia moottoripyörämuotoilun ja -tekniikan huippukohtana. Noin 60 custom-pyörää tulee huippurakentajilta ympäri maailmaa, mukaan lukien Craig Rodsmith, Max Hazan ja Cristian Sosa. Tämä ei ole maailman suurin moottoripyörämuseo, mutta sillä on suurin custom-pyörien kokoelma.
 
 Läheltä katsottuna se tuntuu veistosgallerialta. Hazanin "Supercharged KTM" näyttää enemmän korulta kuin koneelta. Rodsmithin pikkuruinen "Corps Léger" todistaa, ettei pyörä tarvitse kokoa ollakseen vaikuttava. Walt Sieglin "Bedeveled" ja Cristian Sosan "Tochtli" vetävät puoleensa tutkimaan jokaista hitsaussaumaa. Rakennuksen uusin teos on Dirk Oehlerkingin "Hommage" vuodelta 2022. Stacey on kertonut sen olleen Dirkille tunteikas projekti.
 
-**[#9, three bikes lit like a stage]**
+!["Through the Wall" – kun moottoripyörä ei jää odottamaan, että ovi avataan.](/images/seinan%20lapi.jpg "\"Through the Wall\" – kun moottoripyörä ei jää odottamaan, että ovi avataan.")
