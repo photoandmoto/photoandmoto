@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-import LatestSidebar from '../../components/LatestSidebar.astro';
+import NewsFront from '../../components/NewsFront.astro';
+import GalleryBand from '../../components/GalleryBand.astro';
 import UpcomingRaces from '../../components/UpcomingRaces.astro';
 import RotatingHeroSplit from '../../components/RotatingHeroSplit.astro';
 import MysteryHelpBlock from '../../components/MysteryHelpBlock.astro';
@@ -14,25 +14,6 @@ const fmt = (d: Date) =>
 const lang = 'fi';
 const t = ui[lang];
 
-const articles = (await getCollection('articles', (entry) =>
-  entry.id.startsWith('fi/') && !entry.data.draft
-)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
-const slugFor = (a: any) => `/fi/aikakone/${a.id.replace(/^fi\//, '')}`;
-const imgFor = (a: any) => a.data.card_image || a.data.featured_image;
-const focusFor = (a: any) => a.data.card_image ? a.data.card_image_focus : a.data.featured_image_focus;
-
-// Featured hero + sidebar: 1 hero article + 5 sidebar articles (1 lead + 4 compact rows)
-const featuredArticle = articles[0];
-const sidebarArticles = articles.slice(1, 6);
-const sidebarItems = sidebarArticles.map(a => ({
-  href: slugFor(a),
-  image: imgFor(a),
-  title: a.data.title,
-  subtitle: a.data.subtitle || fmt(a.data.date),
-  category: a.data.category,
-  focus: focusFor(a),
-}));
 
 const _galleriesUnsorted = await getCollection('galleries');
 
@@ -114,33 +95,8 @@ const galleryItems = featuredGalleries.map(g => ({
 >
   <h1 class="sr-only">Photo & Moto — Vauhtia ja elämää linssin läpi</h1>
 
-  {/* ===== Featured hero + sidebar (articles) ===== */}
-  {featuredArticle && (
-    <section class="section featured-grid-section">
-      <div class="container">
-        <div class="section-header-row">
-          <h2 class="section-heading">Uusimmat artikkelit</h2>
-          <a href="/fi/aikakone" class="section-all-link">Kaikki artikkelit →</a>
-        </div>
-        <p class="section-subheading">Lue tuoreimmat motocross-uutiset, kilpailuraportit, historiatarinat ja kuljettajahaastattelut.</p>
-        <div class="featured-row">
-          <ArticleCard
-            href={slugFor(featuredArticle)}
-            image={imgFor(featuredArticle)}
-            category={featuredArticle.data.category}
-            title={featuredArticle.data.title}
-            subtitle={featuredArticle.data.subtitle}
-            size="lg"
-            textBelow
-            focus={focusFor(featuredArticle)}
-          />
-          {sidebarItems.length > 0 && (
-            <LatestSidebar items={sidebarItems} />
-          )}
-        </div>
-      </div>
-    </section>
-  )}
+  {/* ===== Newspaper front: lead + stack + In Brief, then Aikakone row ===== */}
+  <NewsFront lang="fi" />
 
   {/* ===== Upcoming races band ===== */}
   <UpcomingRaces />
@@ -160,19 +116,8 @@ const galleryItems = featuredGalleries.map(g => ({
     </section>
   )}
 
-  {/* ===== Gallery section (rotating 1 big + 3 stacked) ===== */}
-  {featuredGalleries.length > 0 && (
-    <section class="section gallery-section">
-      <div class="container">
-        <div class="section-header-row">
-          <h2 class="section-heading">Galleria</h2>
-          <a href="/fi/galleria" class="section-all-link">Kaikki galleriat →</a>
-        </div>
-        <p class="section-subheading">Tutustu suomalaisen ja kansainvälisen motocrossin kuviin 1960-luvulta nykypäivään.</p>
-        <RotatingHeroSplit items={galleryItems} variant="sidebar" intervalMs={6500} />
-      </div>
-    </section>
-  )}
+  {/* ===== Gallery band (dark, 1 big + 4) ===== */}
+  <GalleryBand items={galleryItems} lang="fi" />
 
   {/* ===== Podcast section (rotating 1 big + 3 stacked) ===== */}
   <section class="section podcast-section">
@@ -273,18 +218,6 @@ const galleryItems = featuredGalleries.map(g => ({
     background: var(--brand-primary-hover);
     color: #141414;
     text-decoration: none;
-  }
-
-  /* ===== Featured hero + sidebar layout ===== */
-  .featured-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: var(--space-3);
-    align-items: stretch;
-  }
-
-  .featured-row > article {
-    min-height: 420px;
   }
 
   /* Section rhythm: all sections are white with the same vertical padding.
@@ -434,12 +367,6 @@ const galleryItems = featuredGalleries.map(g => ({
 
   /* Responsive breakpoints */
   @media (max-width: 900px) {
-    .featured-row {
-      grid-template-columns: 1fr;
-    }
-    .featured-row > article {
-      min-height: 320px;
-    }
     .cta-grid {
       grid-template-columns: 1fr;
     }

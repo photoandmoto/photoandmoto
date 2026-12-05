@@ -1,0 +1,282 @@
+---
+/**
+ * NewsFront — newspaper-style front page block for the homepages.
+ *
+ * Renders, for one language:
+ *   1. Front grid: lead story (big image + headline) | stack of 3 secondary
+ *      stories | "Lyhyesti / In Brief" sidebar (latest pikauutiset).
+ *   2. Aikakone / Time Machine row: the next 4 articles as cards.
+ *
+ * Replaces the old ArticleCard + LatestSidebar "featured-row" on both
+ * homepages. All data comes from the content collections at build time.
+ * Small orange text uses the darker amber #A85D00 (AA on white); bright
+ * #ff9900 is only used on black or as a fill (see README § Accessibility).
+ */
+import { getCollection } from 'astro:content';
+
+interface Props { lang: 'fi' | 'en' }
+const { lang } = Astro.props;
+const isFi = lang === 'fi';
+
+const s = isFi
+  ? { brief: 'Lyhyesti', briefAll: 'Kaikki pikauutiset →', briefHref: '/fi/pikauutiset',
+      archive: 'Aikakone', archiveAll: 'Kaikki artikkelit →', archiveHref: '/fi/aikakone',
+      latest: 'Uusimmat artikkelit' }
+  : { brief: 'In Brief', briefAll: 'All news flashes →', briefHref: '/en/in-brief',
+      archive: 'Time Machine', archiveAll: 'All articles →', archiveHref: '/en/time-machine',
+      latest: 'Latest articles' };
+
+const fmtLong = (d: Date) => isFi
+  ? d.toLocaleDateString('fi-FI', { day: 'numeric', month: 'numeric', year: 'numeric' })
+  : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtShort = (d: Date) => isFi
+  ? d.toLocaleDateString('fi-FI', { day: 'numeric', month: 'numeric' })
+  : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+const articles = (await getCollection('articles', (e) =>
+  e.id.startsWith(`${lang}/`) && !e.data.draft
+)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const base = isFi ? '/fi/aikakone/' : '/en/time-machine/';
+const toItem = (a: (typeof articles)[number]) => ({
+  href: base + a.id.replace(/^(fi|en)\//, ''),
+  title: a.data.title,
+  subtitle: a.data.subtitle,
+  category: a.data.category,
+  date: fmtLong(a.data.date),
+  image: a.data.card_image || a.data.featured_image || null,
+  focus: (a.data.card_image ? a.data.card_image_focus : a.data.featured_image_focus) || 'center',
+});
+
+const lead = articles[0] ? toItem(articles[0]) : null;
+const secondary = articles.slice(1, 4).map(toItem);
+const row = articles.slice(4, 8).map(toItem);
+
+const brief = (await getCollection('pikauutiset', (e) =>
+  e.id.startsWith(`${lang}/`) && !e.data.draft
+))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 5)
+  .map((p) => ({ title: p.data.title, date: fmtShort(p.data.date) }));
+---
+
+{lead && (
+  <section class="section nf">
+    <div class="container">
+      <h2 class="sr-only">{s.latest}</h2>
+      <div class="nf-grid">
+        <article class="nf-lead">
+          <a href={lead.href} class="nf-lead__link">
+            {lead.image && (
+              <div class="nf-lead__img">
+                <img src={lead.image} alt="" style={`object-position: ${lead.focus}`} loading="eager" />
+              </div>
+            )}
+            <span class="nf-kicker">{lead.category}</span>
+            <h3 class="nf-lead__title">{lead.title}</h3>
+          </a>
+          {lead.subtitle && <p class="nf-lead__sub">{lead.subtitle}</p>}
+          <span class="nf-meta">{lead.date}</span>
+        </article>
+
+        {secondary.length > 0 && (
+          <div class="nf-stack">
+            {secondary.map((a, i) => (
+              <article class="nf-sec">
+                <a href={a.href} class="nf-sec__link">
+                  {i === 0 && a.image && (
+                    <div class="nf-sec__img">
+                      <img src={a.image} alt="" style={`object-position: ${a.focus}`} loading="lazy" />
+                    </div>
+                  )}
+                  <span class="nf-kicker">{a.category}</span>
+                  <h3 class="nf-sec__title">{a.title}</h3>
+                </a>
+                {i > 0 && a.subtitle && <p class="nf-sec__sub">{a.subtitle}</p>}
+              </article>
+            ))}
+          </div>
+        )}
+
+        {brief.length > 0 && (
+          <aside class="nf-brief" aria-labelledby={`nf-brief-h-${lang}`}>
+            <h3 class="nf-brief__h" id={`nf-brief-h-${lang}`}>{s.brief}</h3>
+            <ul class="nf-brief__list">
+              {brief.map((b) => (
+                <li class="nf-brief__item">
+                  <span class="nf-brief__date">{b.date}</span>
+                  <a href={s.briefHref} class="nf-brief__title">{b.title}</a>
+                </li>
+              ))}
+            </ul>
+            <a href={s.briefHref} class="nf-brief__all">{s.briefAll}</a>
+          </aside>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+{row.length > 0 && (
+  <section class="section nf-row">
+    <div class="container">
+      <div class="nf-head">
+        <h2 class="nf-head__h">{s.archive}</h2>
+        <a href={s.archiveHref} class="nf-pill">{s.archiveAll}</a>
+      </div>
+      <div class="nf-cards">
+        {row.map((a) => (
+          <article class="nf-card">
+            <a href={a.href} class="nf-card__link">
+              <div class="nf-card__img">
+                {a.image && <img src={a.image} alt="" style={`object-position: ${a.focus}`} loading="lazy" />}
+              </div>
+              <span class="nf-chip">{a.category}</span>
+              <h3 class="nf-card__title">{a.title}</h3>
+            </a>
+            <span class="nf-meta">{a.date}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .nf a { color: inherit; text-decoration: none; }
+  .nf-row a { color: inherit; text-decoration: none; }
+
+  .nf-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .nf-kicker {
+    display: block;
+    font-family: var(--font-headline);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #A85D00;
+    margin: var(--space-2) 0 6px;
+  }
+  .nf-meta { display: block; font-size: 0.8rem; color: #6B6B6B; margin-top: 8px; }
+
+  /* Lead */
+  .nf-lead__img, .nf-sec__img, .nf-card__img {
+    background: #1f1f1f;
+    overflow: hidden;
+  }
+  .nf-lead__img { aspect-ratio: 16 / 9; }
+  .nf-lead__img img, .nf-sec__img img, .nf-card__img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform var(--transition-slow);
+  }
+  .nf-lead__link:hover img, .nf-sec__link:hover img, .nf-card__link:hover img { transform: scale(1.03); }
+  .nf-lead__title {
+    font-family: var(--font-headline);
+    font-size: clamp(1.8rem, 3vw, 2.75rem);
+    line-height: 1.08;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin: 0;
+    color: #141414;
+  }
+  .nf-lead__link:hover .nf-lead__title,
+  .nf-sec__link:hover .nf-sec__title,
+  .nf-card__link:hover .nf-card__title { color: #A85D00; }
+  .nf-lead__sub { font-size: 1.1rem; line-height: 1.55; color: #3d3d3d; margin: var(--space-2) 0 0; }
+
+  /* Secondary stack */
+  .nf-stack {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #E5E5E5;
+    padding-left: var(--space-4);
+  }
+  .nf-sec { padding-bottom: var(--space-3); margin-bottom: var(--space-3); border-bottom: 1px solid #E5E5E5; }
+  .nf-sec:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .nf-sec:first-child .nf-kicker { margin-top: 12px; }
+  .nf-sec:not(:first-child) .nf-kicker { margin-top: 0; }
+  .nf-sec__img { aspect-ratio: 3 / 2; }
+  .nf-sec__title {
+    font-family: var(--font-headline);
+    font-size: 1.1rem;
+    line-height: 1.25;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0;
+    color: #141414;
+  }
+  .nf-sec__sub { font-size: 0.9rem; line-height: 1.5; color: #4a4a4a; margin: 6px 0 0; }
+
+  /* In Brief sidebar */
+  .nf-brief { background: #0e0e0e; color: #fff; padding: var(--space-3); }
+  .nf-brief__h {
+    font-family: var(--font-headline);
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    margin: 0 0 var(--space-2);
+  }
+  .nf-brief__list { list-style: none; margin: 0; padding: 0; }
+  .nf-brief__item { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #2a2a2a; font-size: 0.9rem; line-height: 1.4; }
+  .nf-brief__item:first-child { border-top: 0; padding-top: 0; }
+  .nf-brief__date { flex: none; min-width: 44px; font-size: 0.75rem; font-weight: 700; color: #a3a3a3; padding-top: 2px; }
+  .nf .nf-brief__title { color: #fff; font-weight: 600; }
+  .nf .nf-brief__title:hover { color: var(--brand-primary); }
+  .nf .nf-brief__all {
+    display: inline-block; margin-top: var(--space-2);
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--brand-primary);
+  }
+
+  /* Aikakone row */
+  .nf-head {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
+    flex-wrap: wrap;
+    border-top: 3px solid #141414;
+    padding-top: 12px;
+    margin-bottom: var(--space-3);
+  }
+  .nf-head__h { font-family: var(--font-headline); font-size: 1.75rem; font-weight: 900; text-transform: uppercase; margin: 0; color: #141414; }
+  .nf-row .nf-pill {
+    font-family: var(--font-headline); font-size: 0.85rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: #141414; background: var(--brand-primary);
+    border-radius: 999px; padding: 8px 18px; white-space: nowrap;
+    transition: background var(--transition-fast);
+  }
+  .nf-row .nf-pill:hover { background: var(--brand-primary-hover); color: #141414; }
+  .nf-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .nf-card__img { aspect-ratio: 4 / 3; }
+  .nf-chip {
+    display: inline-block; margin-top: 12px;
+    background: var(--brand-primary); color: #141414;
+    font-size: 0.65rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 7px;
+  }
+  .nf-card__title {
+    font-family: var(--font-headline); font-size: 1.05rem; line-height: 1.25; font-weight: 800;
+    text-transform: uppercase; margin: 8px 0 0; color: #141414;
+  }
+
+  @media (max-width: 1100px) {
+    .nf-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .nf-brief { grid-column: 1 / -1; }
+    .nf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .nf-grid { grid-template-columns: minmax(0, 1fr); }
+    .nf-stack { border-left: 0; padding-left: 0; border-top: 1px solid #E5E5E5; padding-top: var(--space-3); }
+  }
+  @media (max-width: 480px) {
+    .nf-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
