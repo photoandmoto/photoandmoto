@@ -45,6 +45,8 @@ const featuredGalleries = galleries;
 const galleryItems = featuredGalleries.map(g => ({
   href: `/en/gallery/${g.data.slug}`,
   image: `/galleries/${g.data.slug}/${g.data.cover_image}`,
+  // Newest added_at in the gallery: GalleryBand puts the freshest gallery first.
+  latest: g.data.images.reduce((m: string, i: any) => (i.added_at && i.added_at > m ? i.added_at : m), ''),
   title: g.data.title,
   subtitle: g.data.description_en || g.data.description
     || t['gallery.photoCount'].replace('{count}', g.data.images.length.toString()),

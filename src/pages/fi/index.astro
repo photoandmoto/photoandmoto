@@ -47,13 +47,17 @@ import scrambleData from '../../../public/data/scramble-2026.json';
 const scrambleSnap = scrambleData?.snapshots?.[scrambleData.snapshots.length - 1] ?? null;
 const showScramble = new Date() <= new Date('2026-09-14T23:59:59+03:00');
 
-// Podcast: newest 4 episodes (end of the shared list), newest first. The
-// episode number and /fi/podcast anchor come from the position in the list.
+// Podcast: all episodes newest first. The first 4 are rendered; the rest
+// rotate in (one card every 7 s, see the script at the bottom). The episode
+// number and /fi/podcast anchor come from the position in the shared list.
 import { podcastEpisodes as _allEpisodes } from '../../data/podcastEpisodes';
-const podcastEpisodes = _allEpisodes
+const _podAll = _allEpisodes
   .map((ep, i) => ({ ...ep, n: i + 1, href: `/fi/podcast#ep-${i}` }))
-  .slice(-4)
   .reverse();
+const podcastEpisodes = _podAll.slice(0, 4);
+const podQueue = _podAll.slice(4).map((ep) => ({
+  n: ep.n, href: ep.href, title: ep.title, short: ep.short, file: ep.file, image: ep.image || '',
+}));
 
 // Build items array for galleries using the existing structure
 // Subtitle is the gallery blurb, not the photo count: a count repeats what the
@@ -62,6 +66,8 @@ const podcastEpisodes = _allEpisodes
 const galleryItems = featuredGalleries.map(g => ({
   href: `/fi/galleria/${g.data.slug}`,
   image: `/galleries/${g.data.slug}/${g.data.cover_image}`,
+  // Newest added_at in the gallery: GalleryBand puts the freshest gallery first.
+  latest: g.data.images.reduce((m: string, i: any) => (i.added_at && i.added_at > m ? i.added_at : m), ''),
   title: g.data.title,
   subtitle: g.data.description || t['gallery.photoCount'].replace('{count}', g.data.images.length.toString()),
 }));
@@ -106,16 +112,15 @@ const galleryItems = featuredGalleries.map(g => ({
         <a href="/fi/podcast" class="section-all-link">Kaikki jaksot →</a>
       </div>
       <p class="section-subheading">Kuuntele haastatteluja, tarinoita ja keskusteluja motocrossin legendojen kanssa.</p>
-      <div class="pod-row">
+      <div class="pod-row" id="podRow">
         {podcastEpisodes.map((ep) => (
           <article class="pod-card">
             <div class="pod-card__img">
               <a href={ep.href} class="pod-card__cover" tabindex="-1" aria-hidden="true">
-                {ep.image
-                  ? <img src={ep.image} alt="" loading="lazy" />
-                  : <span class="pod-card__noimg"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></span>}
+                <img src={ep.image || undefined} alt="" loading="lazy" hidden={!ep.image} />
+                <span class="pod-card__noimg" hidden={!!ep.image}><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></span>
               </a>
-              <button type="button" class="pod-card__play" data-pod-src={ep.file} data-pod-title={ep.title}
+              <button type="button" class="pod-card__play" data-pod-src={ep.file} data-pod-title={ep.title} data-pod-img={ep.image || ""}
                       aria-label={`Toista: ${ep.title}`} aria-pressed="false">
                 <svg class="pod-ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
                 <svg class="pod-ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
@@ -130,18 +135,29 @@ const galleryItems = featuredGalleries.map(g => ({
         ))}
       </div>
 
-      {/* Mini player — one shared <audio>, shown once a card's ▶ is pressed. */}
-      <div class="pod-bar" id="podBar" hidden>
+      <script type="application/json" id="podQueue" set:html={JSON.stringify(podQueue)}></script>
+
+      {/* Floating mini player — one shared <audio>, shown once a card's ▶ is
+          pressed. A tile in the bottom-right corner on desktop, a slim strip
+          along the bottom edge on phones. */}
+      <div class="pod-bar" id="podBar" role="region" aria-label="Podcast-soitin" hidden>
+        <img class="pod-bar__img" id="podBarImg" alt="" hidden />
         <button type="button" class="pod-bar__toggle" id="podBarToggle" aria-label="Tauko">
           <svg class="pod-ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
           <svg class="pod-ico-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
         </button>
         <div class="pod-bar__main">
-          <span class="pod-bar__label">Podcast · <span id="podBarTitle"></span></span>
+          <span class="pod-bar__kicker">Podcast</span>
+          <span class="pod-bar__label" id="podBarTitle"></span>
           <div class="pod-bar__track">
             <span class="pod-bar__time" id="podBarCur">0:00</span>
             <input type="range" id="podBarSeek" min="0" max="100" step="0.1" value="0" aria-label="Kohta jaksossa" />
             <span class="pod-bar__time" id="podBarDur">0:00</span>
+            <button type="button" class="pod-bar__mute" id="podBarMute" aria-label="Mykistä" aria-pressed="false">
+              <svg class="pod-ico-vol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+              <svg class="pod-ico-mute" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg>
+            </button>
+            <input type="range" class="pod-bar__vol" id="podBarVol" min="0" max="1" step="0.05" value="1" aria-label="Äänenvoimakkuus" />
           </div>
         </div>
         <button type="button" class="pod-bar__close" id="podBarClose" aria-label="Sulje soitin">
@@ -222,6 +238,9 @@ const galleryItems = featuredGalleries.map(g => ({
         active = btn;
         audio.src = btn.dataset.podSrc || '';
         title.textContent = btn.dataset.podTitle || '';
+        const img = document.getElementById('podBarImg') as HTMLImageElement;
+        if (btn.dataset.podImg) { img.src = btn.dataset.podImg; img.hidden = false; }
+        else { img.removeAttribute('src'); img.hidden = true; }
         bar.hidden = false;
         document.body.classList.add('pod-bar-open');
         audio.play().catch(() => sync());
@@ -241,6 +260,90 @@ const galleryItems = featuredGalleries.map(g => ({
       });
       audio.addEventListener('loadedmetadata', () => { dur.textContent = fmt(audio.duration); });
       ['play', 'pause', 'ended'].forEach((ev) => audio.addEventListener(ev, sync));
+
+      // Volume + mute. The level is remembered per browser (localStorage is
+      // optional: private modes can throw, so it is wrapped).
+      const vol = document.getElementById('podBarVol') as HTMLInputElement;
+      const mute = document.getElementById('podBarMute')!;
+      try {
+        const saved = parseFloat(localStorage.getItem('pm_pod_volume') || '');
+        if (saved >= 0 && saved <= 1) { audio.volume = saved; vol.value = String(saved); }
+      } catch {}
+      const syncVol = () => {
+        const muted = audio.muted || audio.volume === 0;
+        mute.setAttribute('aria-pressed', String(muted));
+        mute.setAttribute('aria-label', muted ? 'Poista mykistys' : 'Mykistä');
+        vol.value = String(audio.muted ? 0 : audio.volume);
+      };
+      vol.addEventListener('input', () => {
+        audio.volume = Number(vol.value);
+        audio.muted = audio.volume === 0;
+        try { localStorage.setItem('pm_pod_volume', String(audio.volume)); } catch {}
+      });
+      mute.addEventListener('click', () => {
+        if (audio.muted || audio.volume === 0) {
+          audio.muted = false;
+          if (audio.volume === 0) audio.volume = 0.5;
+        } else {
+          audio.muted = true;
+        }
+      });
+      audio.addEventListener('volumechange', syncVol);
+      syncVol();
+
+      // Rotation: every 7 s one card swaps to the next episode in the queue.
+      // Paused while an episode is playing, while the pointer or focus is in
+      // the row, while it is off screen or the tab is hidden; never runs with
+      // prefers-reduced-motion. The card loaded in the player is never swapped.
+      const row = document.getElementById('podRow');
+      type Ep = { n: number; href: string; title: string; short: string; file: string; image: string };
+      let podQueue: Ep[] = [];
+      try { podQueue = JSON.parse(document.getElementById('podQueue')?.textContent || '[]'); } catch {}
+      if (row && podQueue.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const cards = Array.from(row.querySelectorAll<HTMLElement>('.pod-card'));
+        const readCard = (c: HTMLElement): Ep => {
+          const b = c.querySelector<HTMLButtonElement>('.pod-card__play')!;
+          return {
+            n: Number((c.querySelector('.pod-card__kicker')?.textContent || '').replace(/\D/g, '')),
+            href: c.querySelector('.pod-card__link')?.getAttribute('href') || '',
+            title: b.dataset.podTitle || '', short: c.querySelector('.pod-card__sub')?.textContent || '',
+            file: b.dataset.podSrc || '', image: b.dataset.podImg || '',
+          };
+        };
+        const writeCard = (c: HTMLElement, e: Ep) => {
+          const b = c.querySelector<HTMLButtonElement>('.pod-card__play')!;
+          b.dataset.podSrc = e.file; b.dataset.podTitle = e.title; b.dataset.podImg = e.image;
+          b.setAttribute('aria-label', `Toista: ${e.title}`);
+          c.querySelectorAll('a').forEach((a) => a.setAttribute('href', e.href));
+          const img = c.querySelector<HTMLImageElement>('.pod-card__img img')!;
+          const noimg = c.querySelector<HTMLElement>('.pod-card__noimg')!;
+          if (e.image) { img.src = e.image; img.hidden = false; noimg.hidden = true; }
+          else { img.removeAttribute('src'); img.hidden = true; noimg.hidden = false; }
+          c.querySelector('.pod-card__kicker')!.textContent = `Jakso ${e.n}`;
+          c.querySelector('.pod-card__title')!.textContent = e.title;
+          c.querySelector('.pod-card__sub')!.textContent = e.short;
+        };
+        const preloadEp = (e?: Ep) => { if (e && e.image) { const im = new Image(); im.src = e.image; } };
+        preloadEp(podQueue[0]);
+        let slot = 0, hold = false, visible = false;
+        setInterval(() => {
+          if (hold || !visible || document.hidden || !audio.paused) return;
+          let tries = cards.length;
+          while (tries-- && cards[slot].querySelector('.pod-card__play') === active) slot = (slot + 1) % cards.length;
+          const card = cards[slot];
+          if (card.querySelector('.pod-card__play') === active) return;
+          const next = podQueue.shift()!;
+          podQueue.push(readCard(card));
+          card.classList.add('is-fading');
+          setTimeout(() => { writeCard(card, next); card.classList.remove('is-fading'); preloadEp(podQueue[0]); }, 350);
+          slot = (slot + 1) % cards.length;
+        }, 7000);
+        row.addEventListener('mouseenter', () => { hold = true; });
+        row.addEventListener('mouseleave', () => { hold = row.contains(document.activeElement); });
+        row.addEventListener('focusin', () => { hold = true; });
+        row.addEventListener('focusout', () => setTimeout(() => { hold = row.matches(':hover') || row.contains(document.activeElement); }, 0));
+        new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(row);
+      }
     }
   </script>
 </BaseLayout>
@@ -392,6 +495,10 @@ const galleryItems = featuredGalleries.map(g => ({
   .pod-card { display: block; color: inherit; }
   .pod-card__cover { display: block; width: 100%; height: 100%; }
   .pod-card__link { display: block; color: inherit; text-decoration: none; }
+  .pod-card__noimg[hidden] { display: none; }
+  .pod-card__img img[hidden] { display: none; }
+  .pod-card__img img, .pod-card__link, .pod-card__sub { transition: opacity 350ms ease, transform var(--transition-slow); }
+  .pod-card.is-fading .pod-card__img img, .pod-card.is-fading .pod-card__link, .pod-card.is-fading .pod-card__sub { opacity: 0; }
   .pod-card__noimg { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; color: var(--brand-primary); }
   .pod-card__img { position: relative; aspect-ratio: 16 / 10; background: #1f1f1f; overflow: hidden; }
   .pod-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--transition-slow); }
@@ -407,32 +514,62 @@ const galleryItems = featuredGalleries.map(g => ({
   [aria-pressed="true"] .pod-ico-play, .pod-bar.is-playing .pod-bar__toggle .pod-ico-play { display: none; }
   [aria-pressed="true"] .pod-ico-pause, .pod-bar.is-playing .pod-bar__toggle .pod-ico-pause { display: block; }
 
-  /* Mini player bar. z-index 800: above the sticky menu (500), below photo
-     viewers/modals (1000+) and the cookie banner (9000+). */
+  /* Floating mini player. z-index 800: above the sticky menu (500), below
+     photo viewers/modals (1000+) and the cookie banner (9000+). */
   .pod-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 800;
-    display: flex; align-items: center; gap: var(--space-2);
-    background: #0e0e0e; color: #fff; border-top: 3px solid var(--brand-primary);
-    padding: 10px max(var(--space-2), calc((100vw - var(--wide-width)) / 2 + var(--space-3)));
+    position: fixed; right: 24px; bottom: 24px; z-index: 800;
+    width: 440px; max-width: calc(100vw - 32px);
+    display: flex; align-items: center; gap: 12px;
+    background: #0e0e0e; color: #fff;
+    border-top: 3px solid var(--brand-primary);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    padding: 12px;
   }
   .pod-bar[hidden] { display: none; }
-  /* Keep the footer reachable: reserve the bar's height while it is open. */
-  :global(body.pod-bar-open) { padding-bottom: 80px; }
+  .pod-bar__img { flex: none; width: 56px; height: 56px; object-fit: cover; display: block; }
+  .pod-bar__img[hidden] { display: none; }
   .pod-bar__toggle {
     flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     background: var(--brand-primary); color: #141414;
   }
-  .pod-bar__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-  .pod-bar__label { font-size: 0.8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pod-bar__track { display: flex; align-items: center; gap: 10px; }
+  .pod-bar__toggle:hover { background: var(--brand-primary-hover); }
+  .pod-bar__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .pod-bar__kicker { font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brand-primary); }
+  .pod-bar__label { font-size: 0.8rem; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pod-bar__track { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
   .pod-bar__track input { flex: 1; min-width: 0; accent-color: var(--brand-primary); }
-  .pod-bar__time { flex: none; font-size: 0.75rem; color: #bdbdbd; font-variant-numeric: tabular-nums; }
+  .pod-bar__time { flex: none; font-size: 0.7rem; color: #bdbdbd; font-variant-numeric: tabular-nums; }
+  .pod-bar__mute {
+    flex: none; width: 32px; height: 32px; padding: 0; border: 0; background: none;
+    color: #bdbdbd; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .pod-bar__mute:hover { color: #fff; }
+  .pod-ico-mute { display: none; }
+  .pod-bar__mute[aria-pressed="true"] .pod-ico-vol { display: none; }
+  .pod-bar__mute[aria-pressed="true"] .pod-ico-mute { display: block; }
+  .pod-bar__track input.pod-bar__vol { flex: none; width: 64px; }
+  /* Touch devices (iOS ignores audio.volume): hardware buttons handle volume,
+     so only the mute button stays. */
+  @media (hover: none) { .pod-bar__track input.pod-bar__vol { display: none; } }
   .pod-bar__close {
-    flex: none; width: 44px; height: 44px; border: 0; background: none; color: #bdbdbd; cursor: pointer;
+    flex: none; align-self: flex-start; width: 32px; height: 32px; margin: -6px -6px 0 0;
+    border: 0; background: none; color: #bdbdbd; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
   .pod-bar__close:hover { color: #fff; }
+
+  /* Phones: slim strip along the bottom edge, clear of the browser's own
+     bottom bar (safe-area inset). */
+  @media (max-width: 600px) {
+    .pod-bar {
+      left: 0; right: 0; bottom: 0; width: auto; max-width: none;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.3);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .pod-bar__img { width: 44px; height: 44px; }
+    :global(body.pod-bar-open) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  }
   .pod-card__kicker {
     display: block; margin-top: 12px;
     font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #A85D00;

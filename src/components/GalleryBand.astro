@@ -1,45 +1,120 @@
 ---
 /**
  * GalleryBand — dark full-width gallery band for the homepages
- * (newspaper-style redesign). One large tile + four smaller ones, taken in
- * GALLERY_ORDER from the page. Deliberately NOT a `.section`: the global
- * landing-page rule paints every `main > .section` white, and this band is
- * black edge to edge. It carries its own bottom margin so the next section's
- * hairline divider keeps the 48px rhythm.
+ * (newspaper-style redesign). One large tile + four smaller ones that rotate
+ * through ALL galleries.
+ *
+ * Order: the gallery with the most recently added photo (images[].added_at)
+ * goes first, into the big tile; the rest follow the page's GALLERY_ORDER.
+ *
+ * Rotation (client-side, after load): every 5 s ONE tile fades to the next
+ * gallery in the queue, tile by tile (big, then the small ones), so the band
+ * never flips at once. It pauses while the pointer or keyboard focus is in
+ * the band, while the band is off screen or the tab is hidden, and never runs
+ * for visitors with prefers-reduced-motion. Images for galleries not yet on
+ * screen are only fetched one step ahead.
+ *
+ * Deliberately NOT a `.section`: the global landing-page rule paints every
+ * `main > .section` white, and this band is black edge to edge. It carries its
+ * own bottom margin so the next section's divider keeps the 48px rhythm.
  */
-interface Item { href: string; image: string; title: string; subtitle?: string }
+interface Item { href: string; image: string; title: string; subtitle?: string; latest?: string }
 interface Props { items: Item[]; lang: 'fi' | 'en' }
 const { items, lang } = Astro.props;
 const isFi = lang === 'fi';
-const [big, ...rest] = items.slice(0, 5);
-const small = rest;
+
+const newest = items.reduce<Item | null>((best, it) =>
+  it.latest && (!best || !best.latest || it.latest > best.latest) ? it : best, null);
+const ordered = newest ? [newest, ...items.filter((i) => i !== newest)] : items;
+// Covers are 600px thumbs — too soft for the big tile, so it uses the
+// gallery's 1400px display version of the same photo (same name pattern the
+// manifest generator writes). Small tiles keep the light thumb.
+const large = (src: string) => src.replace('/thumbs/', '/display/').replace(/_thumb\.(\w+)$/, '_display.$1');
+const withLarge = ordered.map((g) => ({ ...g, imageLarge: large(g.image) }));
+const shown = withLarge.slice(0, 5);
+const queue = withLarge.slice(5);
 ---
 
-{big && (
-  <section class="gb" aria-labelledby={`gb-h-${lang}`}>
+{shown.length > 0 && (
+  <section class="gb" aria-labelledby={`gb-h-${lang}`} data-gb-band>
     <div class="container">
       <div class="gb-head">
         <h2 class="gb-head__h" id={`gb-h-${lang}`}>{isFi ? 'Galleria' : 'Gallery'}</h2>
         <a href={isFi ? '/fi/galleria' : '/en/gallery'} class="gb-pill">{isFi ? 'Kaikki galleriat →' : 'All galleries →'}</a>
       </div>
       <div class="gb-grid">
-        <a href={big.href} class="gb-tile gb-tile--big">
-          <img src={big.image} alt="" loading="lazy" />
-          <span class="gb-tile__text">
-            <span class="gb-tile__title">{big.title}</span>
-            {big.subtitle && <span class="gb-tile__sub">{big.subtitle}</span>}
-          </span>
-        </a>
-        {small.map((g) => (
-          <a href={g.href} class="gb-tile">
-            <img src={g.image} alt="" loading="lazy" />
-            <span class="gb-tile__text"><span class="gb-tile__title">{g.title}</span></span>
+        {shown.map((g, i) => (
+          <a href={g.href} class:list={['gb-tile', i === 0 && 'gb-tile--big']} data-gb-tile>
+            <img src={i === 0 ? g.imageLarge : g.image} data-thumb={g.image} data-large={g.imageLarge} alt="" loading="lazy" />
+            <span class="gb-tile__text">
+              <span class="gb-tile__title">{g.title}</span>
+              {i === 0 && <span class="gb-tile__sub">{g.subtitle}</span>}
+            </span>
           </a>
         ))}
       </div>
+      <script type="application/json" data-gb-queue set:html={JSON.stringify(queue.map(({ href, image, imageLarge, title, subtitle }) => ({ href, image, imageLarge, title, subtitle: subtitle || '' })))}></script>
     </div>
   </section>
 )}
+
+<script>
+  const INTERVAL_MS = 5000;
+  const FADE_MS = 350;
+  document.querySelectorAll<HTMLElement>('[data-gb-band]').forEach((band) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tiles = Array.from(band.querySelectorAll<HTMLAnchorElement>('[data-gb-tile]'));
+    const qEl = band.querySelector('[data-gb-queue]');
+    type G = { href: string; image: string; imageLarge: string; title: string; subtitle: string };
+    let queue: G[] = [];
+    try { queue = JSON.parse(qEl?.textContent || '[]'); } catch { queue = []; }
+    if (!tiles.length || !queue.length) return;
+
+    const read = (t: HTMLAnchorElement): G => ({
+      href: t.getAttribute('href') || '',
+      image: t.querySelector('img')?.dataset.thumb || '',
+      imageLarge: t.querySelector('img')?.dataset.large || '',
+      title: t.querySelector('.gb-tile__title')?.textContent || '',
+      subtitle: t.dataset.sub ?? (t.querySelector('.gb-tile__sub')?.textContent || ''),
+    });
+    tiles.forEach((t) => { t.dataset.sub = read(t).subtitle; });
+    const srcFor = (t: HTMLAnchorElement, g: G) => (t.classList.contains('gb-tile--big') ? g.imageLarge : g.image);
+    const preload = (g?: G, t?: HTMLAnchorElement) => { if (g && t) { const im = new Image(); im.src = srcFor(t, g); } };
+
+    let slot = 0, paused = false, onScreen = false;
+    preload(queue[0], tiles[0]);
+    const step = () => {
+      if (paused || !onScreen || document.hidden) return;
+      const tile = tiles[slot];
+      const next = queue.shift()!;
+      queue.push(read(tile));
+      tile.classList.add('is-fading');
+      setTimeout(() => {
+        tile.setAttribute('href', next.href);
+        const img = tile.querySelector('img')!;
+        img.dataset.thumb = next.image;
+        img.dataset.large = next.imageLarge;
+        img.setAttribute('src', srcFor(tile, next));
+        tile.querySelector('.gb-tile__title')!.textContent = next.title;
+        tile.dataset.sub = next.subtitle;
+        const sub = tile.querySelector('.gb-tile__sub');
+        if (sub) sub.textContent = next.subtitle;
+        const show = () => tile.classList.remove('is-fading');
+        if (img.complete) show(); else { img.onload = show; img.onerror = show; }
+      }, FADE_MS);
+      slot = (slot + 1) % tiles.length;
+      setTimeout(() => preload(queue[0], tiles[slot]), FADE_MS + 50);
+    };
+    setInterval(step, INTERVAL_MS);
+    const pause = () => { paused = true; };
+    const resume = () => { paused = band.matches(':hover') || band.contains(document.activeElement); };
+    band.addEventListener('mouseenter', pause);
+    band.addEventListener('mouseleave', () => { if (!band.contains(document.activeElement)) paused = false; });
+    band.addEventListener('focusin', pause);
+    band.addEventListener('focusout', () => setTimeout(resume, 0));
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(band);
+  });
+</script>
 
 <style>
   .gb { background: #0e0e0e; padding: var(--space-6) 0; margin-bottom: var(--space-6); }
@@ -65,6 +140,9 @@ const small = rest;
   .gb-tile--big { grid-row: span 2; min-height: 380px; }
   .gb-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
   .gb-tile:hover img { transform: scale(1.04); }
+  /* Rotation fade: image and caption fade out, swap, fade back in. */
+  .gb-tile img, .gb-tile__text { transition: opacity 350ms ease, transform var(--transition-slow); }
+  .gb-tile.is-fading img, .gb-tile.is-fading .gb-tile__text { opacity: 0; }
   /* Bottom scrim so white captions stay readable on any photo. */
   .gb-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 55%); }
   .gb-tile__text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: var(--space-2); display: flex; flex-direction: column; gap: 4px; }
