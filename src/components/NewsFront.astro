@@ -33,6 +33,13 @@ const fmtShort = (d: Date) => isFi
   ? d.toLocaleDateString('fi-FI', { day: 'numeric', month: 'numeric' })
   : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
+// Articles store the category's English `name`; the categories collection
+// carries the Finnish `label`. Show the label on /fi, the name on /en.
+const catLabel = new Map(
+  (await getCollection('categories')).map((c) => [c.data.name, c.data.label])
+);
+const cat = (name: string) => (isFi ? catLabel.get(name) ?? name : name);
+
 const articles = (await getCollection('articles', (e) =>
   e.id.startsWith(`${lang}/`) && !e.data.draft
 )).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -42,7 +49,7 @@ const toItem = (a: (typeof articles)[number]) => ({
   href: base + a.id.replace(/^(fi|en)\//, ''),
   title: a.data.title,
   subtitle: a.data.subtitle,
-  category: a.data.category,
+  category: cat(a.data.category),
   date: fmtLong(a.data.date),
   image: a.data.card_image || a.data.featured_image || null,
   focus: (a.data.card_image ? a.data.card_image_focus : a.data.featured_image_focus) || 'center',
@@ -143,6 +150,10 @@ const brief = (await getCollection('pikauutiset', (e) =>
 )}
 
 <style>
+  /* Lead story sits closer to the header than the 64px every other first
+     section gets (global rule in the homepages). */
+  :global(main > .section.nf:first-of-type) { padding-top: var(--space-4); }
+
   .nf a { color: inherit; text-decoration: none; }
   .nf-row a { color: inherit; text-decoration: none; }
 
@@ -241,8 +252,6 @@ const brief = (await getCollection('pikauutiset', (e) =>
   .nf-head {
     display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
     flex-wrap: wrap;
-    border-top: 3px solid #141414;
-    padding-top: 12px;
     margin-bottom: var(--space-3);
   }
   .nf-head__h { font-family: var(--font-headline); font-size: 1.75rem; font-weight: 900; text-transform: uppercase; margin: 0; color: #141414; }
