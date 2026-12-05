@@ -12,7 +12,7 @@ card_image: ''
 card_image_focus: center
 show_hero: true
 image_caption: The yellow Beeline Yamaha 97cc Sprinter drag bike with Duckhams decals in the exhibition hall of the Haas Moto Museum.
-draft: true
+draft: false
 seo_description: "When motorcycles become art: our visit to the Haas Moto Museum, where 227 bikes and Heikki Mikkola's Husqvarna await."
 sources: 'Text and Photos: Photo&Moto'
 ---

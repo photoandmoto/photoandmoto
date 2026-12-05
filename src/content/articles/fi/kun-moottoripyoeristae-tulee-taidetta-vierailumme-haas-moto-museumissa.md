@@ -12,7 +12,7 @@ card_image: ''
 card_image_focus: center
 show_hero: true
 image_caption: Keltainen Beeline Yamaha 97cc Sprinter -kiihdytyspyörä Duckhams-tarroineen Haas Moto Museumin näyttelyhallissa.
-draft: true
+draft: false
 seo_description: 'Kun moottoripyöristä tulee taidetta: vierailumme Haas Moto Museumissa, jossa odottavat 227 pyörää ja Heikki Mikkolan Husqvarna.'
 sources: 'Teksti ja Kuvat: Photo&Moto'
 ---
