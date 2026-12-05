@@ -13,6 +13,7 @@
  * #ff9900 is only used on black or as a fill (see README § Accessibility).
  */
 import { getCollection } from 'astro:content';
+import fs from 'fs';
 
 interface Props { lang: 'fi' | 'en' }
 const { lang } = Astro.props;
@@ -21,10 +22,12 @@ const isFi = lang === 'fi';
 const s = isFi
   ? { brief: 'Lyhyesti', briefAll: 'Kaikki pikauutiset →', briefHref: '/fi/pikauutiset',
       archive: 'Aikakone', archiveAll: 'Kaikki artikkelit →', archiveHref: '/fi/aikakone',
-      latest: 'Uusimmat artikkelit' }
+      latest: 'Uusimmat artikkelit', races: 'Tulevat kilpailut', racesAll: 'Koko kalenteri →',
+      idH: 'Tunnetko tämän kuvan?', idP: 'Vanhat kuvat odottavat tunnistajaa. Ei rekisteröitymistä.', idCta: 'Auta tunnistamaan →', idHref: '/fi/tunnistamatta' }
   : { brief: 'In Brief', briefAll: 'All news flashes →', briefHref: '/en/in-brief',
       archive: 'Time Machine', archiveAll: 'All articles →', archiveHref: '/en/time-machine',
-      latest: 'Latest articles' };
+      latest: 'Latest articles', races: 'Upcoming races', racesAll: 'Full calendar →',
+      idH: 'Do you recognize this photo?', idP: 'Old photos are waiting to be identified. No registration.', idCta: 'Help identify →', idHref: '/en/identify' };
 
 const fmtLong = (d: Date) => isFi
   ? d.toLocaleDateString('fi-FI', { day: 'numeric', month: 'numeric', year: 'numeric' })
@@ -65,6 +68,23 @@ const brief = (await getCollection('pikauutiset', (e) =>
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 5)
   .map((p) => ({ title: p.data.title, date: fmtShort(p.data.date) }));
+
+// Under the In Brief box: the next 3 races if the calendar has any (built at
+// deploy time, like UpcomingRaces), otherwise a Tunnista kuva teaser so the
+// column never ends half-way down the lead story in the off-season.
+let races: { day: number; mon: string; title: string; location: string }[] = [];
+try {
+  const MON = isFi
+    ? ['TAM','HEL','MAA','HUH','TOU','KES','HEI','ELO','SYY','LOK','MAR','JOU']
+    : ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const today = new Date().toISOString().split('T')[0];
+  const all = JSON.parse(fs.readFileSync('public/data/calendar.json', 'utf-8'));
+  races = all
+    .filter((e: any) => e.date >= today)
+    .sort((a: any, b: any) => a.date.localeCompare(b.date))
+    .slice(0, 3)
+    .map((e: any) => { const d = new Date(e.date); return { day: d.getDate(), mon: MON[d.getMonth()], title: e.title, location: e.location }; });
+} catch { races = []; }
 ---
 
 {lead && (
@@ -105,6 +125,7 @@ const brief = (await getCollection('pikauutiset', (e) =>
           </div>
         )}
 
+        <div class="nf-side">
         {brief.length > 0 && (
           <aside class="nf-brief" aria-labelledby={`nf-brief-h-${lang}`}>
             <h3 class="nf-brief__h" id={`nf-brief-h-${lang}`}>{s.brief}</h3>
@@ -119,6 +140,28 @@ const brief = (await getCollection('pikauutiset', (e) =>
             <a href={s.briefHref} class="nf-brief__all">{s.briefAll}</a>
           </aside>
         )}
+
+        {races.length > 0 ? (
+          <section class="nf-races" aria-labelledby={`nf-races-h-${lang}`}>
+            <h3 class="nf-side__h" id={`nf-races-h-${lang}`}>{s.races}</h3>
+            <ul class="nf-races__list">
+              {races.map((r) => (
+                <li class="nf-races__item">
+                  <span class="nf-races__date"><b>{r.day}</b>{r.mon}</span>
+                  <span><span class="nf-races__title">{r.title}</span>{r.location && <span class="nf-races__loc">{r.location}</span>}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="/fi/kalenteri" class="nf-side__link">{s.racesAll}</a>
+          </section>
+        ) : (
+          <a href={s.idHref} class="nf-id">
+            <span class="nf-side__h">{s.idH}</span>
+            <span class="nf-id__p">{s.idP}</span>
+            <span class="nf-side__link">{s.idCta}</span>
+          </a>
+        )}
+        </div>
       </div>
     </div>
   </section>
@@ -248,6 +291,31 @@ const brief = (await getCollection('pikauutiset', (e) =>
     color: var(--brand-primary);
   }
 
+  /* Side column under In Brief */
+  .nf-side { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .nf-side__h {
+    display: block; font-family: var(--font-headline); font-size: 0.9rem; font-weight: 900;
+    letter-spacing: 1.5px; text-transform: uppercase; color: #141414; margin: 0 0 12px;
+  }
+  .nf .nf-side__link {
+    display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; color: #A85D00;
+  }
+  .nf-races { border-top: 3px solid #141414; padding-top: 12px; }
+  .nf-races__list { list-style: none; margin: 0 0 12px; padding: 0; }
+  .nf-races__item { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #E5E5E5; font-size: 0.85rem; line-height: 1.35; }
+  .nf-races__item:first-child { border-top: 0; padding-top: 0; }
+  .nf-races__date { flex: none; min-width: 40px; text-align: center; font-size: 0.65rem; font-weight: 800; color: #A85D00; }
+  .nf-races__date b { display: block; font-size: 1.3rem; font-weight: 900; color: #141414; line-height: 1; }
+  .nf-races__title { display: block; font-weight: 800; text-transform: uppercase; }
+  .nf-races__loc { display: block; color: #6B6B6B; }
+  .nf .nf-id {
+    display: block; border: 3px solid var(--brand-primary); padding: var(--space-3);
+    color: #141414; transition: background var(--transition-fast);
+  }
+  .nf .nf-id:hover { background: #FFF5E6; }
+  .nf-id__p { display: block; font-size: 0.9rem; line-height: 1.45; color: #3d3d3d; margin-bottom: 12px; }
+
   /* Aikakone row */
   .nf-head {
     display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
@@ -278,11 +346,12 @@ const brief = (await getCollection('pikauutiset', (e) =>
 
   @media (max-width: 1100px) {
     .nf-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-    .nf-brief { grid-column: 1 / -1; }
+    .nf-side { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .nf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
     .nf-grid { grid-template-columns: minmax(0, 1fr); }
+    .nf-side { grid-template-columns: minmax(0, 1fr); }
     .nf-stack { border-left: 0; padding-left: 0; border-top: 1px solid #E5E5E5; padding-top: var(--space-3); }
   }
   @media (max-width: 480px) {
