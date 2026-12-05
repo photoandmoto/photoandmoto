@@ -71,7 +71,7 @@ const calFile = path.join(ROOT, 'public/data/calendar.json');
 if (fs.existsSync(calFile)) {
   const cal = JSON.parse(fs.readFileSync(calFile, 'utf-8'));
   const calLines = cal.map(e => `${e.date}: ${e.title} @ ${e.location} (${e.category})`);
-  index.push({ type: 'calendar', title: 'Kilpailukalenteri 2026', url: '/fi/kalenteri/', content: calLines.join('\n') });
+  index.push({ type: 'calendar', title: 'Kilpailukalenteri', url: '/fi/kalenteri/', content: calLines.join('\n') });
 }
 
 // 4. Galleries - include captions for searching (names, places, years)

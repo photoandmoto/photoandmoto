@@ -2,14 +2,17 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const lang = 'fi';
 import fs from 'fs';
+import { COUNTRIES } from '../../data/countries';
 const rawEvents = fs.readFileSync('public/data/calendar.json', 'utf-8');
+// Finnish country names for the flag alt/title text (client script below).
+const countryNames = Object.fromEntries(Object.entries(COUNTRIES).map(([c, n]) => [c, n.fi]));
 ---
-<BaseLayout title="Kilpailukalenteri 2026" lang={lang} description="MXGP, AMA ja SM motocross-kilpailukalenteri 2026">
+<BaseLayout title="Kilpailukalenteri" lang={lang} description="MXGP-, MotoGP-, AMA-, SM- ja SML-kilpailukalenteri: tulevat ja menneet kilpailut kuukausittain.">
   <section class="cal-page">
     <div class="container">
       <div class="section__header">
-        <h1 class="section__title">Kilpailukalenteri 2026</h1>
-        <p class="section__subtitle">MXGP · AMA · SM · SML</p>
+        <h1 class="section__title">Kilpailukalenteri</h1>
+        <p class="section__subtitle">MXGP · MotoGP · AMA · SM · SML · Speedway · Supermoto · Ratakilpailu</p>
       </div>
       <div class="cal-filters" id="calFilters"></div>
       <div class="cal-layout">
@@ -33,12 +36,15 @@ const rawEvents = fs.readFileSync('public/data/calendar.json', 'utf-8');
     </div>
   </section>
 </BaseLayout>
-<script define:vars={{rawEvents}}>
+<script define:vars={{rawEvents, countryNames}}>
 const EVENTS=JSON.parse(rawEvents);
-const CATS={MXGP:'#ff9900',MotoGP:'#E10600',AMA:'#E24B4A',SM:'#1D9E75',SML:'#378ADD',Motocross:'#D4537E',Enduro:'#7F77DD',Trial:'#639922',Muu:'#888'};
+// Small country flag before the location (empty when the event has no country).
+function flag(e){const c=(e.country||'').toLowerCase();const n=countryNames[c];return n?'<img class="cal-flag" src="/flags/'+c+'.svg" width="16" height="12" alt="'+n+'" title="'+n+'">':''}
+const CATS={MXGP:'#ff9900',MotoGP:'#E10600',AMA:'#E24B4A',SM:'#1D9E75',SML:'#378ADD',Motocross:'#D4537E',Enduro:'#7F77DD',Trial:'#639922',Speedway:'#8B5E3C',Supermoto:'#00838F',Ratakilpailu:'#3949AB',Muu:'#888'};
 const MONTH_NAMES=['Tammikuu','Helmikuu','Maaliskuu','Huhtikuu','Toukokuu','Kesäkuu','Heinäkuu','Elokuu','Syyskuu','Lokakuu','Marraskuu','Joulukuu'];
 let curMonth=new Date().getMonth();
-let curYear=2026;
+// Opens on the current month of the current year (was hard-coded to 2026).
+let curYear=new Date().getFullYear();
 let activeFilters=new Set(Object.keys(CATS));
 
 function init(){
@@ -102,7 +108,7 @@ function renderMonth(){
       if(!evts.length){detail.innerHTML='';detail.style.display='none';return}
       detail.style.display='block';
       detail.innerHTML='<h4 class="cal-det-date">'+d+'. '+MONTH_NAMES[curMonth]+' '+curYear+'</h4>'+
-        evts.map(e=>'<div class="cal-det-event"><span class="cal-det-badge" style="background:'+CATS[e.category]+'">'+e.category+'</span><div class="cal-det-title">'+e.title+'</div>'+(e.location?'<div class="cal-det-loc">📍 '+e.location+'</div>':'')+(e.description?'<div class="cal-det-desc">'+e.description+'</div>':'')+'</div>').join('');
+        evts.map(e=>'<div class="cal-det-event"><span class="cal-det-badge" style="background:'+CATS[e.category]+'">'+e.category+'</span><div class="cal-det-title">'+e.title+'</div>'+((e.location||flag(e))?'<div class="cal-det-loc">'+(flag(e)||'📍 ')+(e.location||'')+'</div>':'')+(e.description?'<div class="cal-det-desc">'+e.description+'</div>':'')+'</div>').join('');
       
       container.querySelectorAll('.cal-day').forEach(x=>x.classList.remove('cal-day-sel'));
       day.classList.add('cal-day-sel');
@@ -136,7 +142,7 @@ function renderUpcoming(){
     const d=new Date(e.date);
     const day=d.getDate();
     const mon=MONTH_NAMES[d.getMonth()].substring(0,3);
-    return '<div class="cal-up-item"><div class="cal-up-date"><span class="cal-up-day">'+day+'</span><span class="cal-up-mon">'+mon+'</span></div><div class="cal-up-info"><span class="cal-up-badge" style="background:'+CATS[e.category]+'">'+e.category+'</span><div class="cal-up-title">'+e.title+'</div>'+(e.location?'<div class="cal-up-loc">'+e.location+'</div>':'')+'</div></div>';
+    return '<div class="cal-up-item"><div class="cal-up-date"><span class="cal-up-day">'+day+'</span><span class="cal-up-mon">'+mon+'</span></div><div class="cal-up-info"><span class="cal-up-badge" style="background:'+CATS[e.category]+'">'+e.category+'</span><div class="cal-up-title">'+e.title+'</div>'+((e.location||flag(e))?'<div class="cal-up-loc">'+flag(e)+(e.location||'')+'</div>':'')+'</div></div>';
   }).join('');
 }
 
@@ -144,6 +150,7 @@ init();
 </script>
 <style is:global>
 .cal-page{padding:var(--space-6) 0}
+.cal-flag{display:inline-block;width:16px;height:12px;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .cal-filters{display:flex;gap:8px;margin-bottom:var(--space-4);flex-wrap:wrap}
 .cal-filter{padding:6px 14px;border-radius:20px;font-family:var(--font-headline);font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s;border:2px solid var(--fc);background:transparent;color:var(--fc)}
 .cal-filter-on{background:var(--fc);color:#fff}

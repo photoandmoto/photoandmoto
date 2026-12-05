@@ -375,6 +375,32 @@ is passed.
 
 ---
 
+## Race calendar
+
+All races live in **`public/data/calendar.json`** (one top-level array, all
+years together; past years stay as history). Each event:
+
+```json
+{ "date": "2027-03-07", "title": "…", "location": "Hyvinkää", "country": "fi",
+  "category": "SM", "description": "Round 1" }
+```
+
+- **Edit in Sveltia:** `/admin/` → **Kalenteri** → Kilpailut (a single list,
+  `root: true`). Saving commits to `main` and goes live in ~2 minutes, like
+  articles. Order in the file doesn't matter; everything is sorted by date.
+- **`category`** must be one of MXGP, MotoGP, AMA, SM, SML, Motocross, Enduro,
+  Trial, Speedway, Supermoto, Ratakilpailu (circuit racing), Muu (sets the colour and the filter on `/fi/kalenteri`).
+- **`country`** (optional) is an ISO code from `src/data/countries.ts`; it shows
+  as a small flag (`public/flags/<code>.svg`, MIT `flag-icons`, 4:3) before the
+  location. Real images, not emoji — Windows doesn't render emoji flags. To add
+  a country: add it to `countries.ts`, to the Sveltia dropdown in
+  `public/admin/config.yml`, and copy its SVG into `public/flags/`.
+- **Shown on:** `/fi/kalenteri` (month grid, day details, month list; opens on
+  the current month and year), and on both homepages — the "Tulevat kilpailut"
+  section (next 5) and the right column under Lyhyesti (next 3). The homepage
+  spots are built at deploy time and hide themselves when nothing is upcoming.
+- There is no English calendar page; EN links go to `/fi/kalenteri`.
+
 ## Cookie consent and analytics
 
 `src/components/CookieConsent.astro` is the single place where anything

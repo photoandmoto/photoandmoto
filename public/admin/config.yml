@@ -291,3 +291,87 @@ collections:
     summary: '{{name}}'
     fields:
       - { name: name, label: 'Nimi', widget: string, hint: 'Tämä tallennetaan artikkeleihin kirjoittajan nimeksi. Älä muuta olemassa olevan kirjoittajan nimeä — vanhat artikkelit eivät päivity.' }
+
+  # Race calendar — public/data/calendar.json is a top-level JSON array, edited
+  # here as one list (Sveltia `root: true`). Read at build time by
+  # /fi/kalenteri and the homepage race spots; order doesn't matter (sorted by
+  # date when shown). Country codes must exist in src/data/countries.ts and
+  # have a flag in public/flags/.
+  - name: calendar
+    label: Kalenteri
+    description: 'Kilpailukalenteri. Lisää uusi kilpailu listan loppuun (järjestyksellä ei ole väliä — sivu järjestää päivämäärän mukaan). Tallennus julkaisee muutoksen tuotantoon noin 2 minuutissa.'
+    files:
+      - name: events
+        label: Kilpailut
+        file: public/data/calendar.json
+        format: json
+        fields:
+          - name: events
+            label: Kilpailut
+            label_singular: Kilpailu
+            widget: list
+            root: true
+            collapsed: true
+            summary: '{{fields.date}} · {{fields.category}} · {{fields.title}}'
+            fields:
+              - { name: date, label: 'Päivämäärä', widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, picker_utc: true }
+              - { name: title, label: 'Kilpailun nimi', widget: string }
+              - { name: location, label: 'Paikka', widget: string, required: false, hint: 'Esim. Hyvinkää, tai rata ja kaupunki: Circuit de Barcelona-Catalunya, Spain' }
+              - name: country
+                label: Maa
+                widget: select
+                required: false
+                hint: 'Näytetään lippuna paikan edessä.'
+                options:
+                  - { label: 'Suomi', value: 'fi' }
+                  - { label: 'Alankomaat', value: 'nl' }
+                  - { label: 'Arabiemiirikunnat', value: 'ae' }
+                  - { label: 'Argentiina', value: 'ar' }
+                  - { label: 'Australia', value: 'au' }
+                  - { label: 'Belgia', value: 'be' }
+                  - { label: 'Brasilia', value: 'br' }
+                  - { label: 'Bulgaria', value: 'bg' }
+                  - { label: 'Espanja', value: 'es' }
+                  - { label: 'Etelä-Afrikka', value: 'za' }
+                  - { label: 'Indonesia', value: 'id' }
+                  - { label: 'Intia', value: 'in' }
+                  - { label: 'Irlanti', value: 'ie' }
+                  - { label: 'Iso-Britannia', value: 'gb' }
+                  - { label: 'Italia', value: 'it' }
+                  - { label: 'Itävalta', value: 'at' }
+                  - { label: 'Japani', value: 'jp' }
+                  - { label: 'Kanada', value: 'ca' }
+                  - { label: 'Kiina', value: 'cn' }
+                  - { label: 'Kreikka', value: 'gr' }
+                  - { label: 'Kroatia', value: 'hr' }
+                  - { label: 'Latvia', value: 'lv' }
+                  - { label: 'Liettua', value: 'lt' }
+                  - { label: 'Luxemburg', value: 'lu' }
+                  - { label: 'Malesia', value: 'my' }
+                  - { label: 'Meksiko', value: 'mx' }
+                  - { label: 'Norja', value: 'no' }
+                  - { label: 'Portugali', value: 'pt' }
+                  - { label: 'Puola', value: 'pl' }
+                  - { label: 'Qatar', value: 'qa' }
+                  - { label: 'Ranska', value: 'fr' }
+                  - { label: 'Romania', value: 'ro' }
+                  - { label: 'Ruotsi', value: 'se' }
+                  - { label: 'Saksa', value: 'de' }
+                  - { label: 'San Marino', value: 'sm' }
+                  - { label: 'Saudi-Arabia', value: 'sa' }
+                  - { label: 'Slovakia', value: 'sk' }
+                  - { label: 'Slovenia', value: 'si' }
+                  - { label: 'Sveitsi', value: 'ch' }
+                  - { label: 'Tanska', value: 'dk' }
+                  - { label: 'Thaimaa', value: 'th' }
+                  - { label: 'Turkki', value: 'tr' }
+                  - { label: 'Tšekki', value: 'cz' }
+                  - { label: 'Unkari', value: 'hu' }
+                  - { label: 'Uusi-Seelanti', value: 'nz' }
+                  - { label: 'Viro', value: 'ee' }
+                  - { label: 'Yhdysvallat', value: 'us' }
+              - name: category
+                label: Sarja
+                widget: select
+                options: [MXGP, MotoGP, AMA, SM, SML, Motocross, Enduro, Trial, Speedway, Supermoto, Ratakilpailu, Muu]
+              - { name: description, label: 'Lisätieto', widget: string, required: false, hint: 'Esim. Round 1, luokat tai yhteystieto.' }

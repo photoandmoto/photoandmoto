@@ -3,6 +3,7 @@
     "date": "2026-02-21",
     "title": "Loretta Lynn's Southeast Area Qualifier (AMA Pro-Am)",
     "location": "Hamer, SC",
+    "country": "us",
     "description": "Contact: (423) 323-5497, jane@victory-sports.com, www.victory-sports.com",
     "category": "AMA"
   },
@@ -10,6 +11,7 @@
     "date": "2026-03-01",
     "title": "MotoGP: Thai Grand Prix",
     "location": "Chang International Circuit, Buriram, Thailand",
+    "country": "th",
     "description": "Round 1",
     "category": "MotoGP"
   },
@@ -17,6 +19,7 @@
     "date": "2026-03-07",
     "title": "Wintage snowcross Pello 2025 – Vintage Snowcross – Kansallinen",
     "location": "Kittisvaaran moottoriurheilukeskus",
+    "country": "fi",
     "description": "",
     "category": "Motocross"
   },
@@ -24,6 +27,7 @@
     "date": "2026-03-07",
     "title": "SML SM-jäärata Pihtipudas 2026",
     "location": "Pihtipudas",
+    "country": "fi",
     "description": "Napabull Racing ry",
     "category": "SML"
   },
@@ -31,6 +35,7 @@
     "date": "2026-03-08",
     "title": "MXGP of Argentina",
     "location": "Bariloche, Argentina",
+    "country": "ar",
     "description": "",
     "category": "MXGP"
   },
@@ -38,6 +43,7 @@
     "date": "2026-03-14",
     "title": "SML Snowmobile Grand Prix 2026 – Vintage Snowcross",
     "location": "Koirapuisto",
+    "country": "fi",
     "description": "",
     "category": "SML"
   },
@@ -45,6 +51,7 @@
     "date": "2026-03-15",
     "title": "SML 90. Päijänteen ympäriajo 2026 – Enduro – SM / Kansallinen",
     "location": "Hotelli Tallukka",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -52,6 +59,7 @@
     "date": "2026-03-15",
     "title": "Thor United States Mega Series (AMA Pro-Am)",
     "location": "Muddy Creek Raceway - Blountville, TN",
+    "country": "us",
     "description": "Contact: (423) 323-5497, jane@victory-sports.com, www.victory-sports.com",
     "category": "AMA"
   },
@@ -59,6 +67,7 @@
     "date": "2026-03-22",
     "title": "MXGP of Andalucia",
     "location": "Almonte, Spain",
+    "country": "es",
     "description": "",
     "category": "MXGP"
   },
@@ -66,6 +75,7 @@
     "date": "2026-03-22",
     "title": "SML osakilpailu SM Snowcross Rovaniemi 2026 – Snowcross – SM",
     "location": "Mäntyvaaran crossrata",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -73,6 +83,7 @@
     "date": "2026-03-22",
     "title": "MotoGP: Brazilian Grand Prix",
     "location": "Autódromo Ayrton Senna, Goiânia, Brazil",
+    "country": "br",
     "description": "Round 2",
     "category": "MotoGP"
   },
@@ -80,6 +91,7 @@
     "date": "2026-03-28",
     "title": "SML SM Snowcross Finaali Härmä 2026 – Snowcross",
     "location": "Powerpark",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -87,6 +99,7 @@
     "date": "2026-03-29",
     "title": "MXGP of Switzerland",
     "location": "Frauenfeld, Switzerland",
+    "country": "ch",
     "description": "",
     "category": "MXGP"
   },
@@ -94,6 +107,7 @@
     "date": "2026-03-29",
     "title": "MotoGP: Americas Grand Prix",
     "location": "Circuit of the Americas, Austin, USA",
+    "country": "us",
     "description": "Round 3",
     "category": "MotoGP"
   },
@@ -101,6 +115,7 @@
     "date": "2026-04-12",
     "title": "MXGP of Sardegna",
     "location": "Riola Sardo, Italy",
+    "country": "it",
     "description": "",
     "category": "MXGP"
   },
@@ -108,6 +123,7 @@
     "date": "2026-04-19",
     "title": "MXGP of Trentino",
     "location": "Pietramurata, Italy",
+    "country": "it",
     "description": "",
     "category": "MXGP"
   },
@@ -115,6 +131,7 @@
     "date": "2026-04-25",
     "title": "Pälvi trial TeMK 2026",
     "location": "Tervakoski",
+    "country": "fi",
     "description": "Tervakosken Moottorikerho ry. Kansallinen trial-kilpailu. Luokat: TR1, TR2, TR3, TR4, TR5, TR5J, TR6, TR6J, TR7, TR7J.",
     "category": "Trial"
   },
@@ -122,6 +139,7 @@
     "date": "2026-04-26",
     "title": "Motocross: MX-Liiga",
     "location": "Pori",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -129,6 +147,7 @@
     "date": "2026-04-26",
     "title": "MotoGP: Spanish Grand Prix",
     "location": "Circuito de Jerez, Spain",
+    "country": "es",
     "description": "Round 4",
     "category": "MotoGP"
   },
@@ -136,6 +155,7 @@
     "date": "2026-05-03",
     "title": "MSC Championship MX Series AMA District 34 ProAm",
     "location": "Walden Motocross - Wallkill, NY",
+    "country": "us",
     "description": "Contact: (845) 851-6030",
     "category": "AMA"
   },
@@ -143,6 +163,7 @@
     "date": "2026-05-03",
     "title": "Motocross: MX-Liiga",
     "location": "Hyvinkää",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -150,6 +171,7 @@
     "date": "2026-05-09",
     "title": "SM Trial (MP-taito)",
     "location": "Kirkkonummi",
+    "country": "fi",
     "description": "",
     "category": "Trial"
   },
@@ -157,6 +179,7 @@
     "date": "2026-05-10",
     "title": "Motocross: SM-Motocross",
     "location": "Tampere",
+    "country": "fi",
     "description": "",
     "category": "Motocross"
   },
@@ -164,6 +187,7 @@
     "date": "2026-05-10",
     "title": "MotoGP: French Grand Prix",
     "location": "Le Mans, France",
+    "country": "fr",
     "description": "Round 5",
     "category": "MotoGP"
   },
@@ -171,6 +195,7 @@
     "date": "2026-05-17",
     "title": "HLR Motorsports ProAm (AMA Pro-Am)",
     "location": "HLR Motorsports Park - Huntsville, MO",
+    "country": "us",
     "description": "Contact: (660) 263-4321, hlrmotorsports@gmail.com, hlrmotorsports.net",
     "category": "AMA"
   },
@@ -178,6 +203,7 @@
     "date": "2026-05-17",
     "title": "MotoGP: Catalan Grand Prix",
     "location": "Circuit de Barcelona-Catalunya, Spain",
+    "country": "es",
     "description": "Round 6",
     "category": "MotoGP"
   },
@@ -185,6 +211,7 @@
     "date": "2026-05-24",
     "title": "SML Salpausselkä SM-Enduro 2026 – Enduro – SM",
     "location": "Vierumäen Urheiluopisto",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -192,6 +219,7 @@
     "date": "2026-05-24",
     "title": "MXGP of France",
     "location": "Lacapelle-Marival, France",
+    "country": "fr",
     "description": "",
     "category": "MXGP"
   },
@@ -199,6 +227,7 @@
     "date": "2026-05-24",
     "title": "RPMX & D2MX Points + AMA ProAm",
     "location": "Old Bridge Township Raceway Park - Englishtown, NJ",
+    "country": "us",
     "description": "Contact: (732) 446-7800, racewaypark1965@gmail.com, www.racewaypark.com",
     "category": "AMA"
   },
@@ -206,6 +235,7 @@
     "date": "2026-05-31",
     "title": "MXGP of Germany",
     "location": "Teutschenthal, Germany",
+    "country": "de",
     "description": "",
     "category": "MXGP"
   },
@@ -213,6 +243,7 @@
     "date": "2026-05-31",
     "title": "MotoGP: Italian Grand Prix",
     "location": "Autodromo del Mugello, Italy",
+    "country": "it",
     "description": "Round 7",
     "category": "MotoGP"
   },
@@ -220,6 +251,7 @@
     "date": "2026-06-07",
     "title": "Motocross: MX-Liiga",
     "location": "Imatra",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -227,6 +259,7 @@
     "date": "2026-06-07",
     "title": "Maarata ja Flat Track -kilpailu – Flat Track / Maarata",
     "location": "Teivon ravikeskus",
+    "country": "fi",
     "description": "",
     "category": "Muu"
   },
@@ -234,6 +267,7 @@
     "date": "2026-06-07",
     "title": "Mid Minnesota Challenge (AMA Pro-Am)",
     "location": "BCMX Adventure Park - Cambridge, MN",
+    "country": "us",
     "description": "Contact: (612) 280-8939, bcmxllc@hotmail.com, www.bcmxadventurepark.com",
     "category": "AMA"
   },
@@ -241,6 +275,7 @@
     "date": "2026-06-07",
     "title": "MXGP of Latvia",
     "location": "Kegums, Latvia",
+    "country": "lv",
     "description": "",
     "category": "MXGP"
   },
@@ -248,6 +283,7 @@
     "date": "2026-06-07",
     "title": "MotoGP: Hungarian Grand Prix",
     "location": "Balaton Park Circuit, Hungary",
+    "country": "hu",
     "description": "Round 8",
     "category": "MotoGP"
   },
@@ -255,6 +291,7 @@
     "date": "2026-06-13",
     "title": "SM Trial (Ries)",
     "location": "Hausjärvi",
+    "country": "fi",
     "description": "",
     "category": "Trial"
   },
@@ -262,6 +299,7 @@
     "date": "2026-06-14",
     "title": "Motocross: EMX65 / EMX85 & WOMEN'S (Heinola)",
     "location": "Heinola",
+    "country": "fi",
     "description": "EMX65 / EMX85 & WOMEN'S - Heinolan Moottorikerho ry",
     "category": "Motocross"
   },
@@ -269,6 +307,7 @@
     "date": "2026-06-14",
     "title": "SM Joukkue Trial (Ries)",
     "location": "Hausjärvi",
+    "country": "fi",
     "description": "",
     "category": "Trial"
   },
@@ -276,6 +315,7 @@
     "date": "2026-06-21",
     "title": "MXGP of Italy",
     "location": "Montevarchi, Italy",
+    "country": "it",
     "description": "",
     "category": "MXGP"
   },
@@ -283,6 +323,7 @@
     "date": "2026-06-21",
     "title": "MotoGP: Czech Grand Prix",
     "location": "Automotodrom Brno, Czechia",
+    "country": "cz",
     "description": "Round 9",
     "category": "MotoGP"
   },
@@ -290,6 +331,7 @@
     "date": "2026-06-28",
     "title": "Motocross: SM-Motocross",
     "location": "Karkkila",
+    "country": "fi",
     "description": "",
     "category": "Motocross"
   },
@@ -297,6 +339,7 @@
     "date": "2026-06-28",
     "title": "Sunset Ridge ProAm (AMA Pro-Am)",
     "location": "Sunset Ridge - Walnut, IL",
+    "country": "us",
     "description": "Contact: (815) 379-9534, jan@sunsetridgemx.com, www.sunsetridgemx.com",
     "category": "AMA"
   },
@@ -304,6 +347,7 @@
     "date": "2026-06-28",
     "title": "MXGP of Portugal",
     "location": "Agueda, Portugal",
+    "country": "pt",
     "description": "",
     "category": "MXGP"
   },
@@ -311,6 +355,7 @@
     "date": "2026-06-28",
     "title": "MotoGP: Dutch Grand Prix",
     "location": "TT Circuit Assen, Netherlands",
+    "country": "nl",
     "description": "Round 10",
     "category": "MotoGP"
   },
@@ -318,6 +363,7 @@
     "date": "2026-07-05",
     "title": "MXGP of South Africa",
     "location": "Johannesburg, South Africa",
+    "country": "za",
     "description": "",
     "category": "MXGP"
   },
@@ -325,6 +371,7 @@
     "date": "2026-07-05",
     "title": "Motocross: MX-Liiga",
     "location": "Salo",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -332,6 +379,7 @@
     "date": "2026-07-11",
     "title": "SML Kelkkakuume Sprint Enduro (VET-CUP) 2026 – Enduro – VET-CUP",
     "location": "Ruskotunturi",
+    "country": "fi",
     "description": "",
     "category": "SML"
   },
@@ -339,6 +387,7 @@
     "date": "2026-07-12",
     "title": "CTMX AP7 Classic (AMA Pro-Am)",
     "location": "ChilliTown MX - Chillicothe, OH",
+    "country": "us",
     "description": "Contact: (513) 266-2866, s.plessinger@yahoo.com, chillitownmx.com",
     "category": "AMA"
   },
@@ -346,6 +395,7 @@
     "date": "2026-07-12",
     "title": "Motocross: SM-Motocross",
     "location": "Siilinjärvi",
+    "country": "fi",
     "description": "",
     "category": "Motocross"
   },
@@ -353,6 +403,7 @@
     "date": "2026-07-12",
     "title": "MotoGP: German Grand Prix",
     "location": "Sachsenring, Germany",
+    "country": "de",
     "description": "Round 11",
     "category": "MotoGP"
   },
@@ -360,6 +411,7 @@
     "date": "2026-07-19",
     "title": "MXGP of Great Britain",
     "location": "Foxhill, Great Britain",
+    "country": "gb",
     "description": "",
     "category": "MXGP"
   },
@@ -367,6 +419,7 @@
     "date": "2026-07-19",
     "title": "Motocross: SM-Motocross",
     "location": "Tornio",
+    "country": "fi",
     "description": "",
     "category": "Motocross"
   },
@@ -374,6 +427,7 @@
     "date": "2026-07-26",
     "title": "Motocross: Speedcross SM",
     "location": "Vantaa",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -381,6 +435,7 @@
     "date": "2026-07-26",
     "title": "MXGP of Czech Republic",
     "location": "Loket, Czech Republic",
+    "country": "cz",
     "description": "",
     "category": "MXGP"
   },
@@ -388,6 +443,7 @@
     "date": "2026-08-02",
     "title": "MXGP of Flanders",
     "location": "Lommel, Belgium",
+    "country": "be",
     "description": "",
     "category": "MXGP"
   },
@@ -395,6 +451,7 @@
     "date": "2026-08-02",
     "title": "Motocross: MX-Liiga",
     "location": "Rauma",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -402,6 +459,7 @@
     "date": "2026-08-09",
     "title": "MotoGP: British Grand Prix",
     "location": "Silverstone Circuit, UK",
+    "country": "gb",
     "description": "Round 12",
     "category": "MotoGP"
   },
@@ -409,6 +467,7 @@
     "date": "2026-08-15",
     "title": "SML SISU EXTREME ENDURO Kalpalinna 2026 – Cross Country – Kansallinen",
     "location": "Kalpalinna",
+    "country": "fi",
     "description": "",
     "category": "SML"
   },
@@ -416,6 +475,7 @@
     "date": "2026-08-16",
     "title": "MXGP of Sweden",
     "location": "Uddevalla, Sweden",
+    "country": "se",
     "description": "",
     "category": "MXGP"
   },
@@ -423,6 +483,7 @@
     "date": "2026-08-16",
     "title": "Motocross: MX-Liiga",
     "location": "Mäntyharju",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -430,6 +491,7 @@
     "date": "2026-08-22",
     "title": "SML Numibia No Snow Enduro 2026 – Enduro",
     "location": "Numminen",
+    "country": "fi",
     "description": "",
     "category": "SML"
   },
@@ -437,6 +499,7 @@
     "date": "2026-08-23",
     "title": "MXGP of the Netherlands",
     "location": "Arnhem, Netherlands",
+    "country": "nl",
     "description": "",
     "category": "MXGP"
   },
@@ -444,6 +507,7 @@
     "date": "2026-08-29",
     "title": "Hyvinkää Scramble & Trial",
     "location": "Hyvinkää",
+    "country": "fi",
     "description": "Vintage-tapahtuma, la-su 29.–30.8.2026",
     "category": "Muu"
   },
@@ -451,6 +515,7 @@
     "date": "2026-08-30",
     "title": "Motocross: MX-Liiga",
     "location": "Miehikkälä",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -458,6 +523,7 @@
     "date": "2026-08-30",
     "title": "MotoGP: Aragon Grand Prix",
     "location": "MotorLand Aragón, Spain",
+    "country": "es",
     "description": "Round 13",
     "category": "MotoGP"
   },
@@ -465,6 +531,7 @@
     "date": "2026-08-30",
     "title": "SM Trial (VMK)",
     "location": "Vantaa",
+    "country": "fi",
     "description": "",
     "category": "Trial"
   },
@@ -472,6 +539,7 @@
     "date": "2026-09-05",
     "title": "SML Enduro Sipoo 2026 – Enduro",
     "location": "Sipoo",
+    "country": "fi",
     "description": "",
     "category": "SML"
   },
@@ -479,6 +547,7 @@
     "date": "2026-09-06",
     "title": "MXGP of Turkiye",
     "location": "Afyonkarahisar, Turkiye",
+    "country": "tr",
     "description": "",
     "category": "MXGP"
   },
@@ -486,6 +555,7 @@
     "date": "2026-09-06",
     "title": "Motocross: SM-Motocross",
     "location": "Alavus",
+    "country": "fi",
     "description": "",
     "category": "Motocross"
   },
@@ -493,6 +563,7 @@
     "date": "2026-09-12",
     "title": "SM TRIAL TEMK 2026",
     "location": "Tervakoski",
+    "country": "fi",
     "description": "Tervakosken Moottorikerho ry",
     "category": "Trial"
   },
@@ -500,6 +571,7 @@
     "date": "2026-09-13",
     "title": "Motocross: SM-Motocross",
     "location": "Orimattila",
+    "country": "fi",
     "description": "",
     "category": "Motocross"
   },
@@ -507,6 +579,7 @@
     "date": "2026-09-13",
     "title": "SML Jyhnäharju CC SM 2026 – Cross Country – SM",
     "location": "Jyhnäharjun moottorirata",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -514,6 +587,7 @@
     "date": "2026-09-13",
     "title": "Aztalan Cycle Club ProAm (AMA Pro-Am)",
     "location": "Aztalan Cycle Club - Lake Mills, WI",
+    "country": "us",
     "description": "Contact: aztalanmx.com",
     "category": "AMA"
   },
@@ -521,6 +595,7 @@
     "date": "2026-09-13",
     "title": "MXGP of China",
     "location": "Shanghai, China",
+    "country": "cn",
     "description": "",
     "category": "MXGP"
   },
@@ -528,6 +603,7 @@
     "date": "2026-09-13",
     "title": "MotoGP: San Marino Grand Prix",
     "location": "Misano World Circuit, Italy",
+    "country": "it",
     "description": "Round 14",
     "category": "MotoGP"
   },
@@ -535,6 +611,7 @@
     "date": "2026-09-19",
     "title": "SM Trial (Samk)",
     "location": "Salo",
+    "country": "fi",
     "description": "",
     "category": "Trial"
   },
@@ -542,6 +619,7 @@
     "date": "2026-09-20",
     "title": "MXGP of Australia",
     "location": "Darwin, Australia",
+    "country": "au",
     "description": "",
     "category": "MXGP"
   },
@@ -549,6 +627,7 @@
     "date": "2026-09-20",
     "title": "Motocross: Joukkuekilpailu SM",
     "location": "Heinola",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -556,6 +635,7 @@
     "date": "2026-09-20",
     "title": "Xmas @ Pineridge Raceway (AMA Pro-Am)",
     "location": "X-Mas Motorsports Park - Athelstane, WI",
+    "country": "us",
     "description": "Contact: johnanets@yahoo.com, xmasmotorsportspark.com",
     "category": "AMA"
   },
@@ -563,6 +643,7 @@
     "date": "2026-09-20",
     "title": "MotoGP: Austrian Grand Prix",
     "location": "Red Bull Ring, Spielberg, Austria",
+    "country": "at",
     "description": "Round 15",
     "category": "MotoGP"
   },
@@ -570,6 +651,7 @@
     "date": "2026-09-26",
     "title": "SML Woikoski Feeling enduro 2026 – Enduro",
     "location": "Woikoski Feeling, Nurmaa",
+    "country": "fi",
     "description": "",
     "category": "SML"
   },
@@ -577,6 +659,7 @@
     "date": "2026-10-03",
     "title": "SML East MX Cross Country Kitee SM 2026 – Cross Country – SM",
     "location": "Kitee Race & Event",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -584,6 +667,7 @@
     "date": "2026-10-03",
     "title": "PM Trial (Pohjoismaiden mestaruuskilpailut)",
     "location": "Norja",
+    "country": "no",
     "description": "Ajetaan Norjassa 3.–4. lokakuuta 2026",
     "category": "Trial"
   },
@@ -591,6 +675,7 @@
     "date": "2026-10-04",
     "title": "Motocross of Nations (MXoN)",
     "location": "Ernée Circuit, France",
+    "country": "fr",
     "description": "",
     "category": "Motocross"
   },
@@ -598,6 +683,7 @@
     "date": "2026-10-04",
     "title": "MotoGP: Japanese Grand Prix",
     "location": "Mobility Resort Motegi, Japan",
+    "country": "jp",
     "description": "Round 16",
     "category": "MotoGP"
   },
@@ -605,6 +691,7 @@
     "date": "2026-10-10",
     "title": "SML CrossCountry SM Orimattila 2026 – Cross Country – SM",
     "location": "Orimattilan motocrossrata",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -612,6 +699,7 @@
     "date": "2026-10-11",
     "title": "MotoGP: Indonesian Grand Prix",
     "location": "Mandalika International Circuit, Indonesia",
+    "country": "id",
     "description": "Round 17",
     "category": "MotoGP"
   },
@@ -619,6 +707,7 @@
     "date": "2026-10-24",
     "title": "SML Tampere CC SM 2026 – Cross Country – SM",
     "location": "Tampere",
+    "country": "fi",
     "description": "",
     "category": "SM"
   },
@@ -626,6 +715,7 @@
     "date": "2026-10-25",
     "title": "MotoGP: Australian Grand Prix",
     "location": "Phillip Island Circuit, Australia",
+    "country": "au",
     "description": "Round 18",
     "category": "MotoGP"
   },
@@ -633,6 +723,7 @@
     "date": "2026-10-31",
     "title": "SML Sprint Savonlinna 2026 – Enduro",
     "location": "Savonlinna",
+    "country": "fi",
     "description": "",
     "category": "SML"
   },
@@ -640,6 +731,7 @@
     "date": "2026-11-01",
     "title": "MotoGP: Malaysian Grand Prix",
     "location": "Sepang International Circuit, Malaysia",
+    "country": "my",
     "description": "Round 19",
     "category": "MotoGP"
   },
@@ -647,6 +739,7 @@
     "date": "2026-11-08",
     "title": "MotoGP: Qatar Grand Prix",
     "location": "Lusail International Circuit, Qatar",
+    "country": "qa",
     "description": "Round 20",
     "category": "MotoGP"
   },
@@ -654,6 +747,7 @@
     "date": "2026-11-21",
     "title": "SML Metso II, SML Enduro Sprint 2026 – Enduro",
     "location": "Ruuhijärvi, Hirvelä",
+    "country": "fi",
     "description": "",
     "category": "SML"
   },
@@ -661,7 +755,847 @@
     "date": "2026-11-29",
     "title": "MotoGP: Valencia Grand Prix",
     "location": "Circuit Ricardo Tormo, Valencia, Spain",
+    "country": "es",
     "description": "Round 22",
     "category": "MotoGP"
+  },
+  {
+    "date": "2027-03-07",
+    "title": "MotoGP: Thai Grand Prix",
+    "location": "Chang International Circuit, Buriram, Thailand",
+    "country": "th",
+    "description": "Round 1",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-03-14",
+    "title": "MotoGP: Qatar Grand Prix",
+    "location": "Lusail International Circuit, Qatar",
+    "country": "qa",
+    "description": "Round 2",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-04-04",
+    "title": "MotoGP: Brazilian Grand Prix",
+    "location": "Autódromo Ayrton Senna, Goiânia, Brazil",
+    "country": "br",
+    "description": "Round 3",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-04-11",
+    "title": "MotoGP: Argentine Grand Prix",
+    "location": "Argentina",
+    "country": "ar",
+    "description": "Round 4",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-04-25",
+    "title": "MotoGP: United States Grand Prix",
+    "location": "Circuit of the Americas, Austin, USA",
+    "country": "us",
+    "description": "Round 5",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-05-09",
+    "title": "MotoGP: Spanish Grand Prix",
+    "location": "Circuito de Jerez, Spain",
+    "country": "es",
+    "description": "Round 6",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-05-16",
+    "title": "MotoGP: French Grand Prix",
+    "location": "Le Mans, France",
+    "country": "fr",
+    "description": "Round 7",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-05-30",
+    "title": "MotoGP: Italian Grand Prix",
+    "location": "Autodromo del Mugello, Italy",
+    "country": "it",
+    "description": "Round 8",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-06-13",
+    "title": "MotoGP: Catalan Grand Prix",
+    "location": "Circuit de Barcelona-Catalunya, Spain",
+    "country": "es",
+    "description": "Round 9",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-06-27",
+    "title": "MotoGP: Dutch Grand Prix",
+    "location": "TT Circuit Assen, Netherlands",
+    "country": "nl",
+    "description": "Round 10",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-07-11",
+    "title": "MotoGP: German Grand Prix",
+    "location": "Sachsenring, Germany",
+    "country": "de",
+    "description": "Round 11",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-07-18",
+    "title": "MotoGP: Czech Grand Prix",
+    "location": "Automotodrom Brno, Czechia",
+    "country": "cz",
+    "description": "Round 12",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-08-15",
+    "title": "MotoGP: British Grand Prix",
+    "location": "Silverstone Circuit, UK",
+    "country": "gb",
+    "description": "Round 13",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-08-29",
+    "title": "MotoGP: Austrian Grand Prix",
+    "location": "Red Bull Ring, Spielberg, Austria",
+    "country": "at",
+    "description": "Round 14",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-09-12",
+    "title": "MotoGP: San Marino Grand Prix",
+    "location": "Misano World Circuit, Italy",
+    "country": "it",
+    "description": "Round 15",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-09-19",
+    "title": "MotoGP: Aragon Grand Prix",
+    "location": "MotorLand Aragón, Spain",
+    "country": "es",
+    "description": "Round 16",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-10-03",
+    "title": "MotoGP: Portuguese Grand Prix",
+    "location": "Portugal",
+    "country": "pt",
+    "description": "Round 17",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-10-17",
+    "title": "MotoGP: Japanese Grand Prix",
+    "location": "Mobility Resort Motegi, Japan",
+    "country": "jp",
+    "description": "Round 18",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-10-24",
+    "title": "MotoGP: Malaysian Grand Prix",
+    "location": "Sepang International Circuit, Malaysia",
+    "country": "my",
+    "description": "Round 19",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-10-31",
+    "title": "MotoGP: Indonesian Grand Prix",
+    "location": "Mandalika International Circuit, Indonesia",
+    "country": "id",
+    "description": "Round 20",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-11-14",
+    "title": "MotoGP: Australian Grand Prix",
+    "location": "Phillip Island Circuit, Australia",
+    "country": "au",
+    "description": "Round 21",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-11-28",
+    "title": "MotoGP: Valencia Grand Prix",
+    "location": "Circuit Ricardo Tormo, Valencia, Spain",
+    "country": "es",
+    "description": "Round 22",
+    "category": "MotoGP"
+  },
+  {
+    "date": "2027-02-28",
+    "title": "MXGP of Andalucia",
+    "location": "Almonte, Spain",
+    "country": "es",
+    "description": "Round 1 · WMX & EMX125",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-03-14",
+    "title": "MXGP of Argentina",
+    "location": "Bariloche, Argentina",
+    "country": "ar",
+    "description": "Round 2",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-03-28",
+    "title": "MXGP of Italy",
+    "location": "Montevarchi, Italy",
+    "country": "it",
+    "description": "Round 3 · WMX",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-04-04",
+    "title": "MXGP of Sardegna",
+    "location": "Riola Sardo, Italy",
+    "country": "it",
+    "description": "Round 4 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-04-18",
+    "title": "MXGP of Extremadura",
+    "location": "Mérida, Spain",
+    "country": "es",
+    "description": "Round 5 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-04-25",
+    "title": "MXGP of Trentino",
+    "location": "Pietramurata, Italy",
+    "country": "it",
+    "description": "Round 6 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-05-02",
+    "title": "MXGP of China",
+    "location": "Shanghai, China",
+    "country": "cn",
+    "description": "Round 7",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-05-23",
+    "title": "MXGP of Portugal",
+    "location": "Agueda, Portugal",
+    "country": "pt",
+    "description": "Round 8 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-05-30",
+    "title": "MXGP of France",
+    "location": "Saint-Jean-d'Angély, France",
+    "country": "fr",
+    "description": "Round 9 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-06-13",
+    "title": "MXGP of Latvia",
+    "location": "Kegums, Latvia",
+    "country": "lv",
+    "description": "Round 10 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-06-20",
+    "title": "MXGP of Germany",
+    "location": "Teutschenthal, Germany",
+    "country": "de",
+    "description": "Round 11 · WMX & EMX125",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-06-27",
+    "title": "MXGP of Great Britain",
+    "location": "Foxhill, Great Britain",
+    "country": "gb",
+    "description": "Round 12 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-07-25",
+    "title": "MXGP of Czech Republic",
+    "location": "Loket, Czech Republic",
+    "country": "cz",
+    "description": "Round 13 · EMX65, EMX85 & EMX2T",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-08-01",
+    "title": "MXGP of Flanders",
+    "location": "Lommel, Belgium",
+    "country": "be",
+    "description": "Round 14 · EMX250 & EMX Open",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-08-15",
+    "title": "MXGP of Sweden",
+    "location": "Uddevalla, Sweden",
+    "country": "se",
+    "description": "Round 15 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-08-22",
+    "title": "MXGP of the Netherlands",
+    "location": "Arnhem, Netherlands",
+    "country": "nl",
+    "description": "Round 16 · WMX & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-09-05",
+    "title": "MXGP of Turkiye",
+    "location": "Afyonkarahisar, Turkiye",
+    "country": "tr",
+    "description": "Round 17 · WMX & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-09-12",
+    "title": "MXGP of Ziyang",
+    "location": "Ziyang, China",
+    "country": "cn",
+    "description": "Round 18",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-09-19",
+    "title": "MXGP of Australia",
+    "location": "Darwin, Australia",
+    "country": "au",
+    "description": "Round 19 · WMX",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-10-03",
+    "title": "MXGP of Switzerland",
+    "location": "Paikka vahvistamatta, Switzerland",
+    "country": "ch",
+    "description": "Round 20 · EMX125 & EMX250",
+    "category": "MXGP"
+  },
+  {
+    "date": "2027-07-18",
+    "title": "FIM Junior Motocross World Championship",
+    "location": "Pärnu, Estonia",
+    "country": "ee",
+    "description": "MX Junior",
+    "category": "Motocross"
+  },
+  {
+    "date": "2027-10-10",
+    "title": "Motocross of Nations (MXoN)",
+    "location": "Assen, Netherlands",
+    "country": "nl",
+    "description": "Monster Energy FIM Motocross of Nations",
+    "category": "Motocross"
+  },
+  {
+    "date": "2027-01-30",
+    "title": "SML XVII Karkkilan Sprint Enduro 2027",
+    "location": "Karkkila",
+    "country": "fi",
+    "description": "Karkkilan Moottorikerho ry",
+    "category": "SML"
+  },
+  {
+    "date": "2027-02-07",
+    "title": "Lapland Snowcross SM 1",
+    "location": "Lappi",
+    "country": "fi",
+    "description": "Koskenkylän Kelekkailijat ry · 5.–7.2.",
+    "category": "SML"
+  },
+  {
+    "date": "2027-02-13",
+    "title": "SML HimosLomat SM Enduro",
+    "location": "Himos, Jämsä",
+    "country": "fi",
+    "description": "Jämsän Seudun Moottorikerho ry",
+    "category": "SML"
+  },
+  {
+    "date": "2027-02-13",
+    "title": "Jääspeedwayn PM-kisa",
+    "location": "Kauhajoki",
+    "country": "fi",
+    "description": "Kauhajoen Moottorikerho ry",
+    "category": "Speedway"
+  },
+  {
+    "date": "2027-02-20",
+    "title": "Kangasala SM-Enduro",
+    "location": "Kangasala",
+    "country": "fi",
+    "description": "Kangasalan Moottorikerho ry",
+    "category": "SML"
+  },
+  {
+    "date": "2027-02-27",
+    "title": "Stadioncross Oulu, Extreme Stadium Race 2027",
+    "location": "Oulu",
+    "country": "fi",
+    "description": "Snowcross Oulu ry · 26.–27.2.",
+    "category": "SML"
+  },
+  {
+    "date": "2027-02-27",
+    "title": "SML Sipoo Endurosprint 2027",
+    "location": "Sipoo",
+    "country": "fi",
+    "description": "Sipoon Moottorikerho ry",
+    "category": "SML"
+  },
+  {
+    "date": "2027-03-07",
+    "title": "SM-Snowcross Parikkala",
+    "location": "Parikkala",
+    "country": "fi",
+    "description": "Kärkikuntien Moottorikelkkakerho ry · 6.–7.3.",
+    "category": "SML"
+  },
+  {
+    "date": "2027-03-14",
+    "title": "SML 91. Päijänteen ympäriajo 2027",
+    "location": "Päijänne",
+    "country": "fi",
+    "description": "Helsingin Moottorikerho ry · 13.–14.3.",
+    "category": "SML"
+  },
+  {
+    "date": "2027-05-08",
+    "title": "Sprint enduro",
+    "location": "Riihimäki",
+    "country": "fi",
+    "description": "Riihimäen Moottoripyöräkerho Kahvakopla ry",
+    "category": "SML"
+  },
+  {
+    "date": "2027-05-14",
+    "title": "Endurance Motopark",
+    "location": "Motopark",
+    "country": "fi",
+    "description": "Motopark Racing Club ry",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-05-15",
+    "title": "SVKMK Harjoituskerhokilpailu Botniaring",
+    "location": "Botniaring",
+    "country": "fi",
+    "description": "Suomen Veteraanikilpamoottoripyöräkerho ry · Classic",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-05-22",
+    "title": "SM Supermoto ja Circuit Racing Hyvinkää",
+    "location": "Hyvinkää",
+    "country": "fi",
+    "description": "Reko Racing Club ry",
+    "category": "Supermoto"
+  },
+  {
+    "date": "2027-05-29",
+    "title": "Maarata SM kilpailu Teivo",
+    "location": "Teivo",
+    "country": "fi",
+    "description": "Hämeen Moottorikerho ry",
+    "category": "Muu"
+  },
+  {
+    "date": "2027-05-29",
+    "title": "SML 62. Toukokuunajo",
+    "location": "Orimattila",
+    "country": "fi",
+    "description": "Orimattilan Moottorikerho ry",
+    "category": "SML"
+  },
+  {
+    "date": "2027-06-13",
+    "title": "SM Enduro",
+    "location": "Riihimäki",
+    "country": "fi",
+    "description": "Riihimäen Enduro Seura ry · 12.–13.6.",
+    "category": "SML"
+  },
+  {
+    "date": "2027-07-02",
+    "title": "SVKMK Harjoituskerhokilpailu Botniaring",
+    "location": "Botniaring",
+    "country": "fi",
+    "description": "Suomen Veteraanikilpamoottoripyöräkerho ry · Classic",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-07-03",
+    "title": "SVKMK Ajoleiri ja Harjoituskerhokilpailu Botniaring",
+    "location": "Botniaring",
+    "country": "fi",
+    "description": "Suomen Veteraanikilpamoottoripyöräkerho ry · Classic",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-07-04",
+    "title": "SVKMK Cup kerhokilpailu Botniaring",
+    "location": "Botniaring",
+    "country": "fi",
+    "description": "Suomen Veteraanikilpamoottoripyöräkerho ry · Classic",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-07-04",
+    "title": "WCRC Supermoto 2027",
+    "country": "fi",
+    "description": "West Coast Racing Club ry · 3.–4.7.",
+    "category": "Supermoto"
+  },
+  {
+    "date": "2027-07-08",
+    "title": "Endurance KymiRing",
+    "location": "KymiRing",
+    "country": "fi",
+    "description": "Ring Race Club ry",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-07-11",
+    "title": "Finnish Superbike SM KymiRing 2027",
+    "location": "KymiRing",
+    "country": "fi",
+    "description": "Ring Race Club ry · 9.–11.7.",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-07-25",
+    "title": "SML Finnish Superbike Alastaro 2027",
+    "location": "Alastaro",
+    "country": "fi",
+    "description": "West Coast Racing Club ry · 23.–25.7.",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-08-07",
+    "title": "Speedwayn henkilökohtainen SM-finaali",
+    "location": "Kauhajoki",
+    "country": "fi",
+    "description": "Kauhajoen Moottorikerho ry",
+    "category": "Speedway"
+  },
+  {
+    "date": "2027-08-08",
+    "title": "SML Finnish SuperBike SM Motopark",
+    "location": "Motopark",
+    "country": "fi",
+    "description": "Motopark Racing Club ry · 6.–8.8.",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-08-13",
+    "title": "SVKMK Ajoleiri ja Harjoituskerhokilpailu Kemora",
+    "location": "Kemora",
+    "country": "fi",
+    "description": "Suomen Veteraanikilpamoottoripyöräkerho ry · Classic",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-08-14",
+    "title": "Speedwayn pariajon SM-finaali",
+    "location": "Haapajärvi",
+    "country": "fi",
+    "description": "Haapajärven Moottorikerho ry",
+    "category": "Speedway"
+  },
+  {
+    "date": "2027-08-15",
+    "title": "SVKMK Cup kerhokilpailu Kemora",
+    "location": "Kemora, Veteli",
+    "country": "fi",
+    "description": "Suomen Veteraanikilpamoottoripyöräkerho ry · Classic · 14.–15.8.",
+    "category": "Ratakilpailu"
+  },
+  {
+    "date": "2027-08-28",
+    "title": "Kaivuu ja kuljetus Nurmi Sprint enduro",
+    "location": "Pori",
+    "country": "fi",
+    "description": "Porin Moottorikerho ry",
+    "category": "SML"
+  },
+  {
+    "date": "2027-08-29",
+    "title": "Supermoto SM",
+    "location": "Imatra",
+    "country": "fi",
+    "description": "Imatran Moottorikerho ry · 27.–29.8.",
+    "category": "Supermoto"
+  },
+  {
+    "date": "2027-01-09",
+    "title": "AMA Supercross: Anaheim 1",
+    "location": "Angel Stadium, Anaheim, CA",
+    "country": "us",
+    "description": "Round 1 · SMX round 1",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-01-16",
+    "title": "AMA Supercross: San Diego",
+    "location": "Snapdragon Stadium, San Diego, CA",
+    "country": "us",
+    "description": "Round 2 · SMX round 2",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-01-23",
+    "title": "AMA Supercross: Anaheim 2",
+    "location": "Angel Stadium, Anaheim, CA",
+    "country": "us",
+    "description": "Round 3 · SMX round 3",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-01-30",
+    "title": "AMA Supercross: San Antonio",
+    "location": "Alamodome, San Antonio, TX",
+    "country": "us",
+    "description": "Round 4 · SMX round 4",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-02-06",
+    "title": "AMA Supercross: Tampa",
+    "location": "Raymond James Stadium, Tampa, FL",
+    "country": "us",
+    "description": "Round 5 · SMX round 5",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-02-13",
+    "title": "AMA Supercross: Glendale",
+    "location": "State Farm Stadium, Glendale, AZ",
+    "country": "us",
+    "description": "Round 6 · SMX round 6",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-02-20",
+    "title": "AMA Supercross: Detroit",
+    "location": "Ford Field, Detroit, MI",
+    "country": "us",
+    "description": "Round 7 · SMX round 7",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-02-27",
+    "title": "AMA Supercross: Arlington",
+    "location": "AT&T Stadium, Arlington, TX",
+    "country": "us",
+    "description": "Round 8 · SMX round 8",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-03-06",
+    "title": "AMA Supercross: Daytona",
+    "location": "Daytona International Speedway, Daytona Beach, FL",
+    "country": "us",
+    "description": "Round 9 · SMX round 9",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-03-13",
+    "title": "AMA Supercross: Indianapolis",
+    "location": "Lucas Oil Stadium, Indianapolis, IN",
+    "country": "us",
+    "description": "Round 10 · SMX round 10",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-03-20",
+    "title": "AMA Supercross: Seattle",
+    "location": "Lumen Field, Seattle, WA",
+    "country": "us",
+    "description": "Round 11 · SMX round 11",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-04-03",
+    "title": "AMA Supercross: Foxborough",
+    "location": "Gillette Stadium, Foxborough, MA",
+    "country": "us",
+    "description": "Round 12 · SMX round 12",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-04-10",
+    "title": "AMA Supercross: Baltimore",
+    "location": "M&T Bank Stadium, Baltimore, MD",
+    "country": "us",
+    "description": "Round 13 · SMX round 13",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-04-17",
+    "title": "AMA Supercross: East Rutherford",
+    "location": "MetLife Stadium, East Rutherford, NJ",
+    "country": "us",
+    "description": "Round 14 · SMX round 14",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-04-24",
+    "title": "AMA Supercross: Pittsburgh",
+    "location": "Acrisure Stadium, Pittsburgh, PA",
+    "country": "us",
+    "description": "Round 15 · SMX round 15",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-05-08",
+    "title": "AMA Supercross: Denver",
+    "location": "Empower Field at Mile High, Denver, CO",
+    "country": "us",
+    "description": "Round 16 · SMX round 16",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-05-15",
+    "title": "AMA Supercross: Salt Lake City",
+    "location": "Rice-Eccles Stadium, Salt Lake City, UT",
+    "country": "us",
+    "description": "Round 17 · SMX round 17",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-05-29",
+    "title": "AMA Pro Motocross: Fox Raceway National",
+    "location": "Fox Raceway, Pala, CA",
+    "country": "us",
+    "description": "Round 1 · SMX round 18",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-06-05",
+    "title": "AMA Pro Motocross: Hangtown Motocross Classic",
+    "location": "Prairie City SVRA, Rancho Cordova, CA",
+    "country": "us",
+    "description": "Round 2 · SMX round 19",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-06-12",
+    "title": "AMA Pro Motocross: Thunder Valley National",
+    "location": "Thunder Valley Motocross Park, Lakewood, CO",
+    "country": "us",
+    "description": "Round 3 · SMX round 20",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-06-19",
+    "title": "AMA Pro Motocross: High Point National",
+    "location": "High Point Raceway, Mt. Morris, PA",
+    "country": "us",
+    "description": "Round 4 · SMX round 21",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-07-03",
+    "title": "AMA Pro Motocross: RedBud National",
+    "location": "RedBud MX, Buchanan, MI",
+    "country": "us",
+    "description": "Round 5 · SMX round 22",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-07-10",
+    "title": "AMA Pro Motocross: Southwick National",
+    "location": "The Wick 338, Southwick, MA",
+    "country": "us",
+    "description": "Round 6 · SMX round 23",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-07-17",
+    "title": "AMA Pro Motocross: Spring Creek National",
+    "location": "Spring Creek MX Park, Millville, MN",
+    "country": "us",
+    "description": "Round 7 · SMX round 24",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-07-24",
+    "title": "AMA Pro Motocross: Washougal National",
+    "location": "Washougal MX Park, Washougal, WA",
+    "country": "us",
+    "description": "Round 8 · SMX round 25",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-08-14",
+    "title": "AMA Pro Motocross: Unadilla National",
+    "location": "Unadilla MX, New Berlin, NY",
+    "country": "us",
+    "description": "Round 9 · SMX round 26",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-08-21",
+    "title": "AMA Pro Motocross: Budds Creek National",
+    "location": "Budds Creek Motocross Park, Mechanicsville, MD",
+    "country": "us",
+    "description": "Round 10 · SMX round 27",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-08-28",
+    "title": "AMA Pro Motocross: Ironman National",
+    "location": "Ironman Raceway, Crawfordsville, IN",
+    "country": "us",
+    "description": "Round 11 · SMX round 28",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-09-11",
+    "title": "SMX Playoff 1",
+    "location": "Paikka vahvistamatta, USA",
+    "country": "us",
+    "description": "SuperMotocross (SMX) playoffs",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-09-18",
+    "title": "SMX Playoff 2",
+    "location": "Paikka vahvistamatta, USA",
+    "country": "us",
+    "description": "SuperMotocross (SMX) playoffs",
+    "category": "AMA"
+  },
+  {
+    "date": "2027-09-25",
+    "title": "SMX World Championship Final",
+    "location": "Paikka vahvistamatta, USA",
+    "country": "us",
+    "description": "SuperMotocross (SMX) playoffs",
+    "category": "AMA"
   }
 ]
