@@ -37,7 +37,9 @@ const countryNames = Object.fromEntries(Object.entries(COUNTRIES).map(([c, n]) =
   </section>
 </BaseLayout>
 <script define:vars={{rawEvents, countryNames}}>
-const EVENTS=JSON.parse(rawEvents);
+// Sorted by date (then series) once, so every list below is in date order
+// whatever order the events have in calendar.json.
+const EVENTS=JSON.parse(rawEvents).sort((a,b)=>a.date.localeCompare(b.date)||a.category.localeCompare(b.category));
 // Small country flag before the location (empty when the event has no country).
 function flag(e){const c=(e.country||'').toLowerCase();const n=countryNames[c];return n?'<img class="cal-flag" src="/flags/'+c+'.svg" width="16" height="12" alt="'+n+'" title="'+n+'">':''}
 const CATS={MXGP:'#ff9900',MotoGP:'#E10600',AMA:'#E24B4A',SM:'#1D9E75',SML:'#378ADD',Motocross:'#D4537E',Enduro:'#7F77DD',Trial:'#639922',Speedway:'#8B5E3C',Supermoto:'#00838F',Ratakilpailu:'#3949AB',Muu:'#888'};
@@ -154,7 +156,9 @@ init();
 .cal-filters{display:flex;gap:8px;margin-bottom:var(--space-4);flex-wrap:wrap}
 .cal-filter{padding:6px 14px;border-radius:20px;font-family:var(--font-headline);font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s;border:2px solid var(--fc);background:transparent;color:var(--fc)}
 .cal-filter-on{background:var(--fc);color:#fff}
-.cal-layout{display:grid;grid-template-columns:1fr 320px;gap:var(--space-5)}
+/* Calendar full width; the month's upcoming races sit below it as a row of
+   cards (Dec 2026, was a 320px right sidebar). */
+.cal-layout{display:grid;grid-template-columns:1fr;gap:var(--space-5)}
 .cal-main{min-width:0}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)}
 .cal-nav-btn{background:none;border:2px solid #ddd;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;color:#1D1D1F}
@@ -181,9 +185,9 @@ init();
 .cal-det-title{font-weight:700;font-size:.9rem;margin-bottom:2px}
 .cal-det-loc{font-size:.82rem;color:#6E6E73}
 .cal-det-desc{font-size:.78rem;color:#6E6E73;margin-top:4px}
-.cal-sidebar{min-width:0}
+.cal-sidebar{min-width:0;border-top:3px solid #141414;padding-top:12px}
 .cal-side-title{font-size:1rem;font-weight:800;margin-bottom:var(--space-3);color:#1D1D1F;font-family:var(--font-headline)}
-.cal-upcoming{display:flex;flex-direction:column;gap:8px}
+.cal-upcoming{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .cal-up-item{display:flex;gap:12px;background:#F9F9F9;border-radius:var(--radius-md);padding:10px;transition:box-shadow .15s}
 .cal-up-item:hover{box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .cal-up-date{min-width:44px;text-align:center;background:#000;border-radius:var(--radius-sm);padding:6px 4px;color:#fff}
@@ -194,5 +198,5 @@ init();
 .cal-up-title{font-weight:700;font-size:.82rem;line-height:1.3}
 .cal-up-loc{font-size:.75rem;color:#6E6E73}
 .cal-no-events{color:#6E6E73;font-style:italic}
-@media(max-width:768px){.cal-layout{grid-template-columns:1fr}.cal-day{min-height:50px}.cal-sidebar{margin-top:var(--space-4)}}
+@media(max-width:768px){.cal-layout{grid-template-columns:1fr}.cal-day{min-height:50px}}
 </style>
