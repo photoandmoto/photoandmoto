@@ -60,6 +60,42 @@ const toItem = (a: (typeof articles)[number]) => ({
 });
 
 const lead = articles[0] ? toItem(articles[0]) : null;
+
+// Opening paragraphs of the lead article as plain text, to fill the space
+// under the lead story (newspaper "story continues in the column"). Skips
+// headings, images, quotes, tables and HTML; strips links and emphasis.
+// The column shows as much as fits and fades out (see .nf-lead__excerpt).
+// Hard cap (~900 chars) as a safety net: the CSS already clips the excerpt
+// to the space beside the right-hand block, the cap keeps it short even if
+// styles fail to load. The last paragraph is cut at a sentence end.
+function excerptOf(md: string, maxChars = 900): string[] {
+  const paras = String(md || '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter((p) => p && !/^(#|!\[|>|<|\||-{3,}|\*{3,})/.test(p))
+    .map((p) => p
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/<[^>]+>/g, '')
+      .replace(/[*_`~]+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim())
+    .filter((p) => p.length > 40);
+  const out: string[] = [];
+  let n = 0;
+  for (const p of paras) {
+    if (n >= maxChars) break;
+    const room = maxChars - n;
+    if (p.length <= room) { out.push(p); n += p.length; continue; }
+    const cut = p.slice(0, room);
+    const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+    out.push(end > 80 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…');
+    break;
+  }
+  return out;
+}
+const leadExcerpt = articles[0] ? excerptOf(articles[0].body || '') : [];
+const readMore = isFi ? 'Lue koko juttu →' : 'Read the full story →';
 const secondary = articles.slice(1, 4).map(toItem);
 const row = articles.slice(4, 8).map(toItem);
 
@@ -106,8 +142,21 @@ try {
           </a>
           {lead.subtitle && <p class="nf-lead__sub">{lead.subtitle}</p>}
           <span class="nf-meta">{lead.date}</span>
+          {leadExcerpt.length > 0 && (
+            <>
+              <div class="nf-lead__excerpt" aria-hidden="true">
+                {leadExcerpt.map((p) => <p>{p}</p>)}
+              </div>
+              <a href={lead.href} class="nf-lead__more">{readMore}</a>
+            </>
+          )}
         </article>
 
+        {/* Right-hand block: article stack + In Brief/races side by side, and
+            the Tunnista kuva box under both. The box lives INSIDE this block,
+            so it always sits on the right, under those two columns. */}
+        <div class="nf-right">
+        <div class="nf-right__cols">
         {secondary.length > 0 && (
           <div class="nf-stack">
             {secondary.map((a, i) => (
@@ -143,7 +192,7 @@ try {
           </aside>
         )}
 
-        {races.length > 0 ? (
+        {races.length > 0 && (
           <section class="nf-races" aria-labelledby={`nf-races-h-${lang}`}>
             <h3 class="nf-side__h" id={`nf-races-h-${lang}`}>{s.races}</h3>
             <ul class="nf-races__list">
@@ -156,13 +205,17 @@ try {
             </ul>
             <a href="/fi/kalenteri" class="nf-side__link">{s.racesAll}</a>
           </section>
-        ) : (
-          <a href={s.idHref} class="nf-id">
-            <span class="nf-side__h">{s.idH}</span>
-            <span class="nf-id__p">{s.idP}</span>
-            <span class="nf-side__link">{s.idCta}</span>
-          </a>
         )}
+        </div>
+
+        </div>
+
+        {/* Tunnista kuva shortcut: always shown. */}
+        <a href={s.idHref} class="nf-id">
+          <span class="nf-id__h">{s.idH}</span>
+          <span class="nf-id__p">{s.idP}</span>
+          <span class="nf-id__cta">{s.idCta}</span>
+        </a>
         </div>
       </div>
     </div>
@@ -202,9 +255,22 @@ try {
   .nf a { color: inherit; text-decoration: none; }
   .nf-row a { color: inherit; text-decoration: none; }
 
+  /* Lead story | right-hand block (stack + side columns, Tunnista box below). */
   .nf-grid {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.9fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  /* The divider from the lead story runs down the whole right-hand block,
+     to the bottom of the Tunnista box. */
+  .nf-right {
+    display: flex; flex-direction: column; gap: var(--space-4); min-width: 0;
+    border-left: 1px solid #E5E5E5; padding-left: var(--space-4);
+  }
+  .nf-right__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     gap: var(--space-4);
     align-items: start;
   }
@@ -245,14 +311,28 @@ try {
   .nf-lead__link:hover .nf-lead__title,
   .nf-sec__link:hover .nf-sec__title,
   .nf-card__link:hover .nf-card__title { color: #A85D00; }
+  /* Lead fills its grid row (as tall as the right-hand block); the excerpt
+     takes whatever height is left (flex-basis 0, so it never makes the row
+     taller) and fades out at the bottom. */
+  .nf-lead { align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
+  .nf-lead__excerpt {
+    flex: 1 1 0; min-height: 0; overflow: hidden; margin-top: var(--space-3);
+    border-top: 1px solid #E5E5E5; padding-top: var(--space-3);
+    column-count: 2; column-gap: var(--space-4);
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+    mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  }
+  .nf-lead__excerpt p { margin: 0 0 0.8em; font-size: 0.95rem; line-height: 1.6; color: #3d3d3d; }
+  .nf .nf-lead__more {
+    align-self: flex-start; margin-top: 8px;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #A85D00;
+  }
   .nf-lead__sub { font-size: 1.1rem; line-height: 1.55; color: #3d3d3d; margin: var(--space-2) 0 0; }
 
   /* Secondary stack */
   .nf-stack {
     display: flex;
     flex-direction: column;
-    border-left: 1px solid #E5E5E5;
-    padding-left: var(--space-4);
   }
   .nf-sec { padding-bottom: var(--space-3); margin-bottom: var(--space-3); border-bottom: 1px solid #E5E5E5; }
   .nf-sec:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
@@ -313,11 +393,21 @@ try {
   .nf-races__loc { display: block; color: #6B6B6B; }
   .nf-flag { display: inline-block; width: 16px; height: 12px; margin-right: 6px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); }
   .nf .nf-id {
-    display: block; border: 3px solid var(--brand-primary); padding: var(--space-3);
-    color: #141414; transition: background var(--transition-fast);
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--space-3);
+    border: 3px solid var(--brand-primary);
+    padding: var(--space-2) var(--space-3); color: #141414;
+    transition: background var(--transition-fast);
   }
   .nf .nf-id:hover { background: #FFF5E6; }
-  .nf-id__p { display: block; font-size: 0.9rem; line-height: 1.45; color: #3d3d3d; margin-bottom: 12px; }
+  .nf-id__h {
+    flex: none; font-family: var(--font-headline); font-size: 0.95rem; font-weight: 900;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .nf-id__p { flex: 1 1 240px; font-size: 0.95rem; line-height: 1.45; color: #3d3d3d; }
+  .nf-id__cta {
+    flex: none; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; color: #A85D00;
+  }
 
   /* Aikakone row */
   .nf-head {
@@ -348,14 +438,16 @@ try {
   }
 
   @media (max-width: 1100px) {
-    .nf-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-    .nf-side { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .nf-grid { grid-template-columns: minmax(0, 1fr); }
+    .nf-right { border-left: 0; padding-left: 0; }
+    /* Lead stands alone here, so give the excerpt a fixed short height. */
+    .nf-lead__excerpt { flex: none; max-height: 12rem; }
     .nf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
-    .nf-grid { grid-template-columns: minmax(0, 1fr); }
-    .nf-side { grid-template-columns: minmax(0, 1fr); }
-    .nf-stack { border-left: 0; padding-left: 0; border-top: 1px solid #E5E5E5; padding-top: var(--space-3); }
+    .nf-right__cols { grid-template-columns: minmax(0, 1fr); }
+    .nf-lead__excerpt { column-count: 1; }
+    .nf-stack { border-top: 1px solid #E5E5E5; padding-top: var(--space-3); }
   }
   @media (max-width: 480px) {
     .nf-cards { grid-template-columns: minmax(0, 1fr); }
