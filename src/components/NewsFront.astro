@@ -67,7 +67,8 @@ const brief = (await getCollection('pikauutiset', (e) =>
 ))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 5)
-  .map((p) => ({ title: p.data.title, date: fmtShort(p.data.date) }));
+  // Each item links straight to its own card on the listing page (#slug).
+  .map((p) => ({ title: p.data.title, date: fmtShort(p.data.date), href: `${s.briefHref}#${p.id.replace(/^(fi|en)\//, '')}` }));
 
 // Under the In Brief box: the next 3 races if the calendar has any (built at
 // deploy time, like UpcomingRaces), otherwise a Tunnista kuva teaser so the
@@ -133,7 +134,7 @@ try {
               {brief.map((b) => (
                 <li class="nf-brief__item">
                   <span class="nf-brief__date">{b.date}</span>
-                  <a href={s.briefHref} class="nf-brief__title">{b.title}</a>
+                  <a href={b.href} class="nf-brief__title">{b.title}</a>
                 </li>
               ))}
             </ul>
