@@ -47,33 +47,13 @@ import scrambleData from '../../../public/data/scramble-2026.json';
 const scrambleSnap = scrambleData?.snapshots?.[scrambleData.snapshots.length - 1] ?? null;
 const showScramble = new Date() <= new Date('2026-09-14T23:59:59+03:00');
 
-// Podcast episodes — using archive photos as cover images
-const podcastEpisodes = [
-  {
-    title: 'Heikki Mikkola: Nelinkertainen Motocrossin Maailmanmestari',
-    subtitle: 'Tarina legendaarisesta suomalaiskuljettajasta',
-    href: '/fi/podcast#ep-0',
-    image: '/galleries/hyvinkaa-scramble/display/Heikki Mikkola ja Jaroslav Falta_display.jpg',
-  },
-  {
-    title: 'Honda CR250: Legendan Synty ja Loppu',
-    subtitle: 'Motocrossin ikonisimman pyörän tarina',
-    href: '/fi/podcast#ep-1',
-    image: '/galleries/suomi-70s/display/Arto Vilkman ja Honda CR 250 1979_display.jpg',
-  },
-  {
-    title: 'Suzuki Motocross Racing: From Disastrous Start to Golden Era',
-    subtitle: 'Suzukin tie motocrossin kultaiselle aikakaudelle',
-    href: '/fi/podcast#ep-2',
-    image: '/galleries/international-70s/display/Hyvinkää GP-250 1971 Joel Robertin, Sylvain Geboersin ja Olle Petterssonin Suzukit_display.jpg',
-  },
-  {
-    title: 'Motocross of Nations: Historia ja Voittajat',
-    subtitle: 'Motocross of Nations -kilpailun legendat',
-    href: '/fi/podcast#ep-3',
-    image: '/galleries/international-70s/display/R. De Coster, H.Everts ja A. Malherbe. Motocross Des Nations 500 Ruskeasanta 1979_display.jpg',
-  },
-];
+// Podcast: newest 4 episodes (end of the shared list), newest first. The
+// episode number and /fi/podcast anchor come from the position in the list.
+import { podcastEpisodes as _allEpisodes } from '../../data/podcastEpisodes';
+const podcastEpisodes = _allEpisodes
+  .map((ep, i) => ({ ...ep, n: i + 1, href: `/fi/podcast#ep-${i}` }))
+  .slice(-4)
+  .reverse();
 
 // Build items array for galleries using the existing structure
 // Subtitle is the gallery blurb, not the photo count: a count repeats what the
@@ -127,19 +107,47 @@ const galleryItems = featuredGalleries.map(g => ({
       </div>
       <p class="section-subheading">Kuuntele haastatteluja, tarinoita ja keskusteluja motocrossin legendojen kanssa.</p>
       <div class="pod-row">
-        {podcastEpisodes.map((ep, i) => (
-          <a href={ep.href} class="pod-card">
+        {podcastEpisodes.map((ep) => (
+          <article class="pod-card">
             <div class="pod-card__img">
-              <img src={ep.image} alt="" loading="lazy" />
-              <span class="pod-card__play" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>
-              </span>
+              <a href={ep.href} class="pod-card__cover" tabindex="-1" aria-hidden="true">
+                {ep.image
+                  ? <img src={ep.image} alt="" loading="lazy" />
+                  : <span class="pod-card__noimg"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></span>}
+              </a>
+              <button type="button" class="pod-card__play" data-pod-src={ep.file} data-pod-title={ep.title}
+                      aria-label={`Toista: ${ep.title}`} aria-pressed="false">
+                <svg class="pod-ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+                <svg class="pod-ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+              </button>
             </div>
-            <span class="pod-card__kicker">Jakso {i + 1}</span>
-            <h3 class="pod-card__title">{ep.title}</h3>
-            <p class="pod-card__sub">{ep.subtitle}</p>
-          </a>
+            <a href={ep.href} class="pod-card__link">
+              <span class="pod-card__kicker">Jakso {ep.n}</span>
+              <h3 class="pod-card__title">{ep.title}</h3>
+            </a>
+            <p class="pod-card__sub">{ep.short}</p>
+          </article>
         ))}
+      </div>
+
+      {/* Mini player — one shared <audio>, shown once a card's ▶ is pressed. */}
+      <div class="pod-bar" id="podBar" hidden>
+        <button type="button" class="pod-bar__toggle" id="podBarToggle" aria-label="Tauko">
+          <svg class="pod-ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+          <svg class="pod-ico-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <div class="pod-bar__main">
+          <span class="pod-bar__label">Podcast · <span id="podBarTitle"></span></span>
+          <div class="pod-bar__track">
+            <span class="pod-bar__time" id="podBarCur">0:00</span>
+            <input type="range" id="podBarSeek" min="0" max="100" step="0.1" value="0" aria-label="Kohta jaksossa" />
+            <span class="pod-bar__time" id="podBarDur">0:00</span>
+          </div>
+        </div>
+        <button type="button" class="pod-bar__close" id="podBarClose" aria-label="Sulje soitin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+        <audio id="podAudio" preload="none"></audio>
       </div>
     </div>
   </section>
@@ -182,6 +190,59 @@ const galleryItems = featuredGalleries.map(g => ({
       </div>
     </div>
   </section>
+
+  <script>
+    // Homepage podcast playback: one shared <audio>, driven by the card ▶
+    // buttons and the mini bar. The card title/picture still link to
+    // /fi/podcast for the full list.
+    const audio = document.getElementById('podAudio') as HTMLAudioElement | null;
+    const bar = document.getElementById('podBar');
+    if (audio && bar) {
+      const toggle = document.getElementById('podBarToggle')!;
+      const close = document.getElementById('podBarClose')!;
+      const title = document.getElementById('podBarTitle')!;
+      const seek = document.getElementById('podBarSeek') as HTMLInputElement;
+      const cur = document.getElementById('podBarCur')!;
+      const dur = document.getElementById('podBarDur')!;
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.pod-card__play'));
+      let active: HTMLButtonElement | null = null;
+      const fmt = (t: number) => {
+        if (!isFinite(t)) return '0:00';
+        const m = Math.floor(t / 60), s = Math.floor(t % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+      };
+      const sync = () => {
+        const playing = !audio.paused;
+        bar.classList.toggle('is-playing', playing);
+        toggle.setAttribute('aria-label', playing ? 'Tauko' : 'Toista');
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(playing && b === active)));
+      };
+      buttons.forEach((btn) => btn.addEventListener('click', () => {
+        if (active === btn) { audio.paused ? audio.play() : audio.pause(); return; }
+        active = btn;
+        audio.src = btn.dataset.podSrc || '';
+        title.textContent = btn.dataset.podTitle || '';
+        bar.hidden = false;
+        document.body.classList.add('pod-bar-open');
+        audio.play().catch(() => sync());
+      }));
+      toggle.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+      close.addEventListener('click', () => {
+        audio.pause(); audio.removeAttribute('src'); audio.load();
+        active = null; bar.hidden = true; sync();
+        document.body.classList.remove('pod-bar-open');
+      });
+      seek.addEventListener('input', () => {
+        if (isFinite(audio.duration)) audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+      });
+      audio.addEventListener('timeupdate', () => {
+        cur.textContent = fmt(audio.currentTime);
+        if (isFinite(audio.duration) && audio.duration > 0) seek.value = String((audio.currentTime / audio.duration) * 100);
+      });
+      audio.addEventListener('loadedmetadata', () => { dur.textContent = fmt(audio.duration); });
+      ['play', 'pause', 'ended'].forEach((ev) => audio.addEventListener(ev, sync));
+    }
+  </script>
 </BaseLayout>
 
 <style>
@@ -328,15 +389,50 @@ const galleryItems = featuredGalleries.map(g => ({
 
   /* Podcast row — same card language as the Aikakone row in NewsFront. */
   .pod-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
-  .pod-card { display: block; color: inherit; text-decoration: none; }
+  .pod-card { display: block; color: inherit; }
+  .pod-card__cover { display: block; width: 100%; height: 100%; }
+  .pod-card__link { display: block; color: inherit; text-decoration: none; }
+  .pod-card__noimg { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; color: var(--brand-primary); }
   .pod-card__img { position: relative; aspect-ratio: 16 / 10; background: #1f1f1f; overflow: hidden; }
   .pod-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--transition-slow); }
-  .pod-card:hover .pod-card__img img { transform: scale(1.03); }
+  .pod-card__cover:hover img { transform: scale(1.03); }
   .pod-card__play {
-    position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px;
+    position: absolute; left: 12px; bottom: 12px; width: 48px; height: 48px;
     display: flex; align-items: center; justify-content: center;
-    background: var(--brand-primary); color: #141414; border-radius: 999px;
+    background: var(--brand-primary); color: #141414; border: 0; border-radius: 999px;
+    cursor: pointer; transition: background var(--transition-fast), transform var(--transition-fast);
   }
+  .pod-card__play:hover { background: var(--brand-primary-hover); transform: scale(1.06); }
+  .pod-ico-pause { display: none; }
+  [aria-pressed="true"] .pod-ico-play, .pod-bar.is-playing .pod-bar__toggle .pod-ico-play { display: none; }
+  [aria-pressed="true"] .pod-ico-pause, .pod-bar.is-playing .pod-bar__toggle .pod-ico-pause { display: block; }
+
+  /* Mini player bar. z-index 800: above the sticky menu (500), below photo
+     viewers/modals (1000+) and the cookie banner (9000+). */
+  .pod-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 800;
+    display: flex; align-items: center; gap: var(--space-2);
+    background: #0e0e0e; color: #fff; border-top: 3px solid var(--brand-primary);
+    padding: 10px max(var(--space-2), calc((100vw - var(--wide-width)) / 2 + var(--space-3)));
+  }
+  .pod-bar[hidden] { display: none; }
+  /* Keep the footer reachable: reserve the bar's height while it is open. */
+  :global(body.pod-bar-open) { padding-bottom: 80px; }
+  .pod-bar__toggle {
+    flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand-primary); color: #141414;
+  }
+  .pod-bar__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .pod-bar__label { font-size: 0.8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pod-bar__track { display: flex; align-items: center; gap: 10px; }
+  .pod-bar__track input { flex: 1; min-width: 0; accent-color: var(--brand-primary); }
+  .pod-bar__time { flex: none; font-size: 0.75rem; color: #bdbdbd; font-variant-numeric: tabular-nums; }
+  .pod-bar__close {
+    flex: none; width: 44px; height: 44px; border: 0; background: none; color: #bdbdbd; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pod-bar__close:hover { color: #fff; }
   .pod-card__kicker {
     display: block; margin-top: 12px;
     font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #A85D00;
