@@ -673,10 +673,11 @@ Dec 2026. Top to bottom:
 
 1. **Front grid** (`NewsFront.astro`): lead story (newest article, big image +
    headline + subtitle) | stack of articles 2–4 | right column with the
-   **Lyhyesti / In Brief** box (5 newest pikauutiset, black) and under it
-   either the **next 3 races** from `public/data/calendar.json` or, when no
-   race is upcoming, a **"Tunnetko tämän kuvan?"** shortcut box linking to the
-   identify page. (Open decision: whether to show both in race season.)
+   **Lyhyesti / In Brief** box (5 newest pikauutiset, black, each item links to
+   its own card) and under it the **next 3 races** from
+   `public/data/calendar.json` (hidden when none are upcoming). Under the middle
+   and right columns (spanning both), an orange-bordered **"Tunnetko tämän
+   kuvan?"** box links to the identify page; it is always shown.
 2. **Aikakone / Time Machine row** (`NewsFront.astro`): articles 5–8 as cards.
    Each article appears once on the page; everything is ordered by date only.
    Category labels: `/fi` shows the Finnish `label` from the `categories`
