@@ -39,7 +39,6 @@ const moreItems = lang === 'fi'
       { href: '/fi/mxgp-2026', label: 'MXGP 2026' },
       { href: '/fi/tilastot', label: 'Tilastot' },
       { href: '/fi/kalenteri', label: 'Kalenteri' },
-      { href: '/fi/haku', label: 'AI-haku' },
       { href: '/fi/podcast', label: 'Podcast' },
       { href: '/fi/tunnistamatta', label: 'Tunnista kuva' },
       { href: '/fi/toimitus', label: 'Toimituskeskus' },
@@ -352,10 +351,23 @@ const mobileFlatItems = [
     transition: opacity 0.2s ease, visibility 0s linear 0s;
   }
 
-  /* Desktop menu below 1280px has no room for the wordmark's reserved
-     space (FI row needs 1252px with it), so it is left out there; the bar
-     still sticks. */
-  @media (min-width: 1000px) and (max-width: 1279px) {
+  /* Desktop (>= 1000px): the menu starts at the container's left edge,
+     lined up with the ticker's NYT LUETUIMMAT label. The wordmark takes no
+     space in the row — it sits in the page margin just left of the content
+     (right: 100% of the container + its 24px padding = a 24px gap), so it
+     can never push the links. It needs ~200px of margin, i.e. a viewport of
+     >= 1760px (container max 1360px); below that it is left out on desktop
+     and the bar still sticks. The menu-button bar (<= 999px) is unchanged. */
+  @media (min-width: 1000px) {
+    .nav-row-inner { position: relative; }
+    .nav-wordmark {
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+  @media (min-width: 1000px) and (max-width: 1759px) {
     .nav-wordmark { display: none; }
   }
 

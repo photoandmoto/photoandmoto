@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-import LatestSidebar from '../../components/LatestSidebar.astro';
+import NewsFront from '../../components/NewsFront.astro';
+import GalleryBand from '../../components/GalleryBand.astro';
 import UpcomingRaces from '../../components/UpcomingRaces.astro';
-import RotatingHeroSplit from '../../components/RotatingHeroSplit.astro';
 import MysteryHelpBlock from '../../components/MysteryHelpBlock.astro';
 import { getCollection } from 'astro:content';
 import { ui } from '../../i18n/ui';
@@ -14,25 +13,6 @@ const fmt = (d: Date) =>
 const lang = 'fi';
 const t = ui[lang];
 
-const articles = (await getCollection('articles', (entry) =>
-  entry.id.startsWith('fi/') && !entry.data.draft
-)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
-const slugFor = (a: any) => `/fi/aikakone/${a.id.replace(/^fi\//, '')}`;
-const imgFor = (a: any) => a.data.card_image || a.data.featured_image;
-const focusFor = (a: any) => a.data.card_image ? a.data.card_image_focus : a.data.featured_image_focus;
-
-// Featured hero + sidebar: 1 hero article + 5 sidebar articles (1 lead + 4 compact rows)
-const featuredArticle = articles[0];
-const sidebarArticles = articles.slice(1, 6);
-const sidebarItems = sidebarArticles.map(a => ({
-  href: slugFor(a),
-  image: imgFor(a),
-  title: a.data.title,
-  subtitle: a.data.subtitle || fmt(a.data.date),
-  category: a.data.category,
-  focus: focusFor(a),
-}));
 
 const _galleriesUnsorted = await getCollection('galleries');
 
@@ -67,33 +47,17 @@ import scrambleData from '../../../public/data/scramble-2026.json';
 const scrambleSnap = scrambleData?.snapshots?.[scrambleData.snapshots.length - 1] ?? null;
 const showScramble = new Date() <= new Date('2026-09-14T23:59:59+03:00');
 
-// Podcast episodes — using archive photos as cover images
-const podcastEpisodes = [
-  {
-    title: 'Heikki Mikkola: Nelinkertainen Motocrossin Maailmanmestari',
-    subtitle: 'Tarina legendaarisesta suomalaiskuljettajasta',
-    href: '/fi/podcast#ep-0',
-    image: '/galleries/hyvinkaa-scramble/display/Heikki Mikkola ja Jaroslav Falta_display.jpg',
-  },
-  {
-    title: 'Honda CR250: Legendan Synty ja Loppu',
-    subtitle: 'Motocrossin ikonisimman pyörän tarina',
-    href: '/fi/podcast#ep-1',
-    image: '/galleries/suomi-70s/display/Arto Vilkman ja Honda CR 250 1979_display.jpg',
-  },
-  {
-    title: 'Suzuki Motocross Racing: From Disastrous Start to Golden Era',
-    subtitle: 'Suzukin tie motocrossin kultaiselle aikakaudelle',
-    href: '/fi/podcast#ep-2',
-    image: '/galleries/international-70s/display/Hyvinkää GP-250 1971 Joel Robertin, Sylvain Geboersin ja Olle Petterssonin Suzukit_display.jpg',
-  },
-  {
-    title: 'Motocross of Nations: Historia ja Voittajat',
-    subtitle: 'Motocross of Nations -kilpailun legendat',
-    href: '/fi/podcast#ep-3',
-    image: '/galleries/international-70s/display/R. De Coster, H.Everts ja A. Malherbe. Motocross Des Nations 500 Ruskeasanta 1979_display.jpg',
-  },
-];
+// Podcast: all episodes newest first. The first 4 are rendered; the rest
+// rotate in (one card every 7 s, see the script at the bottom). The episode
+// number and /fi/podcast anchor come from the position in the shared list.
+import { podcastEpisodes as _allEpisodes } from '../../data/podcastEpisodes';
+const _podAll = _allEpisodes
+  .map((ep, i) => ({ ...ep, n: i + 1, href: `/fi/podcast#ep-${i}` }))
+  .reverse();
+const podcastEpisodes = _podAll.slice(0, 4);
+const podQueue = _podAll.slice(4).map((ep) => ({
+  n: ep.n, href: ep.href, title: ep.title, short: ep.short, file: ep.file, image: ep.image || '',
+}));
 
 // Build items array for galleries using the existing structure
 // Subtitle is the gallery blurb, not the photo count: a count repeats what the
@@ -102,6 +66,8 @@ const podcastEpisodes = [
 const galleryItems = featuredGalleries.map(g => ({
   href: `/fi/galleria/${g.data.slug}`,
   image: `/galleries/${g.data.slug}/${g.data.cover_image}`,
+  // Newest added_at in the gallery: GalleryBand puts the freshest gallery first.
+  latest: g.data.images.reduce((m: string, i: any) => (i.added_at && i.added_at > m ? i.added_at : m), ''),
   title: g.data.title,
   subtitle: g.data.description || t['gallery.photoCount'].replace('{count}', g.data.images.length.toString()),
 }));
@@ -114,33 +80,8 @@ const galleryItems = featuredGalleries.map(g => ({
 >
   <h1 class="sr-only">Photo & Moto — Vauhtia ja elämää linssin läpi</h1>
 
-  {/* ===== Featured hero + sidebar (articles) ===== */}
-  {featuredArticle && (
-    <section class="section featured-grid-section">
-      <div class="container">
-        <div class="section-header-row">
-          <h2 class="section-heading">Uusimmat artikkelit</h2>
-          <a href="/fi/aikakone" class="section-all-link">Kaikki artikkelit →</a>
-        </div>
-        <p class="section-subheading">Lue tuoreimmat motocross-uutiset, kilpailuraportit, historiatarinat ja kuljettajahaastattelut.</p>
-        <div class="featured-row">
-          <ArticleCard
-            href={slugFor(featuredArticle)}
-            image={imgFor(featuredArticle)}
-            category={featuredArticle.data.category}
-            title={featuredArticle.data.title}
-            subtitle={featuredArticle.data.subtitle}
-            size="lg"
-            textBelow
-            focus={focusFor(featuredArticle)}
-          />
-          {sidebarItems.length > 0 && (
-            <LatestSidebar items={sidebarItems} />
-          )}
-        </div>
-      </div>
-    </section>
-  )}
+  {/* ===== Newspaper front: lead + stack + In Brief, then Aikakone row ===== */}
+  <NewsFront lang="fi" />
 
   {/* ===== Upcoming races band ===== */}
   <UpcomingRaces />
@@ -160,21 +101,10 @@ const galleryItems = featuredGalleries.map(g => ({
     </section>
   )}
 
-  {/* ===== Gallery section (rotating 1 big + 3 stacked) ===== */}
-  {featuredGalleries.length > 0 && (
-    <section class="section gallery-section">
-      <div class="container">
-        <div class="section-header-row">
-          <h2 class="section-heading">Galleria</h2>
-          <a href="/fi/galleria" class="section-all-link">Kaikki galleriat →</a>
-        </div>
-        <p class="section-subheading">Tutustu suomalaisen ja kansainvälisen motocrossin kuviin 1960-luvulta nykypäivään.</p>
-        <RotatingHeroSplit items={galleryItems} variant="sidebar" intervalMs={6500} />
-      </div>
-    </section>
-  )}
+  {/* ===== Gallery band (dark, 1 big + 4) ===== */}
+  <GalleryBand items={galleryItems} lang="fi" />
 
-  {/* ===== Podcast section (rotating 1 big + 3 stacked) ===== */}
+  {/* ===== Podcast: compact row of 4 episode cards ===== */}
   <section class="section podcast-section">
     <div class="container">
       <div class="section-header-row">
@@ -182,7 +112,59 @@ const galleryItems = featuredGalleries.map(g => ({
         <a href="/fi/podcast" class="section-all-link">Kaikki jaksot →</a>
       </div>
       <p class="section-subheading">Kuuntele haastatteluja, tarinoita ja keskusteluja motocrossin legendojen kanssa.</p>
-      <RotatingHeroSplit items={podcastEpisodes} variant="sidebar" />
+      <div class="pod-row" id="podRow">
+        {podcastEpisodes.map((ep) => (
+          <article class="pod-card">
+            <div class="pod-card__img">
+              <a href={ep.href} class="pod-card__cover" tabindex="-1" aria-hidden="true">
+                <img src={ep.image || undefined} alt="" loading="lazy" hidden={!ep.image} />
+                <span class="pod-card__noimg" hidden={!!ep.image}><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></span>
+              </a>
+              <button type="button" class="pod-card__play" data-pod-src={ep.file} data-pod-title={ep.title} data-pod-img={ep.image || ""}
+                      aria-label={`Toista: ${ep.title}`} aria-pressed="false">
+                <svg class="pod-ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+                <svg class="pod-ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+              </button>
+            </div>
+            <a href={ep.href} class="pod-card__link">
+              <span class="pod-card__kicker">Jakso {ep.n}</span>
+              <h3 class="pod-card__title">{ep.title}</h3>
+            </a>
+            <p class="pod-card__sub">{ep.short}</p>
+          </article>
+        ))}
+      </div>
+
+      <script type="application/json" id="podQueue" set:html={JSON.stringify(podQueue)}></script>
+
+      {/* Floating mini player — one shared <audio>, shown once a card's ▶ is
+          pressed. A tile in the bottom-right corner on desktop, a slim strip
+          along the bottom edge on phones. */}
+      <div class="pod-bar" id="podBar" role="region" aria-label="Podcast-soitin" hidden>
+        <img class="pod-bar__img" id="podBarImg" alt="" hidden />
+        <button type="button" class="pod-bar__toggle" id="podBarToggle" aria-label="Tauko">
+          <svg class="pod-ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+          <svg class="pod-ico-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <div class="pod-bar__main">
+          <span class="pod-bar__kicker">Podcast</span>
+          <span class="pod-bar__label" id="podBarTitle"></span>
+          <div class="pod-bar__track">
+            <span class="pod-bar__time" id="podBarCur">0:00</span>
+            <input type="range" id="podBarSeek" min="0" max="100" step="0.1" value="0" aria-label="Kohta jaksossa" />
+            <span class="pod-bar__time" id="podBarDur">0:00</span>
+            <button type="button" class="pod-bar__mute" id="podBarMute" aria-label="Mykistä" aria-pressed="false">
+              <svg class="pod-ico-vol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+              <svg class="pod-ico-mute" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg>
+            </button>
+            <input type="range" class="pod-bar__vol" id="podBarVol" min="0" max="1" step="0.05" value="1" aria-label="Äänenvoimakkuus" />
+          </div>
+        </div>
+        <button type="button" class="pod-bar__close" id="podBarClose" aria-label="Sulje soitin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+        <audio id="podAudio" preload="none"></audio>
+      </div>
     </div>
   </section>
 
@@ -224,6 +206,146 @@ const galleryItems = featuredGalleries.map(g => ({
       </div>
     </div>
   </section>
+
+  <script>
+    // Homepage podcast playback: one shared <audio>, driven by the card ▶
+    // buttons and the mini bar. The card title/picture still link to
+    // /fi/podcast for the full list.
+    const audio = document.getElementById('podAudio') as HTMLAudioElement | null;
+    const bar = document.getElementById('podBar');
+    if (audio && bar) {
+      const toggle = document.getElementById('podBarToggle')!;
+      const close = document.getElementById('podBarClose')!;
+      const title = document.getElementById('podBarTitle')!;
+      const seek = document.getElementById('podBarSeek') as HTMLInputElement;
+      const cur = document.getElementById('podBarCur')!;
+      const dur = document.getElementById('podBarDur')!;
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.pod-card__play'));
+      let active: HTMLButtonElement | null = null;
+      const fmt = (t: number) => {
+        if (!isFinite(t)) return '0:00';
+        const m = Math.floor(t / 60), s = Math.floor(t % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+      };
+      const sync = () => {
+        const playing = !audio.paused;
+        bar.classList.toggle('is-playing', playing);
+        toggle.setAttribute('aria-label', playing ? 'Tauko' : 'Toista');
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(playing && b === active)));
+      };
+      buttons.forEach((btn) => btn.addEventListener('click', () => {
+        if (active === btn) { audio.paused ? audio.play() : audio.pause(); return; }
+        active = btn;
+        audio.src = btn.dataset.podSrc || '';
+        title.textContent = btn.dataset.podTitle || '';
+        const img = document.getElementById('podBarImg') as HTMLImageElement;
+        if (btn.dataset.podImg) { img.src = btn.dataset.podImg; img.hidden = false; }
+        else { img.removeAttribute('src'); img.hidden = true; }
+        bar.hidden = false;
+        document.body.classList.add('pod-bar-open');
+        audio.play().catch(() => sync());
+      }));
+      toggle.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+      close.addEventListener('click', () => {
+        audio.pause(); audio.removeAttribute('src'); audio.load();
+        active = null; bar.hidden = true; sync();
+        document.body.classList.remove('pod-bar-open');
+      });
+      seek.addEventListener('input', () => {
+        if (isFinite(audio.duration)) audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+      });
+      audio.addEventListener('timeupdate', () => {
+        cur.textContent = fmt(audio.currentTime);
+        if (isFinite(audio.duration) && audio.duration > 0) seek.value = String((audio.currentTime / audio.duration) * 100);
+      });
+      audio.addEventListener('loadedmetadata', () => { dur.textContent = fmt(audio.duration); });
+      ['play', 'pause', 'ended'].forEach((ev) => audio.addEventListener(ev, sync));
+
+      // Volume + mute. The level is remembered per browser (localStorage is
+      // optional: private modes can throw, so it is wrapped).
+      const vol = document.getElementById('podBarVol') as HTMLInputElement;
+      const mute = document.getElementById('podBarMute')!;
+      try {
+        const saved = parseFloat(localStorage.getItem('pm_pod_volume') || '');
+        if (saved >= 0 && saved <= 1) { audio.volume = saved; vol.value = String(saved); }
+      } catch {}
+      const syncVol = () => {
+        const muted = audio.muted || audio.volume === 0;
+        mute.setAttribute('aria-pressed', String(muted));
+        mute.setAttribute('aria-label', muted ? 'Poista mykistys' : 'Mykistä');
+        vol.value = String(audio.muted ? 0 : audio.volume);
+      };
+      vol.addEventListener('input', () => {
+        audio.volume = Number(vol.value);
+        audio.muted = audio.volume === 0;
+        try { localStorage.setItem('pm_pod_volume', String(audio.volume)); } catch {}
+      });
+      mute.addEventListener('click', () => {
+        if (audio.muted || audio.volume === 0) {
+          audio.muted = false;
+          if (audio.volume === 0) audio.volume = 0.5;
+        } else {
+          audio.muted = true;
+        }
+      });
+      audio.addEventListener('volumechange', syncVol);
+      syncVol();
+
+      // Rotation: every 7 s one card swaps to the next episode in the queue.
+      // Paused while an episode is playing, while the pointer or focus is in
+      // the row, while it is off screen or the tab is hidden; never runs with
+      // prefers-reduced-motion. The card loaded in the player is never swapped.
+      const row = document.getElementById('podRow');
+      type Ep = { n: number; href: string; title: string; short: string; file: string; image: string };
+      let podQueue: Ep[] = [];
+      try { podQueue = JSON.parse(document.getElementById('podQueue')?.textContent || '[]'); } catch {}
+      if (row && podQueue.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const cards = Array.from(row.querySelectorAll<HTMLElement>('.pod-card'));
+        const readCard = (c: HTMLElement): Ep => {
+          const b = c.querySelector<HTMLButtonElement>('.pod-card__play')!;
+          return {
+            n: Number((c.querySelector('.pod-card__kicker')?.textContent || '').replace(/\D/g, '')),
+            href: c.querySelector('.pod-card__link')?.getAttribute('href') || '',
+            title: b.dataset.podTitle || '', short: c.querySelector('.pod-card__sub')?.textContent || '',
+            file: b.dataset.podSrc || '', image: b.dataset.podImg || '',
+          };
+        };
+        const writeCard = (c: HTMLElement, e: Ep) => {
+          const b = c.querySelector<HTMLButtonElement>('.pod-card__play')!;
+          b.dataset.podSrc = e.file; b.dataset.podTitle = e.title; b.dataset.podImg = e.image;
+          b.setAttribute('aria-label', `Toista: ${e.title}`);
+          c.querySelectorAll('a').forEach((a) => a.setAttribute('href', e.href));
+          const img = c.querySelector<HTMLImageElement>('.pod-card__img img')!;
+          const noimg = c.querySelector<HTMLElement>('.pod-card__noimg')!;
+          if (e.image) { img.src = e.image; img.hidden = false; noimg.hidden = true; }
+          else { img.removeAttribute('src'); img.hidden = true; noimg.hidden = false; }
+          c.querySelector('.pod-card__kicker')!.textContent = `Jakso ${e.n}`;
+          c.querySelector('.pod-card__title')!.textContent = e.title;
+          c.querySelector('.pod-card__sub')!.textContent = e.short;
+        };
+        const preloadEp = (e?: Ep) => { if (e && e.image) { const im = new Image(); im.src = e.image; } };
+        preloadEp(podQueue[0]);
+        let slot = 0, hold = false, visible = false;
+        setInterval(() => {
+          if (hold || !visible || document.hidden || !audio.paused) return;
+          let tries = cards.length;
+          while (tries-- && cards[slot].querySelector('.pod-card__play') === active) slot = (slot + 1) % cards.length;
+          const card = cards[slot];
+          if (card.querySelector('.pod-card__play') === active) return;
+          const next = podQueue.shift()!;
+          podQueue.push(readCard(card));
+          card.classList.add('is-fading');
+          setTimeout(() => { writeCard(card, next); card.classList.remove('is-fading'); preloadEp(podQueue[0]); }, 350);
+          slot = (slot + 1) % cards.length;
+        }, 7000);
+        row.addEventListener('mouseenter', () => { hold = true; });
+        row.addEventListener('mouseleave', () => { hold = row.contains(document.activeElement); });
+        row.addEventListener('focusin', () => { hold = true; });
+        row.addEventListener('focusout', () => setTimeout(() => { hold = row.matches(':hover') || row.contains(document.activeElement); }, 0));
+        new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(row);
+      }
+    }
+  </script>
 </BaseLayout>
 
 <style>
@@ -240,14 +362,15 @@ const galleryItems = featuredGalleries.map(g => ({
     font-family: var(--font-headline);
     font-size: 1.75rem;
     font-weight: 900;
+    text-transform: uppercase;
     color: var(--text-primary);
     margin: 0;
   }
 
   .section-subheading {
     font-family: var(--font-headline);
-    font-size: 1.35rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 500;
     color: var(--text-secondary);
     line-height: 1.3;
     margin: 0 0 var(--space-4);
@@ -275,18 +398,6 @@ const galleryItems = featuredGalleries.map(g => ({
     text-decoration: none;
   }
 
-  /* ===== Featured hero + sidebar layout ===== */
-  .featured-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: var(--space-3);
-    align-items: stretch;
-  }
-
-  .featured-row > article {
-    min-height: 420px;
-  }
-
   /* Section rhythm: all sections are white with the same vertical padding.
      Every section after the first opens with a 1px hairline the width of the
      content container, so the space above the line (previous section's
@@ -304,11 +415,14 @@ const galleryItems = featuredGalleries.map(g => ({
   :global(main > .section ~ .section) {
     padding-top: 0;
   }
+  /* Newspaper style: each section after the first opens with a 3px black
+     rule and an uppercase heading 12px below it (was a 1px grey hairline
+     with 48px below). */
   :global(main > .section ~ .section > .container::before) {
     content: "";
     display: block;
-    border-top: 1px solid #E5E5E5;
-    margin-bottom: var(--space-6);
+    border-top: 3px solid #141414;
+    margin-bottom: 12px;
   }
 
 
@@ -376,10 +490,104 @@ const galleryItems = featuredGalleries.map(g => ({
     }
   }
 
+  /* Podcast row — same card language as the Aikakone row in NewsFront. */
+  .pod-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .pod-card { display: block; color: inherit; }
+  .pod-card__cover { display: block; width: 100%; height: 100%; }
+  .pod-card__link { display: block; color: inherit; text-decoration: none; }
+  .pod-card__noimg[hidden] { display: none; }
+  .pod-card__img img[hidden] { display: none; }
+  .pod-card__img img, .pod-card__link, .pod-card__sub { transition: opacity 350ms ease, transform var(--transition-slow); }
+  .pod-card.is-fading .pod-card__img img, .pod-card.is-fading .pod-card__link, .pod-card.is-fading .pod-card__sub { opacity: 0; }
+  .pod-card__noimg { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; color: var(--brand-primary); }
+  .pod-card__img { position: relative; aspect-ratio: 16 / 10; background: #1f1f1f; overflow: hidden; }
+  .pod-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--transition-slow); }
+  .pod-card__cover:hover img { transform: scale(1.03); }
+  .pod-card__play {
+    position: absolute; left: 12px; bottom: 12px; width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand-primary); color: #141414; border: 0; border-radius: 999px;
+    cursor: pointer; transition: background var(--transition-fast), transform var(--transition-fast);
+  }
+  .pod-card__play:hover { background: var(--brand-primary-hover); transform: scale(1.06); }
+  .pod-ico-pause { display: none; }
+  [aria-pressed="true"] .pod-ico-play, .pod-bar.is-playing .pod-bar__toggle .pod-ico-play { display: none; }
+  [aria-pressed="true"] .pod-ico-pause, .pod-bar.is-playing .pod-bar__toggle .pod-ico-pause { display: block; }
+
+  /* Floating mini player. z-index 800: above the sticky menu (500), below
+     photo viewers/modals (1000+) and the cookie banner (9000+). */
+  .pod-bar {
+    position: fixed; right: 24px; bottom: 24px; z-index: 800;
+    width: 440px; max-width: calc(100vw - 32px);
+    display: flex; align-items: center; gap: 12px;
+    background: #0e0e0e; color: #fff;
+    border-top: 3px solid var(--brand-primary);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    padding: 12px;
+  }
+  .pod-bar[hidden] { display: none; }
+  .pod-bar__img { flex: none; width: 56px; height: 56px; object-fit: cover; display: block; }
+  .pod-bar__img[hidden] { display: none; }
+  .pod-bar__toggle {
+    flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand-primary); color: #141414;
+  }
+  .pod-bar__toggle:hover { background: var(--brand-primary-hover); }
+  .pod-bar__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .pod-bar__kicker { font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brand-primary); }
+  .pod-bar__label { font-size: 0.8rem; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pod-bar__track { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+  .pod-bar__track input { flex: 1; min-width: 0; accent-color: var(--brand-primary); }
+  .pod-bar__time { flex: none; font-size: 0.7rem; color: #bdbdbd; font-variant-numeric: tabular-nums; }
+  .pod-bar__mute {
+    flex: none; width: 32px; height: 32px; padding: 0; border: 0; background: none;
+    color: #bdbdbd; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .pod-bar__mute:hover { color: #fff; }
+  .pod-ico-mute { display: none; }
+  .pod-bar__mute[aria-pressed="true"] .pod-ico-vol { display: none; }
+  .pod-bar__mute[aria-pressed="true"] .pod-ico-mute { display: block; }
+  .pod-bar__track input.pod-bar__vol { flex: none; width: 64px; }
+  /* Touch devices (iOS ignores audio.volume): hardware buttons handle volume,
+     so only the mute button stays. */
+  @media (hover: none) { .pod-bar__track input.pod-bar__vol { display: none; } }
+  .pod-bar__close {
+    flex: none; align-self: flex-start; width: 32px; height: 32px; margin: -6px -6px 0 0;
+    border: 0; background: none; color: #bdbdbd; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pod-bar__close:hover { color: #fff; }
+
+  /* Phones: slim strip along the bottom edge, clear of the browser's own
+     bottom bar (safe-area inset). */
+  @media (max-width: 600px) {
+    .pod-bar {
+      left: 0; right: 0; bottom: 0; width: auto; max-width: none;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.3);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .pod-bar__img { width: 44px; height: 44px; }
+    :global(body.pod-bar-open) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  }
+  .pod-card__kicker {
+    display: block; margin-top: 12px;
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #A85D00;
+  }
+  .pod-card__title {
+    font-family: var(--font-headline); font-size: 1.05rem; line-height: 1.25; font-weight: 800;
+    text-transform: uppercase; margin: 6px 0 0; color: #141414;
+  }
+  .pod-card:hover .pod-card__title { color: #A85D00; }
+  .pod-card__sub { font-size: 0.85rem; line-height: 1.45; color: #4a4a4a; margin: 6px 0 0; }
+  @media (max-width: 1100px) { .pod-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .pod-row { grid-template-columns: minmax(0, 1fr); } }
+
   .cta-section__heading {
     font-family: var(--font-headline);
     font-size: 1.75rem;
     font-weight: 900;
+    text-transform: uppercase;
     color: var(--text-primary);
     margin: 0 0 var(--space-4);
   }
@@ -393,7 +601,7 @@ const galleryItems = featuredGalleries.map(g => ({
   .cta-card {
     display: block;
     background: #0e0e0e;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     padding: var(--space-4);
     text-decoration: none;
     transition: transform 0.2s ease, background 0.2s ease;
@@ -434,12 +642,6 @@ const galleryItems = featuredGalleries.map(g => ({
 
   /* Responsive breakpoints */
   @media (max-width: 900px) {
-    .featured-row {
-      grid-template-columns: 1fr;
-    }
-    .featured-row > article {
-      min-height: 320px;
-    }
     .cta-grid {
       grid-template-columns: 1fr;
     }

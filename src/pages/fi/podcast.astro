@@ -2,36 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import heroImage from '../../assets/site/hero-podcast.jpg';
+import { podcastEpisodes } from '../../data/podcastEpisodes';
 
 const lang = 'fi';
 
-const episodes = [
-  {
-    title: 'Heikki Mikkola: Nelinkertainen Motocrossin Maailmanmestari',
-    description: 'Tarina legendaarisesta suomalaiskuljettajasta, joka voitti neljä motocrossin maailmanmestaruutta.',
-    file: '/audio/Heikki Mikkola_ Nelinkertainen Motocrossin Maailmanmestari.mp3',
-  },
-  {
-    title: 'Honda CR250: Legendan Synty ja Loppu',
-    description: 'Honda CR250:n tarina – motocrossin ikonisimman pyörän nousu ja tuotannon päättyminen.',
-    file: '/audio/Honda CR250_ Legendan Synty ja Loppu.mp3',
-  },
-  {
-    title: 'Suzuki Motocross Racing: From Disastrous Start to Golden Era',
-    description: 'Suzukin tie motocrossin katastrofaalisesta alusta kultaiselle aikakaudelle.',
-    file: '/audio/Suzuki Motocross Racing_ From Disastrous Start to Golden Era.mp3',
-  },
-  {
-    title: 'Motocross of Nations: Historia ja Voittajat',
-    description: 'Motocross of Nations -kilpailun historia ja sen merkittävimmät voittajat vuosien varrelta.',
-    file: '/audio/Motocross of Nations_ Historia ja Voittajat.mp3',
-  },
-  {
-    title: 'Danny "Magoo" Chandlerin perintö motocrossissa',
-    description: 'Muisto Danny Chandlerista – lahjakkuudesta, joka jätti lähtemättömän jäljen motocrossiin.',
-    file: '/audio/Danny _Magoo_ Chandlerin perintö motocrossissa.mp3',
-  },
-];
+// Episode list lives in src/data/podcastEpisodes.ts (shared with the homepage).
+const episodes = podcastEpisodes;
 ---
 
 <BaseLayout 

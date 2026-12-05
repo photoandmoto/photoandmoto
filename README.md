@@ -465,7 +465,6 @@ functions/
     submissions.js      Hyväksynnät (Phase 3): list + reject submissions
     request-access.js   Access-request flow step 1
     verify-access-request.js  Access-request flow step 2
-    search.js           Site search (Gemini-assisted)
     deploy.js           Julkaise tuotantoon — fires DEPLOY_HOOK_PRODUCTION
   _lib/auth.js          Auth lib: requireAuth, session helpers, shared utils
   oauth/                GitHub OAuth proxy for Sveltia login
@@ -563,10 +562,13 @@ and the ticker scroll away normally; only the black menu bar
   **IntersectionObserver** on `.header-logo-row` that sets `.is-stuck` on the
   bar. No scroll listeners. While faded out it is `visibility: hidden`, so
   it is out of the tab order and the accessibility tree.
-- **Reserved space:** the wordmark always takes up its width and only its
-  opacity animates, so the nav links never move. (Animating the width made all
-  six links slide ~184px at once, which read as a jump.) The trade-off is an
-  empty ~160px gap left of ETUSIVU at the top of the page.
+- **No reserved space (desktop, Dec 2026):** on the desktop bar the wordmark
+  is `position: absolute` in the page margin just left of the content
+  (`right: 100%` of the container), so ETUSIVU starts at the container's left
+  edge, lined up with the ticker's NYT LUETUIMMAT label, and the links never
+  move. Only its opacity animates. (Animating its width once made all six
+  links slide ~184px at once, which read as a jump; the earlier fix reserved
+  its width, which left an empty ~160px gap before ETUSIVU.)
 - **Desktop menu vs menu button:** the desktop links show from **1000px**; below
   that (≤ 999px) the bar switches to the menu button. The gap between links is
   fluid, `clamp(8px, 7.5vw - 64px, 32px)`: 32px at ≥ 1280px (unchanged look),
@@ -576,10 +578,11 @@ and the ticker scroll away normally; only the black menu bar
   i.e. 948px at the 8px minimum; 1000px leaves room for a 17px Windows
   scrollbar plus ~20px spare. EN needs ~50px less. Re-measure if menu labels
   change (see Backlog § Main menu overflow — fixed).
-- **Where the wordmark shows:** at **≥ 1280px** and on the **menu-button bar
-  (360–999px)**. At 1000–1279px it is `display: none` (FI needs 1252px with
-  its reserved space); below 360px it is left out because menu button +
-  wordmark + search + FI/EN don't fit. The bar still sticks in both ranges.
+- **Where the wordmark shows:** at **≥ 1760px** (enough page margin for it
+  beside the 1360px container) and on the **menu-button bar (360–999px)**. At
+  1000–1759px it is `display: none`; below 360px it is left out because menu
+  button + wordmark + search + FI/EN don't fit. The bar still sticks in all
+  ranges.
 - **Menu-button bar (≤ 999px):** a slim 44px bar with the menu button, the wordmark
   (16px; 14px below 375px), search, and FI/EN. The menu button is
   `flex: none` so the wordmark's reserved space can never squeeze it. The
@@ -698,7 +701,7 @@ built into the component.
 - **Database:** Cloudflare D1 (edge SQLite) — IAM, submissions, mystery photos + comments
 - **Image storage:** Cloudflare R2 — bucket `photoandmoto-uploads` exists; migration from repo planned (see `INFRASTRUCTURE.md`)
 - **Transactional email:** Resend — access requests, provisioning, submission notifications, rejection emails
-- **AI:** Gemini API (`gemini-2.5-flash`, **retiring Oct 2026 — see Backlog**) — pikauutinen generation (`generate-article.js`: JSON mode on, `maxOutputTokens: 8192`, 50 req/IP/hour) + site search (`search.js`: no JSON mode, 1500 tokens)
+- **AI:** Gemini API (`gemini-2.5-flash`, **retiring Oct 2026 — see Backlog**) — pikauutinen generation (`generate-article.js`: JSON mode on, `maxOutputTokens: 8192`, 50 req/IP/hour). The Gemini-based AI-haku site search (`/fi/haku`, `search.js`) was removed in Dec 2026; `/fi/haku` and `/en/haku` 301 to the Pagefind search
 - **Auth:** GitHub OAuth (Sveltia login); GitHub App + in-Worker JWT (publish pipeline); custom IAM (contributors/editors)
 - **CI/CD:** GitHub Actions + Cloudflare Pages auto-deploy
 - **Languages:** Finnish (`fi`), English (`en`)
@@ -824,7 +827,6 @@ Google's deprecations page); new keys already get 404 "no longer available to
 new users" for `gemini-2.5-flash`. **Not started.** Files that use it:
 
 - `functions/api/generate-article.js` — pikauutinen generation
-- `functions/api/search.js` — site search
 - `scripts/scrape-mxgp.py` — scheduled MXGP scraper (GitHub Actions secret
   `GEMINI_API_KEY`); would fail quietly and leave the data stale
 - `test_gemini.py` — local test script

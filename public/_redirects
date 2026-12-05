@@ -1,2 +1,9 @@
 # Root path redirect is handled by functions/index.js
 # (geo + cookie + bot-aware — see that file's header comment)
+
+# AI-haku (Gemini site search) was removed in Dec 2026; old links go to the
+# Pagefind search pages.
+/fi/haku    /fi/etsi    301
+/fi/haku/   /fi/etsi    301
+/en/haku    /en/search  301
+/en/haku/   /en/search  301
