@@ -19,17 +19,17 @@ sources: 'Text and Photos: Photo&Moto'
 
 Let's be honest: "motorcycle museum" sounds like a dusty hall full of old bikes and fading signs. That's pretty much what we expected as we turned into [4301 N. Beltwood Parkway in Farmers Branch](https://maps.app.goo.gl/fCdt5dBsL9G6bTZj7), just north of Dallas. Then we walked inside, and in about ten seconds we fell silent. The kind of silence you find in an art gallery, except this art has carburetors.
 
-### The man who started over again and again
+## The man who started over again and again
 
 You can't understand this place without knowing Bobby Haas. He studied law at Harvard and made deals on Wall Street in the 1980s. At 47, he left the financial sector, picked up a camera, and forged a career as a wildlife photographer that took him to National Geographic. Many would have stopped there. Bobby became a beginner again at over 60, this time with motorcycles, and the museum was born from that.
 
 How did it start? Not with a superbike. His first motorcycle was a Ural sidecar rig bought in 2014. We admire that.
 
-### The Hunt
+## The Hunt
 
 Starting in 2016, Bobby and his partner Stacey Mayfield traveled the world looking for rare, significant machines, meeting builders, and buying their work. This wasn't a shopping spree. As Stacey recalls, when a bike caught Bobby's eye, they would fly out to see it, and they were strict about what made the cut because space was limited. The result is over 230 motorcycles collected in about five years. The museum's current roster lists 227 of them, with models ranging from 1899 to 2022.
 
-### Loss and Return
+## Loss and Return
 
 Bobby passed away in 2021 at the age of 74. The museum had to close, and no one knew what would happen to the collection.
 
@@ -41,7 +41,7 @@ Investors have now secured the museum's future. It moved about 21 kilometers nor
 
 In Stacey's words: "Bobby is still our guiding star."
 
-### The racetrack is where the sound gets louder
+## The racetrack is where the sound gets louder
 
 ![Kawasaki H1R 500 three-cylinder two-stroke from 1970](/images/PXL_20261205_171852300.MP.jpg "Kawasaki H1R 500 three-cylinder two-stroke from 1970")
 
@@ -67,7 +67,7 @@ Then comes our favorite weirdo – the same bike featured at the beginning of th
 
 And don't walk past the speedway bike either. A bare frame, tan saddle, narrow tires, and no brakes to speak of – and at its heart, one of the rarest engines in the building: the MSM V-twin. Only one was ever made, in 1967, built by an Australian father and son, Clarry and Allan Meirs. They also raced together in sidecar speedway, with Clarry as the driver and Allan in the sidecar. Then the story takes a twist. Shortly after, the engine was stolen and vanished for decades until it popped up in a place no one expected. Once found, the builder who bought it, Tilbury, tracked down Allan Meirs, who was still alive in Australia, and engine builder Bill Combs restored it to its original glory. Today, it lives just outside Dallas, a 1000cc V-twin built to slide sideways on oval tracks. Just looking at it makes your palms sweat.
 
-### You can't escape Heikki Mikkola, not even in Texas
+## You can't escape Heikki Mikkola, not even in Texas
 
 ![Heikki Mikkola's 1974 world championship Husqvarna replica.](/images/Mikkola%20replica%201974.jpg "Heikki Mikkola's 1974 world championship Husqvarna replica.")
 
@@ -81,9 +81,9 @@ The museum displays the bike over a mirror so you can see every surface, every w
 
 ![Motocross classics in a row: 1974 Husqvarna CR400, 1974 Maico 450, circa 1975 Bultaco Pursang, and circa 1965 Greeves Challenger](/images/crosseja.jpg "Motocross classics in a row: 1974 Husqvarna CR400, 1974 Maico 450, circa 1975 Bultaco Pursang, and circa 1965 Greeves Challenger")
 
-Behind the lineup, early motorcycles hang on the wall above their painted shadows, as if old machines are watching the new generation. Thousands of miles away from Mikkeli, a small piece of Finnish motocross history stands proudly in Texas. Of course it does. You can't escape Heikki Mikkola.
+Behind the lineup, early motorcycles hang on the wall above their painted shadows, as if old machines are watching the new generation. Thousands of miles away from Finland, a small piece of Finnish motocross history stands proudly in Texas. Of course it does. You can't escape Heikki Mikkola.
 
-### A tribute to where it all began
+## A tribute to where it all began
 
 !["Mister Fahrenheit": polished aluminum, lime-green details, and a Moto Guzzi engine – built for the Bonneville salt flats.](/images/Mr%20farenheit.jpg "\"Mister Fahrenheit\": polished aluminum, lime-green details, and a Moto Guzzi engine – built for the Bonneville salt flats.")
 
@@ -97,7 +97,7 @@ Then there's the circa 1970 twin-engine Jim Gee Triumph racing sidecar: two Triu
 
 Since Bobby's entire adventure started with a Ural sidecar, it feels right that these machines get a room of their own.
 
-### The Custom Shop is the heart of the museum
+## The Custom Shop is the heart of the museum
 
 ![Harley-Davidson in scrambler trim – one of the Custom Shop's unique builds.](/images/custom%20harley%201.jpg "Harley-Davidson in scrambler trim – one of the Custom Shop's unique builds.")
 
@@ -105,7 +105,7 @@ This is the main event. The Custom Shop takes up an unusually large portion of t
 
 Up close, it feels like a sculpture gallery. Hazan's "Supercharged KTM" looks more like jewelry than machinery. Rodsmith's tiny "Corps Léger" proves a bike doesn't need size to be impressive. Walt Siegl's "Bedeveled" and Cristian Sosa's "Tochtli" draw you in to examine every single weld. The newest piece in the building is Dirk Oehlerking's "Hommage" from 2022. Stacey has shared that it was an emotional project for Dirk.
 
-### Art that strikes back
+## Art that strikes back
 
 Then comes the moment that stops everyone in their tracks. "Through the Wall" is a life-sized installation where motorcycles look like they've just crashed through concrete, glass, and plaster. It's pure theater, and it sums up Haas: half museum, half art gallery, with a dash of madness.
 
@@ -113,13 +113,13 @@ Don't miss the paintings either. The museum features the world's largest exhibit
 
 !["Through the Wall" – when a motorcycle doesn't wait for the door to open.](/images/seinan%20lapi.jpg "\"Through the Wall\" – when a motorcycle doesn't wait for the door to open.")
 
-### The studio proves the place is still alive
+## The studio proves the place is still alive
 
 This is what truly sets Haas apart from "look, don't touch" museums. A glass-walled workshop lets you watch the builders work live – the museum calls it "aquarium-like" – and on certain days, guided tours take visitors behind the glass. Inside work master builder Craig Rodsmith and chief engineer Chris "Sparky" Williamson.
 
 A bike in pieces on a workbench, a few meters away from finished masterpieces, serves as a reminder that someone made every single one of these by hand. And if you can't make it to Dallas, Sparky's "Startups with Sparky" videos can be found on the museum's [YouTube channel.](https://www.youtube.com/channel/UCBMjUBTJlYWDTegOE8iXyaA)
 
-### Our Review
+## Our Review
 
 The museum calls itself a living cultural space that honors the artistry of motorcycles and the people who build, ride, and preserve them. After spending a day there, we agree. Haas isn't really about motorcycles. It's about a man who started over again and again, the builders he supported, the masters whose machines still live on here, and the team that refused to let it all fade away.
 
