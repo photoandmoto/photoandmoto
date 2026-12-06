@@ -31,12 +31,11 @@
       "filename": "haas-moto-museum-03-mister-fahrenheit-takaa.webp",
       "thumb": "thumbs/haas-moto-museum-03-mister-fahrenheit-takaa-thumb.webp",
       "display": "display/haas-moto-museum-03-mister-fahrenheit-takaa.webp",
-      "caption": "\"Mister Fahrenheit\" takaapäin.",
+      "caption": "\"Mister Fahrenheit\" takaa – virtaviivaa joka suuntaan.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-04-harley-scrambler-custom.webp",
@@ -52,23 +51,21 @@
       "filename": "haas-moto-museum-05-harley-scrambler-custom-edesta.webp",
       "thumb": "thumbs/haas-moto-museum-05-harley-scrambler-custom-edesta-thumb.webp",
       "display": "display/haas-moto-museum-05-harley-scrambler-custom-edesta.webp",
-      "caption": "Harley-Davidson scrambler-custom edestä.",
+      "caption": "Harley-scrambler edestä – nappularengas ja leveä tanko.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-06-msm-v-twin-speedway-edesta.webp",
       "thumb": "thumbs/haas-moto-museum-06-msm-v-twin-speedway-edesta-thumb.webp",
       "display": "display/haas-moto-museum-06-msm-v-twin-speedway-edesta.webp",
-      "caption": "MSM V-twin -speedwaymoottori edestä.",
+      "caption": "MSM V-twin -speedwaypyörä edestä – kapea kuin polkupyörä, mutta alla 1000 kuutiota.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-07-msm-v-twin-speedway.webp",
@@ -84,12 +81,11 @@
       "filename": "haas-moto-museum-08-msm-v-twin-speedway-toinen-puoli.webp",
       "thumb": "thumbs/haas-moto-museum-08-msm-v-twin-speedway-toinen-puoli-thumb.webp",
       "display": "display/haas-moto-museum-08-msm-v-twin-speedway-toinen-puoli.webp",
-      "caption": "MSM V-twin -speedwaymoottori toiselta puolelta.",
+      "caption": "MSM V-twin toiselta puolelta – paljas runko ja maailman ainoa moottori lajissaan.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-09-through-the-wall.webp",
@@ -105,12 +101,11 @@
       "filename": "haas-moto-museum-10-motocross-rivi.webp",
       "thumb": "thumbs/haas-moto-museum-10-motocross-rivi-thumb.webp",
       "display": "display/haas-moto-museum-10-motocross-rivi.webp",
-      "caption": "Motocross-pyöriä rivissä.",
+      "caption": "Motocross-klassikot rivissä peilien päällä.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-11-husqvarna-cr400-1974-mikkola-replika.webp",
@@ -126,45 +121,41 @@
       "filename": "haas-moto-museum-12-bultaco-pursang-mk8.webp",
       "thumb": "thumbs/haas-moto-museum-12-bultaco-pursang-mk8-thumb.webp",
       "display": "display/haas-moto-museum-12-bultaco-pursang-mk8.webp",
-      "caption": "Bultaco Pursang MK8.",
+      "caption": "Bultaco Pursang MK8 noin vuodelta 1975 – espanjalaista kaksitahtimotocrossia.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-13-greeves-challenger.webp",
       "thumb": "thumbs/haas-moto-museum-13-greeves-challenger-thumb.webp",
       "display": "display/haas-moto-museum-13-greeves-challenger.webp",
-      "caption": "Greeves Challenger.",
+      "caption": "Greeves Challenger – brittiläistä motocrossia 1960-luvulta.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-14-maico-450.webp",
       "thumb": "thumbs/haas-moto-museum-14-maico-450-thumb.webp",
       "display": "display/haas-moto-museum-14-maico-450.webp",
-      "caption": "Maico 450.",
+      "caption": "Maico 450 vuodelta 1974 – saksalainen motocross-klassikko.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-15-motocross-rivi-seina.webp",
       "thumb": "thumbs/haas-moto-museum-15-motocross-rivi-seina-thumb.webp",
       "display": "display/haas-moto-museum-15-motocross-rivi-seina.webp",
-      "caption": "Motocross-pyörien rivi seinän edessä.",
+      "caption": "Motocross-rivi ja seinällä varhaiset moottoripyörät varjoineen.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-16-motocross-rivi-varhaiset-pyorat.webp",
@@ -180,23 +171,21 @@
       "filename": "haas-moto-museum-17-punavalkoinen-kilpapyora.webp",
       "thumb": "thumbs/haas-moto-museum-17-punavalkoinen-kilpapyora-thumb.webp",
       "display": "display/haas-moto-museum-17-punavalkoinen-kilpapyora.webp",
-      "caption": "Punavalkoinen kilpapyörä.",
+      "caption": "Punavalkoinen kilpapyörä – katteessa tyyliä riittää.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-18-jim-gee-triumph-sivuvaunu-takaa.webp",
       "thumb": "thumbs/haas-moto-museum-18-jim-gee-triumph-sivuvaunu-takaa-thumb.webp",
       "display": "display/haas-moto-museum-18-jim-gee-triumph-sivuvaunu-takaa.webp",
-      "caption": "Jim Gee Triumph -sivuvaunu takaapäin.",
+      "caption": "Jim Gee Triumph -kilpasivuvaunu takaa – kaksi Triumph-moottoria näkyvillä.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-19-jim-gee-triumph-sivuvaunu.webp",
@@ -212,56 +201,51 @@
       "filename": "haas-moto-museum-20-jim-gee-triumph-sivuvaunu-edesta.webp",
       "thumb": "thumbs/haas-moto-museum-20-jim-gee-triumph-sivuvaunu-edesta-thumb.webp",
       "display": "display/haas-moto-museum-20-jim-gee-triumph-sivuvaunu-edesta.webp",
-      "caption": "Jim Gee Triumph -sivuvaunu edestä.",
+      "caption": "Jim Gee Triumph -sivuvaunu edestä – numero 80 ja matala, leveä linja.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-21-mba-125-1979-edesta.webp",
       "thumb": "thumbs/haas-moto-museum-21-mba-125-1979-edesta-thumb.webp",
       "display": "display/haas-moto-museum-21-mba-125-1979-edesta.webp",
-      "caption": "MBA 125 (1979) edestä.",
+      "caption": "MBA 125 vuodelta 1979 edestä – Motul-sininen kate.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-22-mba-125-1979-kyltti.webp",
       "thumb": "thumbs/haas-moto-museum-22-mba-125-1979-kyltti-thumb.webp",
       "display": "display/haas-moto-museum-22-mba-125-1979-kyltti.webp",
-      "caption": "MBA 125 (1979) -kyltti.",
+      "caption": "MBA 125 – italialainen moottori ja ranskalainen runko.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-23-moto-morini-250-edesta.webp",
       "thumb": "thumbs/haas-moto-museum-23-moto-morini-250-edesta-thumb.webp",
       "display": "display/haas-moto-museum-23-moto-morini-250-edesta.webp",
-      "caption": "Moto Morini 250 edestä.",
+      "caption": "Moto Morini 250 edestä – numero 47 ja punainen säiliö.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-24-beeline-yamaha-sprinter-edesta.webp",
       "thumb": "thumbs/haas-moto-museum-24-beeline-yamaha-sprinter-edesta-thumb.webp",
       "display": "display/haas-moto-museum-24-beeline-yamaha-sprinter-edesta.webp",
-      "caption": "Beeline Yamaha Sprinter edestä.",
+      "caption": "Beeline Yamaha 97cc Sprinter edestä – Duckhams-tarroja ja pitkä keula.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-25-beeline-yamaha-sprinter.webp",
@@ -307,12 +291,11 @@
       "filename": "haas-moto-museum-29-kawasaki-h1r-1970-edesta.webp",
       "thumb": "thumbs/haas-moto-museum-29-kawasaki-h1r-1970-edesta-thumb.webp",
       "display": "display/haas-moto-museum-29-kawasaki-h1r-1970-edesta.webp",
-      "caption": "Kawasaki H1R (1970) edestä.",
+      "caption": "Kawasaki H1R 500 edestä – tuskin numerokilpeään leveämpi.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-30-kawasaki-h1r-1970-toinen-puoli.webp",
@@ -328,23 +311,21 @@
       "filename": "haas-moto-museum-31-seeley-tait-1967-2007.webp",
       "thumb": "thumbs/haas-moto-museum-31-seeley-tait-1967-2007-thumb.webp",
       "display": "display/haas-moto-museum-31-seeley-tait-1967-2007.webp",
-      "caption": "Seeley Tait 1967/2007.",
+      "caption": "Seeley-Tait 1967/2007 – kaksi vuosilukua, yksi kilpapyörä.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-32-rickman-triumph-street-metisse-1966.webp",
       "thumb": "thumbs/haas-moto-museum-32-rickman-triumph-street-metisse-1966-thumb.webp",
       "display": "display/haas-moto-museum-32-rickman-triumph-street-metisse-1966.webp",
-      "caption": "Rickman Triumph Street Metisse (1966).",
+      "caption": "Rickman Triumph Street Métisse vuodelta 1966 – Rickmanin runko ja Triumphin moottori.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-33-asymmetric-aero-alp-racing-2014.webp",
@@ -370,67 +351,61 @@
       "filename": "haas-moto-museum-35-adler-rs250.webp",
       "thumb": "thumbs/haas-moto-museum-35-adler-rs250-thumb.webp",
       "display": "display/haas-moto-museum-35-adler-rs250.webp",
-      "caption": "Adler RS250.",
+      "caption": "Adler RS250 noin vuodelta 1954 – saksalainen 250-kuutioinen kilpuri, numero 54.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-36-ceccato-corsa-75cc-1955.webp",
       "thumb": "thumbs/haas-moto-museum-36-ceccato-corsa-75cc-1955-thumb.webp",
       "display": "display/haas-moto-museum-36-ceccato-corsa-75cc-1955.webp",
-      "caption": "Ceccato Corsa 75cc (1955).",
+      "caption": "Ceccato Corsa 75cc vuodelta 1955 – pieni italialainen kilpapyörä, numero 55.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-37-ducati-gran-sport-98cc.webp",
       "thumb": "thumbs/haas-moto-museum-37-ducati-gran-sport-98cc-thumb.webp",
       "display": "display/haas-moto-museum-37-ducati-gran-sport-98cc.webp",
-      "caption": "Ducati Gran Sport 98cc.",
+      "caption": "Ducati Gran Sport 98cc noin vuodelta 1956 – Ducatin varhaisia kilpapyöriä.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-38-nsu-sportmax-1956.webp",
       "thumb": "thumbs/haas-moto-museum-38-nsu-sportmax-1956-thumb.webp",
       "display": "display/haas-moto-museum-38-nsu-sportmax-1956.webp",
-      "caption": "NSU Sportmax (1956).",
+      "caption": "NSU Sportmax vuodelta 1956 – alumiininen täyskate kuin lentokoneen runko.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-39-petty-molnar-norton-manx-1962.webp",
       "thumb": "thumbs/haas-moto-museum-39-petty-molnar-norton-manx-1962-thumb.webp",
       "display": "display/haas-moto-museum-39-petty-molnar-norton-manx-1962.webp",
-      "caption": "Petty Molnar Norton Manx (1962).",
+      "caption": "Petty-Molnar Norton Manx vuodelta 1962 – brittiläinen kilpaklassikko.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-40-nayttelyhalli.webp",
       "thumb": "thumbs/haas-moto-museum-40-nayttelyhalli-thumb.webp",
       "display": "display/haas-moto-museum-40-nayttelyhalli.webp",
-      "caption": "Näyttelyhalli.",
+      "caption": "Näyttelyhalli – rivi riviltä moottoripyörähistoriaa.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 2400,
-      "height": 1348,
-      "needs_review": true
+      "height": 1348
     },
     {
       "filename": "haas-moto-museum-41-nayttelyhalli-panoraama.webp",
@@ -476,56 +451,51 @@
       "filename": "haas-moto-museum-45-luniversel-ja-clement.webp",
       "thumb": "thumbs/haas-moto-museum-45-luniversel-ja-clement-thumb.webp",
       "display": "display/haas-moto-museum-45-luniversel-ja-clement.webp",
-      "caption": "L'Universel ja Clément.",
+      "caption": "L'Universel noin vuodelta 1901 ja Clément Model D – moottori polkupyörän rungossa.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-46-varhaiset-moottoripyorat.webp",
       "thumb": "thumbs/haas-moto-museum-46-varhaiset-moottoripyorat-thumb.webp",
       "display": "display/haas-moto-museum-46-varhaiset-moottoripyorat.webp",
-      "caption": "Varhaisia moottoripyöriä.",
+      "caption": "Varhaisia moottoripyöriä ikkunan valossa.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-47-ascot-pullin.webp",
       "thumb": "thumbs/haas-moto-museum-47-ascot-pullin-thumb.webp",
       "display": "display/haas-moto-museum-47-ascot-pullin.webp",
-      "caption": "Ascot-Pullin.",
+      "caption": "Ascot-Pullin – brittiläinen erikoisuus 1920-luvun lopulta.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-48-koehler-escoffier-moto-ball-1936.webp",
       "thumb": "thumbs/haas-moto-museum-48-koehler-escoffier-moto-ball-1936-thumb.webp",
       "display": "display/haas-moto-museum-48-koehler-escoffier-moto-ball-1936.webp",
-      "caption": "Koehler-Escoffier Moto-Ball (1936).",
+      "caption": "Koehler-Escoffier \"Moto-Ball\" vuodelta 1936 – rakennettu moottoripyöräpalloon.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-49-husqvarna-cr400-1974-sivulta.webp",
       "thumb": "thumbs/haas-moto-museum-49-husqvarna-cr400-1974-sivulta-thumb.webp",
       "display": "display/haas-moto-museum-49-husqvarna-cr400-1974-sivulta.webp",
-      "caption": "Husqvarna CR400 (1974) sivulta.",
+      "caption": "Husqvarna CR400 vuodelta 1974 sivulta – Mikkolan mestaruuspyörän replika.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-50-husqvarna-mikkola-replika-merkki.webp",
@@ -541,34 +511,31 @@
       "filename": "haas-moto-museum-51-greeves-challenger-sivulta.webp",
       "thumb": "thumbs/haas-moto-museum-51-greeves-challenger-sivulta-thumb.webp",
       "display": "display/haas-moto-museum-51-greeves-challenger-sivulta.webp",
-      "caption": "Greeves Challenger sivulta.",
+      "caption": "Greeves Challenger sivulta – vihreä runko ja numero 2.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-52-bultaco-pursang-sivulta.webp",
       "thumb": "thumbs/haas-moto-museum-52-bultaco-pursang-sivulta-thumb.webp",
       "display": "display/haas-moto-museum-52-bultaco-pursang-sivulta.webp",
-      "caption": "Bultaco Pursang sivulta.",
+      "caption": "Bultaco Pursang sivulta – punakeltainen säiliö.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-53-maico-sivulta.webp",
       "thumb": "thumbs/haas-moto-museum-53-maico-sivulta-thumb.webp",
       "display": "display/haas-moto-museum-53-maico-sivulta.webp",
-      "caption": "Maico sivulta.",
+      "caption": "Maico sivulta – keltaista saksalaista motocrossia.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-54-board-track-kilpapyorat.webp",
@@ -584,12 +551,11 @@
       "filename": "haas-moto-museum-55-indian-varhainen.webp",
       "thumb": "thumbs/haas-moto-museum-55-indian-varhainen-thumb.webp",
       "display": "display/haas-moto-museum-55-indian-varhainen.webp",
-      "caption": "Varhainen Indian.",
+      "caption": "Varhainen Indian – punainen ja ylväs.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-56-mercier-moto-chenille-1937.webp",
@@ -615,23 +581,21 @@
       "filename": "haas-moto-museum-58-sivuvaunu-punakerma.webp",
       "thumb": "thumbs/haas-moto-museum-58-sivuvaunu-punakerma-thumb.webp",
       "display": "display/haas-moto-museum-58-sivuvaunu-punakerma.webp",
-      "caption": "Puna-kerma-värinen sivuvaunuyhdistelmä.",
+      "caption": "Puna-kerma sivuvaunuyhdistelmä – tilaa kahdelle ja tyyliä riittää.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-59-alumiini-custom.webp",
       "thumb": "thumbs/haas-moto-museum-59-alumiini-custom-thumb.webp",
       "display": "display/haas-moto-museum-59-alumiini-custom.webp",
-      "caption": "Alumiininen custom-pyörä.",
+      "caption": "Alumiininen custom-pyörä – kiiltävää käsityötä.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-60-revival-cycles-the-six-2018.webp",
@@ -647,67 +611,61 @@
       "filename": "haas-moto-museum-61-moottoriveistokset.webp",
       "thumb": "thumbs/haas-moto-museum-61-moottoriveistokset-thumb.webp",
       "display": "display/haas-moto-museum-61-moottoriveistokset.webp",
-      "caption": "Moottoriveistoksia.",
+      "caption": "Moottoriveistoksia – kun moottorista tulee taideteos.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-62-hopea-custom.webp",
       "thumb": "thumbs/haas-moto-museum-62-hopea-custom-thumb.webp",
       "display": "display/haas-moto-museum-62-hopea-custom.webp",
-      "caption": "Hopeanvärinen custom-pyörä.",
+      "caption": "Hopeinen custom-pyörä ruskealla satulalla.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-63-vihrea-kulta-chopper.webp",
       "thumb": "thumbs/haas-moto-museum-63-vihrea-kulta-chopper-thumb.webp",
       "display": "display/haas-moto-museum-63-vihrea-kulta-chopper.webp",
-      "caption": "Vihreä-kultainen chopper.",
+      "caption": "Vihreä-kultainen chopper – yksityiskohtia riittää tutkittavaksi.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-64-tankit-ja-piirrokset.webp",
       "thumb": "thumbs/haas-moto-museum-64-tankit-ja-piirrokset-thumb.webp",
       "display": "display/haas-moto-museum-64-tankit-ja-piirrokset.webp",
-      "caption": "Tankkeja ja piirroksia.",
+      "caption": "Polttoainetankkeja ja piirroksia seinällä.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-65-sarolea-23t-supersport-1928.webp",
       "thumb": "thumbs/haas-moto-museum-65-sarolea-23t-supersport-1928-thumb.webp",
       "display": "display/haas-moto-museum-65-sarolea-23t-supersport-1928.webp",
-      "caption": "Saroléa 23T Supersport (1928).",
+      "caption": "Saroléa 23T Supersport vuodelta 1928 – alkuperäinen patina tallessa.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-66-biker-boy-kauppa.webp",
       "thumb": "thumbs/haas-moto-museum-66-biker-boy-kauppa-thumb.webp",
       "display": "display/haas-moto-museum-66-biker-boy-kauppa.webp",
-      "caption": "Biker Boy -kauppa.",
+      "caption": "Biker Boy -museokauppa.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-67-museon-sisaankaynti.webp",
@@ -723,34 +681,31 @@
       "filename": "haas-moto-museum-68-museorakennus.webp",
       "thumb": "thumbs/haas-moto-museum-68-museorakennus-thumb.webp",
       "display": "display/haas-moto-museum-68-museorakennus.webp",
-      "caption": "Museorakennus.",
+      "caption": "Haas Moto Museumin rakennus parkkipaikalta.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 1600,
-      "height": 900,
-      "needs_review": true
+      "height": 900
     },
     {
       "filename": "haas-moto-museum-69-seinareliefi.webp",
       "thumb": "thumbs/haas-moto-museum-69-seinareliefi-thumb.webp",
       "display": "display/haas-moto-museum-69-seinareliefi.webp",
-      "caption": "Seinäreliefi.",
+      "caption": "Moottoripyöräreliefi museon ulkoseinällä.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     },
     {
       "filename": "haas-moto-museum-70-kiviveistos.webp",
       "thumb": "thumbs/haas-moto-museum-70-kiviveistos-thumb.webp",
       "display": "display/haas-moto-museum-70-kiviveistos.webp",
-      "caption": "Kiviveistos.",
+      "caption": "Kiviveistos museon pihalla.",
       "photographer": "Photo & Moto",
       "date": "",
       "width": 900,
-      "height": 1600,
-      "needs_review": true
+      "height": 1600
     }
   ]
 }
