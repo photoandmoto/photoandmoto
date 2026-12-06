@@ -1,6 +1,26 @@
 import { defineConfig } from 'astro/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import pagefind from 'astro-pagefind';
+
+// Slugs of galleries flagged `"unlisted": true`. These are "link only":
+// reachable by direct URL but kept out of the sitemap (and, elsewhere, the
+// index pages, homepage band and search indexes). Read from the JSON manifests
+// at config load so no slug has to be hard-coded here.
+const galleriesDir = fileURLToPath(new URL('./src/content/galleries', import.meta.url));
+const unlistedGallerySlugs = fs
+  .readdirSync(galleriesDir)
+  .filter((f) => f.endsWith('.json'))
+  .filter((f) => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(galleriesDir, f), 'utf-8')).unlisted === true;
+    } catch {
+      return false;
+    }
+  })
+  .map((f) => f.replace(/\.json$/, ''));
 
 // Rehype plugin: turn a markdown image WITH a title — ![alt](src "Caption") —
 // into <figure class="article-figure"><img><figcaption>Caption</figcaption></figure>,
@@ -79,7 +99,10 @@ export default defineConfig({
           en: 'en-US',
         },
       },
-      filter: (page) => !page.includes('/haku') && !page.includes('/tilastot'),
+      filter: (page) =>
+        !page.includes('/haku') &&
+        !page.includes('/tilastot') &&
+        !unlistedGallerySlugs.some((slug) => page.includes(`/${slug}`)),
     }),
     pagefind(),
   ],

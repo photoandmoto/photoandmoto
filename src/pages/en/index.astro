@@ -14,7 +14,8 @@ const lang = 'en';
 const t = ui[lang];
 
 
-const _galleriesUnsorted = await getCollection('galleries');
+// Unlisted ("link only") galleries never appear in the homepage gallery band.
+const _galleriesUnsorted = (await getCollection('galleries')).filter((g) => !g.data.unlisted);
 
 // Same explicit display order as the /en/gallery index, so the rotating hero
 // cycles galleries in a sensible sequence rather than Astro's default order.

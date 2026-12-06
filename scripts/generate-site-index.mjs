@@ -79,6 +79,7 @@ const galDir = path.join(ROOT, 'src/content/galleries');
 if (fs.existsSync(galDir)) {
   fs.readdirSync(galDir).filter(f => f.endsWith('.json')).forEach(f => {
     const g = JSON.parse(fs.readFileSync(path.join(galDir, f), 'utf-8'));
+    if (g.unlisted) return; // unlisted galleries are excluded from site search
     const captions = (g.images || []).map(img => img.caption).filter(Boolean);
     const content = `Gallery: ${g.title || ''} - ${(g.images || []).length} photos.\nKuvien sisältö (henkilöt, paikat, vuodet):\n${captions.join('; ')}`;
     index.push({ type: 'gallery', title: g.title || '', url: `/fi/galleria/${f.replace('.json','')}/`, content });
@@ -141,6 +142,7 @@ const gallerySearch = [];
 if (fs.existsSync(galDir)) {
   fs.readdirSync(galDir).filter(f => f.endsWith('.json')).forEach(f => {
     const g = JSON.parse(fs.readFileSync(path.join(galDir, f), 'utf-8'));
+    if (g.unlisted) return; // unlisted galleries are excluded from photo search
     const slug = f.replace('.json', '');
     (g.images || []).forEach((img, idx) => {
       gallerySearch.push({

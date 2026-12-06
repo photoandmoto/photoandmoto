@@ -10,7 +10,9 @@ import { getGalleryNews, newsLabel, newsDates } from '../../../lib/galleryNews';
 const lang = 'en';
 const t = ui[lang];
 
-const _galleries = await getCollection('galleries');
+// Unlisted ("link only") galleries are reachable by direct URL only — keep them
+// out of the index grid, the news strip and the all-photo search.
+const _galleries = (await getCollection('galleries')).filter((g) => !g.data.unlisted);
 
 // Explicit display order for the gallery grid. Galleries are listed by slug in
 // the intended reading order; any gallery not in this list falls to the end

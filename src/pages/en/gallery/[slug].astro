@@ -27,13 +27,21 @@ const metaTitle = gallery.data.seo_title_en || gallery.data.seo_title || gallery
 const metaDescription = gallery.data.seo_description_en || gallery.data.description_en || gallery.data.description;
 ---
 
-<BaseLayout 
+<BaseLayout
   title={metaTitle}
   lang={lang}
   description={metaDescription}
   image={`/galleries/${gallery.data.slug}/${gallery.data.cover_image}`}
+  noindex={gallery.data.unlisted}
 >
-  <section class="section gallery-detail" data-pagefind-body data-pagefind-meta="type:gallery">
+  {/* Unlisted galleries: no data-pagefind-body (keeps them out of the Pagefind
+      site search) and data-pagefind-ignore as belt-and-suspenders. */}
+  <section
+    class="section gallery-detail"
+    data-pagefind-body={gallery.data.unlisted ? undefined : true}
+    data-pagefind-ignore={gallery.data.unlisted ? true : undefined}
+    data-pagefind-meta="type:gallery"
+  >
     <div class="container">
       <div class="gallery-header">
         <a href="/en/gallery" class="back-link">&#8592; Back to galleries</a>

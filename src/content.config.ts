@@ -78,6 +78,12 @@ const galleriesCollection = defineCollection({
     seo_description: z.string().max(200).nullish(),
     seo_description_en: z.string().max(200).nullish(),
     cover_image: z.string(),
+    // Unlisted ("link only") galleries: reachable by direct URL and manageable
+    // in /fi/yllapito, but hidden from the gallery index pages, the homepage
+    // gallery band, the Pagefind + gallery-photo search indexes, and the
+    // sitemap, and served with <meta name="robots" content="noindex, nofollow">.
+    // Defaults to false, so existing galleries behave exactly as before.
+    unlisted: z.boolean().default(false),
     images: z.array(
       z.object({
         filename: z.string(),
