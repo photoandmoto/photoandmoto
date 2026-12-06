@@ -127,6 +127,8 @@ Museo kutsuu itseään eläväksi kulttuuritilaksi, joka kunnioittaa moottoripy�
 
 Jos olet missään Dallasin lähellä, mene. Se on avoinna torstaista sunnuntaihin klo 10–17. Varaa itsellesi muutama tunti, pidä silmällä "Haas After Dark" -iltaa ja selaile "The Motorcycle" -kirjaa museokaupassa ennen lähtöäsi.
 
-Saimme mahtumaan tähän juttuun vain kourallisen kuvistamme. Jos haluat nähdä lisää – Kawasaki H1R:stä Mister Fahrenheitiin ja tietenkin Heikki Mikkolan Husqvarnaan – selaa koko vierailumme kuva-albumia täällä: **[Haas Moto Museum – kuva-albumi](/fi/galleria/haas-moto-museum)**
+Saimme mahtumaan tähän juttuun vain kourallisen kuvistamme. Jos haluat nähdä lisää – Kawasaki H1R:stä Mister Fahrenheitiin ja tietenkin Heikki Mikkolan Husqvarnaan.
+
+Selaa koko vierailumme kuva-albumia täällä: **[Haas Moto Museum – kuva-albumi](https://www.photoandmoto.fi/fi/galleria/haas-moto-museum/)**
 
 Me palaamme vielä. Todennäköisesti nopeammin kuin kehtaamme myöntää.
