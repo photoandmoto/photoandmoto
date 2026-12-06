@@ -127,6 +127,6 @@ The museum calls itself a living cultural space that honors the artistry of moto
 
 If you are anywhere near Dallas, go. It's open Thursday through Sunday from 10 AM to 5 PM. Give yourself a few hours, keep an eye out for a "Haas After Dark" evening, and flip through "The Motorcycle" book in the museum shop before you leave.
 
-We only managed to fit a handful of our photos into this story. If you want to see more – from the Kawasaki H1R to Mister Fahrenheit and of course Heikki Mikkola's Husqvarna – browse the photo album of our entire visit here: **[Haas Moto Museum – Photo Album](https://photos.app.goo.gl/tfHdCaPMyjMGdEkt5)**
+We only managed to fit a handful of our photos into this story. If you want to see more – from the Kawasaki H1R to Mister Fahrenheit and of course Heikki Mikkola's Husqvarna – browse the photo album of our entire visit here: **[Haas Moto Museum – Photo Album](/en/gallery/haas-moto-museum)**
 
 We'll be back. Probably sooner than we'd care to admit.
