@@ -1,5 +1,5 @@
 ---
-title: Kun moottoripyöristä tulee taidetta. Vierailumme Haas Moto Museumissa
+title: Kun moottoripyöristä tulee taidetta. Vierailumme Haas Moto Museossa
 subtitle: Bobby Haas ei halunnut rakentaa maailman suurinta moottoripyörämuseota. Hän halusi rakentaa parhaan. Aivan Dallasin pohjoispuolella hänen kokoelmansa harvinaisia kilpapyöriä, sivuvaunuja ja käsintehtyjä custom-pyöriä todistaa, että hän pääsi huomattavan lähelle. Kävimme katsomassa sen itse, ja ajattelemme sitä edelleen.
 author: Photo & Moto
 date: 2026-12-05
