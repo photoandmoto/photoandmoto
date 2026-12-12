@@ -77,15 +77,9 @@ The year is 1974, and Mikkola has switched back to the 500cc class on a Husqvarn
 
 ![Heikki Mikkola achieved his first motocross world championship in 1974](/images/Mestari%20Mikkola.jpg "Heikki Mikkola achieved his first motocross world championship in 1974")
 
-Mikkola wins ten of the season's 22 motos, against De Coster's seven. Four times Mikkola is second and once third. World Championship points were 174–165 in Mikkola's favor.
+Mikkola wins ten of the season's 22 motos, against De Coster's seven. Four times Mikkola is second and once third. World Championship points were 174–165 in Mikkola's favor. The championship gets the attention it deserves in the Finnish media as well. It is known that Mikkola is in iron physical condition, and that gets the attention it deserves. Pauli Piippola's name also flits across the results from time to time, and he also drives a few World Championship points in the 500cc class.
 
-The championship gets the attention it deserves in the Finnish media as well. It is known that Mikkola is in iron physical condition, and that gets the attention it deserves.
-
-Pauli Piippola's name also flits across the results from time to time, and he also drives a few World Championship points in the 500cc class.
-
-Kalevi Vehkonen has returned to the saddle of a Husqvarna in the 250cc class, but does not succeed in his former fashion and is now 17th in points.
-
-More young Finns are striving forward in their careers, and one of them is Erkki Sundström, who harvests a few World Championship points as well. The man's pace feels promising.
+Kalevi Vehkonen has returned to the saddle of a Husqvarna in the 250cc class, but does not succeed in his former fashion and is now 17th in points. More young Finns are striving forward in their careers, and one of them is Erkki Sundström, who harvests a few World Championship points as well. The man's pace feels promising.
 
 In the following season (1975), the battle between Mikkola and De Coster continues intensely (500cc), but now the championship is taken by De Coster, with Mikkola taking silver.
 
@@ -101,7 +95,9 @@ For the 1976 season, Heikki Mikkola switches to the 250cc class at Husqvarna's r
 
 ![Seppo Isomäki and Göte Liljegren in race mood at the Salo 125 GP in 1978](/images/Storbacka%20ja%20gote.jpg "Seppo Isomäki and Göte Liljegren in race mood at the Salo 125 GP in 1978")
 
-Karkkila's Göte Liljegren drove a few years earlier, back when the 125cc class still went by the names FIM Prize and FIM Cup, several excellent placements in the pikes (125cc). Occasionally he visited the big (500cc) class as well, but now returned back to the pikes, and his speed began to be found. In the World Championship round driven in Horha, Tampere, Liljegren was second in the first moto and third in the second moto. When points came from other rounds as well, Liljegren was a fine eighth in the final standings. Matti Autio also flashed his coming and took points steadily, being 13th in the final standings. In the Horha round race, Juha Tirinen, Seppo Isomäki, Pekka Patjas, Pekka Vanamo, and Jari Louhivuori also drove into the points. The class clearly interested young Finns.
+Karkkila's Göte Liljegren drove a few years earlier, back when the 125cc class still went by the names FIM Prize and FIM Cup, several excellent placements in the pikes (125cc). Occasionally he visited the big (500cc) class as well, but now returned back to the pikes, and his speed began to be found. In the World Championship round driven in Horha, Tampere, Liljegren was second in the first moto and third in the second moto. 
+
+When points came from other rounds as well, Liljegren was a fine eighth in the final standings. Matti Autio also flashed his coming and took points steadily, being 13th in the final standings. In the Horha round race, Juha Tirinen, Seppo Isomäki, Pekka Patjas, Pekka Vanamo, and Jari Louhivuori also drove into the points. The class clearly interested young Finns.
 
 ## Mikkola to Yamaha
 
@@ -109,7 +105,7 @@ At the end of 1976, there was a stir in the motocross transfer market when the n
 
 In the 250cc class, Finnish renown was upheld by young rookies Tapani Pikkarainen and Matti Tarkkonen, who took a few points.
 
-In the pikes (125cc) World Championship series, the Finns also did excellent results. Göte Liljegren had gotten his KTM into good speed, and he took points at a steady pace, similarly Matti Autio on his Suzuki. At the end of the season, Liljegren had hunted down 93 points, which entitled him to a brilliant fifth place in the final standings. Autio, for his part, was eighth in points (74 pts.).
+In the 125cc World Championship series, the Finns also did excellent results. Göte Liljegren had gotten his KTM into good speed, and he took points at a steady pace, similarly Matti Autio on his Suzuki. At the end of the season, Liljegren had hunted down 93 points, which entitled him to a brilliant fifth place in the final standings. Autio, for his part, was eighth in points (74 pts.).
 
 If Heikki Mikkola was dominant in the -77 season, then in the 1978 season (500cc) he was downright crushing. Mikkola (Yamaha) took as many as 14 moto victories in the season's 12 rounds (24 motos), while USA's Brad Lackey, who drove to silver, accumulated four! Mikkola won his fourth world championship with an 85-point margin over Lackey. With his four championships, he had drawn his name onto the board of great champions.
 

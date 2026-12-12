@@ -77,15 +77,9 @@ Eletään vuotta 1974, ja Mikkola on vaihtanut Husqvarnalla takaisin 500cc-luokk
 
 ![Heikki Mikkola saavutti ensimmäinen motocrossin maailmanmestaruutensa vuonna 1974](/images/Mestari%20Mikkola.jpg "Heikki Mikkola saavutti ensimmäinen motocrossin maailmanmestaruutensa vuonna 1974")
 
-Mikkola voittaa kauden 22:sta erästä kymmenen, De Costerin seitsemää vastaan. Neljä kertaa Mikkola on toinen ja kerran kolmas. MM-pisteet olivat Mikkolan eduksi 174–165.
+Mikkola voittaa kauden 22:sta erästä kymmenen, De Costerin seitsemää vastaan. Neljä kertaa Mikkola on toinen ja kerran kolmas. MM-pisteet olivat Mikkolan eduksi 174–165. Mestaruus saa arvoisensa huomion myös suomalaisessa mediassa. Tiedetään, että Mikkola on rautaisessa fyysisessä kunnossa ja se saa arvoisensa huomion. Pauli Piippolan nimi vilahtelee myös ajoittain tuloksissa, ja hän ajaa myös muutaman MM-pisteen 500cc-luokassa.
 
-Mestaruus saa arvoisensa huomion myös suomalaisessa mediassa. Tiedetään, että Mikkola on rautaisessa fyysisessä kunnossa ja se saa arvoisensa huomion.
-
-Pauli Piippolan nimi vilahtelee myös ajoittain tuloksissa, ja hän ajaa myös muutaman MM-pisteen 500cc-luokassa.
-
-Kalevi Vehkonen on palannut Husqvarnan satulaan 250cc-luokassa, mutta ei onnistu entiseen malliin ja on pisteissä nyt 17.
-
-Lisää suomalaisnuoria on pyrkimässä urallaan eteenpäin, ja yksi heistä on Erkki Sundström, joka saalistaakin muutaman MM-pisteen. Miehen vauhti tuntuu lupaavalta.
+Kalevi Vehkonen on palannut Husqvarnan satulaan 250cc-luokassa, mutta ei onnistu entiseen malliin ja on pisteissä nyt 17. Lisää suomalaisnuoria on pyrkimässä urallaan eteenpäin, ja yksi heistä on Erkki Sundström, joka saalistaakin muutaman MM-pisteen. Miehen vauhti tuntuu lupaavalta.
 
 Seuraavalla kaudella (1975) Mikkolan ja De Costerin kamppailu jatkuu kiihkeänä (500cc), mutta nyt mestaruuden vie De Coster, Mikkolan ollessa hopealla.
 
@@ -101,15 +95,15 @@ Kaudelle 1976 Heikki Mikkola vaihtaa Husqvarnan pyynnöstä 250cc-luokkaan. Kaud
 
 ![Seppo Isomäki ja Göte Liljegren kisatunnelmissa Salon 125 GP:ssä 1978](/images/Storbacka%20ja%20gote.jpg "Seppo Isomäki ja Göte Liljegren kisatunnelmissa Salon 125 GP:ssä 1978")
 
-Karkkilan Göte Liljegren ajoi muutamaa vuotta aiemmin, silloin kun 125cc-luokka kulki vielä nimellä FIM Prize ja FIA cup, muutamia erinomaisia sijoja piikeissä. Välillä hän vieraili isossakin (500cc) luokassa, mutta palasi nyt takaisin piikkeihin, ja vauhti alkoi löytyä. Tampereen Horhassa ajetussa MM-osakilpailussa Liljegren oli ensimmäisen erän toinen ja toisen erän kolmas. Kun pisteitä tuli myös muista osakilpailuista, oli Liljegren loppupisteissä hienosti kahdeksas. Matti Autio väläytteli myös tulemistaan ja otti pisteitä tasaisesti, ollen loppupisteissä 13. Horhan osakisassa pisteille ajoivat myös Juha Tirinen, Seppo Isomäki, Pekka Patjas, Pekka Vanamo ja Jari Louhivuori. Luokka kiinnosti selvästi nuoria suomalaisia.
+Karkkilan Göte Liljegren ajoi muutamaa vuotta aiemmin, silloin kun 125cc-luokka kulki vielä nimellä FIM Prize ja FIA cup, muutamia erinomaisia sijoja piikeissä. Välillä hän vieraili isossakin (500cc) luokassa, mutta palasi nyt takaisin piikkeihin, ja vauhti alkoi löytyä. Tampereen Horhassa ajetussa MM-osakilpailussa Liljegren oli ensimmäisen erän toinen ja toisen erän kolmas. 
+
+Kun pisteitä tuli myös muista osakilpailuista, oli Liljegren loppupisteissä hienosti kahdeksas. Matti Autio väläytteli myös tulemistaan ja otti pisteitä tasaisesti, ollen loppupisteissä 13. Horhan osakisassa pisteille ajoivat myös Juha Tirinen, Seppo Isomäki, Pekka Patjas, Pekka Vanamo ja Jari Louhivuori. Luokka kiinnosti selvästi nuoria suomalaisia.
 
 ## Mikkola Yamahalle
 
 Vuoden 1976 lopulla tuli motocrossin siirtomarkkinoille sutinaa, kun levisi uutinen Heikki Mikkolan siirtymisestä japanilaisjätti Yamahan leipiin. Tietenkin spekuloitiin paljon sitä, kuinka Mikkola sopeutuu uuteen pyörämerkkiin ja miten Yamaha toimii koko kauden. Kauden avauskisassa Itävallan Sittendorfissa hän oli ensimmäisessä erässä kolmas ja toisessa viides, vanhan kilpakumppanin De Costerin viedessä suurimman pistepotin. Seuraavassa osakilpailussa Hollannin Norgissa Mikkola palautti marssijärjestyksen ottamalla kaksi erävoittoa. Sen jälkeen kausi oli Mikkolan näytöstä. Hän otti kolmannen mestaruutensa 50:n pisteen erolla De Costeriin. Kuningas oli palannut kuninkuusluokkaan!
 
-250cc-luokassa suomalaismainetta pitivät yllä nuoret tulokkaat Tapani Pikkarainen ja Matti Tarkkonen, jotka ottivat muutamia pisteitä.
-
-Piikkien (125cc) MM-sarjassa suomalaiset tekivät myös erinomaista tulosta. Göte Liljegren oli saanut KTM:nsä hyvään vauhtiin, ja hän otti pisteitä tasaisentappavaan tahtiin, samoin Matti Autio Suzukillaan. Kauden lopuksi Liljegren oli metsästänyt 93 pistettä, joka oikeutti loistavaan viidenteen sijaan loppupisteissä. Autio oli puolestaan pisteissä kahdeksas (74 pist.).
+250cc-luokassa suomalaismainetta pitivät yllä nuoret tulokkaat Tapani Pikkarainen ja Matti Tarkkonen, jotka ottivat muutamia pisteitä. Piikkien (125cc) MM-sarjassa suomalaiset tekivät myös erinomaista tulosta. Göte Liljegren oli saanut KTM:nsä hyvään vauhtiin, ja hän otti pisteitä tasaisentappavaan tahtiin, samoin Matti Autio Suzukillaan. Kauden lopuksi Liljegren oli metsästänyt 93 pistettä, joka oikeutti loistavaan viidenteen sijaan loppupisteissä. Autio oli puolestaan pisteissä kahdeksas (74 pist.).
 
 Jos oli Heikki Mikkola ylivoimainen kaudella -77, niin kaudella 1978 (500cc) hän oli suorastaan murskaava. Mikkola (Yamaha) otti kauden 12 osakilpailussa (24 erää) peräti 14 erävoittoa, kun hopealle ajanut USA:n Brad Lackeylle kertyi niitä neljä! Mikkola voitti neljännen maailmanmestaruutensa 85 pisteen erolla Lackeyyn. Hän oli piirtänyt neljällä mestaruudellaan nimensä suurien mestareiden tauluun.
 
