@@ -14,7 +14,7 @@ show_hero: true
 image_caption: Hyvinkään Moottorikerhon 1970 ydinryhmä illanistujaisissa; Tarkkonen, Liljegren, Oksanen ja Mikkola
 draft: true
 seo_description: Suomalaisen motocrossin kultaiset vuosikymmenet ajoittuvat 1970- ja 1980-luvuille.
-sources: ''
+sources: 'Teksti: Tapio Vuori Kuvat:Photo and Moto'
 ---
 
 Suomalaisen motocrossin kultaiset vuosikymmenet ajoittuvat 1970- ja 1980-luvuille. Niiden jälkeen MM-mitalien suhteen on ollut verrattain hiljaista, joskaan ei mykkää. Ohessa heittäydymme historian lehdille ja suoritamme kevyen pintaraapaisun suomalaisten motocross-ajajien menestyksestä maailmalla.
@@ -125,6 +125,8 @@ Mikkola lähti kolmanteen Yamaha-kauteensa 500cc-luokassa (1979) suurin toivein,
 
 ![Erkki Sundströmin tyylinäyte vuodelta 1978](/images/sunttu.jpg "Erkki Sundströmin tyylinäyte vuodelta 1978")
 
-Piikkien MM-sarjassa Matti Autio ajoi loisteliasta kautta. Hän nousi palkintopallille seitsemän erän päätteeksi. Erinomainen kausi tuotti neljännen sijan loppupisteissä (132 pist.). Göte Liljegren oli vaihtanut kaudelle italialaisen Aprilian tehdastiimiin. Pisteitä tuli tasaiseen tahtiin, mutta loistavat eräsijoitukset uupuivat. Loppupisteissä hän oli kuitenkin vielä kymmenes. Pauli Piippola oli pisteissä 15. Tampereen Horhassa ajetussa osakilpailussa Porin Seppo Isomäki onnistui hyvin ja ajoi yhteensä 11 pistettä. Ilon pilkahdusta toi myös nuori hyvinkääläinen Arto Vilkman, joka ajoi elämänsä ensimmäisessä MM-erässä kymmenenneksi, mikä toi yhden pisteen. Toisessa erässä hän oli 11. Tuohon aikaan vielä erissä jaettiin pisteitä vain kymmenelle ensimmäiselle.
+Piikkien MM-sarjassa Matti Autio ajoi loisteliasta kautta. Hän nousi palkintopallille seitsemän erän päätteeksi. Erinomainen kausi tuotti neljännen sijan loppupisteissä (132 pist.). Göte Liljegren oli vaihtanut kaudelle italialaisen Aprilian tehdastiimiin. Pisteitä tuli tasaiseen tahtiin, mutta loistavat eräsijoitukset uupuivat. Loppupisteissä hän oli kuitenkin vielä kymmenes. Pauli Piippola oli pisteissä 15. Tampereen Horhassa ajetussa osakilpailussa Porin Seppo Isomäki onnistui hyvin ja ajoi yhteensä 11 pistettä. 
+
+Ilon pilkahdusta toi myös nuori hyvinkääläinen Arto Vilkman, joka ajoi elämänsä ensimmäisessä MM-erässä kymmenenneksi, mikä toi yhden pisteen. Toisessa erässä hän oli 11. Tuohon aikaan vielä erissä jaettiin pisteitä vain kymmenelle ensimmäiselle.
 
 Erkki Sundström jatkoi 250cc-luokassa ja napsi pisteitä tasaisesti, ollen lopulta pistetaulukon 14.
