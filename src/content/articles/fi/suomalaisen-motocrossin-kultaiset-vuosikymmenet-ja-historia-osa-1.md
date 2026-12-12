@@ -51,7 +51,7 @@ Se loi uskoa suomalaisiin motocrosskuskeihin; peräpohjolastakin voi aueta tie m
 
 Sitten koitti heinäkuun 27. päivä 1968 ja suomalainen riemun hetki. Nuori, vasta 21-vuotias Kalevi Vehkonen tuli, näki, koki ja voitti Hyvinkään MM-osakilpailussa (250cc) molemmat erät, ja vieläpä suvereenisesti. MM-sarjan loppupisteissä Vehkonen oli kahdeksas, kahdeksalla pisteellään, jotka hän nappasi juuri tuolla Hyvinkään GP:n voitollaan. Mikkola oli loppupisteissä kymmenes.
 
-![ Kalevi Vehkonen tuli, näki, koki ja voitti Hyvinkään MM-osakilpailussa vuonna 1971](/images/Kale%20Vehkonen%201968.jpg " Kalevi Vehkonen tuli, näki, koki ja voitti Hyvinkään MM-osakilpailussa vuonna 1971")
+![Kalevi Vehkonen tuli, näki, koki ja voitti Hyvinkään MM-osakilpailussa vuonna 1971](/images/Kale%20Vehkonen%201968.jpg "Kalevi Vehkonen tuli, näki, koki ja voitti Hyvinkään MM-osakilpailussa vuonna 1971")
 
 Heikki Mikkolan lopullinen läpimurto tapahtui vuonna 1969, jolloin hän otti ensimmäisen GP-voittonsa (250cc) Ruotsin Hedemorassa. Se antoi Mikkolalle itsevarmuutta, että tässä voidaan vielä yltää vaikka mihin. Kalevi Vehkonen oli myös hyvässä nousussa. Sveitsin Payernessa Vehkonen oli kovassa iskussa. Ensimmäisen erän neljäs sija oli loistava, ja toisen erän erävoitto suorastaan mykistävä! Loppupisteissä Vehkonen oli sarjan 12. ja Mikkola 14.
 
@@ -75,7 +75,7 @@ Kaudelle 1973 Mikkola vaihtoi Husqvarnan toiveista takaisin 250cc-luokkaan, ja t
 
 Eletään vuotta 1974, ja Mikkola on vaihtanut Husqvarnalla takaisin 500cc-luokkaan. Tähtäimessä on vain ja ainoastaan maailmanmestaruus. Kaudesta tulee raju taistelu Mikkolan ja Roger De Costerin kesken. Muille jää vain murusia. Mikkola lyö heti kauden alussa De Costerille luun kurkuun ja voittaa viisi kauden ensimmäistä erää. Sittemmin tilanne hieman tasoittuu, mutta Mikkola on kuitenkin vahvasti niskan päällä koko kauden. Mestaruus ratkeaa Luxemburgissa, ja mestarin nimi on Heikki Mikkola. Historian ensimmäinen motocrossin maailmanmestaruus on matkannut Suomeen!
 
-![Heikki Mikkola saavutti ensimmäinen motocrossin maailmanmestaruutensa vuonna 1974 ](/images/Mestari%20Mikkola.jpg "Heikki Mikkola saavutti ensimmäinen motocrossin maailmanmestaruutensa vuonna 1974 ")
+![Heikki Mikkola saavutti ensimmäinen motocrossin maailmanmestaruutensa vuonna 1974](/images/Mestari%20Mikkola.jpg "Heikki Mikkola saavutti ensimmäinen motocrossin maailmanmestaruutensa vuonna 1974")
 
 Mikkola voittaa kauden 22:sta erästä kymmenen, De Costerin seitsemää vastaan. Neljä kertaa Mikkola on toinen ja kerran kolmas. MM-pisteet olivat Mikkolan eduksi 174–165.
 
@@ -89,6 +89,42 @@ Lisää suomalaisnuoria on pyrkimässä urallaan eteenpäin, ja yksi heistä on 
 
 Seuraavalla kaudella (1975) Mikkolan ja De Costerin kamppailu jatkuu kiihkeänä (500cc), mutta nyt mestaruuden vie De Coster, Mikkolan ollessa hopealla.
 
+![Matti Autio,  Lars Öhberg, Erkki Sundström ja Tapani Pikkarainen 1970-luvun lopun joukkue MM kuvassa.](/images/joukkue.jpg "Matti Autio,  Lars Öhberg, Erkki Sundström ja Tapani Pikkarainen 1970-luvun lopun joukkue MM kuvassa.")
+
 Varttilitraisten (250cc) luokassa Kalevi Vehkonen ajaa muutamia kertoja pisteille, mutta sijoitus on hänelle vaatimaton 17. Myös Erkki Sundström, Pauli Piippola ja Lars Öhberg nappasivat muutaman pisteen.
 
 Nyt myös 125cc-luokka on saanut MM-arvon kaudelle 1975, ja siinä on mukana muutama nuori suomalainen, Matti Autio. Autio väläyttelee muutaman kerran hyvin ja on lopulta 21:llä pisteellään sarjan 13. Myös Timo Remes ja Osmo Perälä ottavat muutaman pisteen.
+
+## Mikkola takaisin pienempään luokkaan ja mestariksi
+
+Kaudelle 1976 Heikki Mikkola vaihtaa Husqvarnan pyynnöstä 250cc-luokkaan. Kaudesta muodostuu Mikkolan ja Neuvostoliiton (nyk. Venäjä) Gennady Moiseevin välinen kamppailu. Mikkola on kuitenkin lopulta väkevin, ja hän ottaa uransa toisen mestaruuden yhden pisteen erolla loppukaudesta kovaan menoon yltyneestä Moiseevista. Piippola ja Sundström ottavat jälleen muutamia pisteitä.
+
+![Seppo Isomäki ja Göte Liljegren kisatunnelmissa Salon 125 GP:ssä 1978](/images/Storbacka%20ja%20gote.jpg "Seppo Isomäki ja Göte Liljegren kisatunnelmissa Salon 125 GP:ssä 1978")
+
+Karkkilan Göte Liljegren ajoi muutamaa vuotta aiemmin, silloin kun 125cc-luokka kulki vielä nimellä FIM Prize ja FIA cup, muutamia erinomaisia sijoja piikeissä. Välillä hän vieraili isossakin (500cc) luokassa, mutta palasi nyt takaisin piikkeihin, ja vauhti alkoi löytyä. Tampereen Horhassa ajetussa MM-osakilpailussa Liljegren oli ensimmäisen erän toinen ja toisen erän kolmas. Kun pisteitä tuli myös muista osakilpailuista, oli Liljegren loppupisteissä hienosti kahdeksas. Matti Autio väläytteli myös tulemistaan ja otti pisteitä tasaisesti, ollen loppupisteissä 13. Horhan osakisassa pisteille ajoivat myös Juha Tirinen, Seppo Isomäki, Pekka Patjas, Pekka Vanamo ja Jari Louhivuori. Luokka kiinnosti selvästi nuoria suomalaisia.
+
+## Mikkola Yamahalle
+
+Vuoden 1976 lopulla tuli motocrossin siirtomarkkinoille sutinaa, kun levisi uutinen Heikki Mikkolan siirtymisestä japanilaisjätti Yamahan leipiin. Tietenkin spekuloitiin paljon sitä, kuinka Mikkola sopeutuu uuteen pyörämerkkiin ja miten Yamaha toimii koko kauden. Kauden avauskisassa Itävallan Sittendorfissa hän oli ensimmäisessä erässä kolmas ja toisessa viides, vanhan kilpakumppanin De Costerin viedessä suurimman pistepotin. Seuraavassa osakilpailussa Hollannin Norgissa Mikkola palautti marssijärjestyksen ottamalla kaksi erävoittoa. Sen jälkeen kausi oli Mikkolan näytöstä. Hän otti kolmannen mestaruutensa 50:n pisteen erolla De Costeriin. Kuningas oli palannut kuninkuusluokkaan!
+
+250cc-luokassa suomalaismainetta pitivät yllä nuoret tulokkaat Tapani Pikkarainen ja Matti Tarkkonen, jotka ottivat muutamia pisteitä.
+
+Piikkien (125cc) MM-sarjassa suomalaiset tekivät myös erinomaista tulosta. Göte Liljegren oli saanut KTM:nsä hyvään vauhtiin, ja hän otti pisteitä tasaisentappavaan tahtiin, samoin Matti Autio Suzukillaan. Kauden lopuksi Liljegren oli metsästänyt 93 pistettä, joka oikeutti loistavaan viidenteen sijaan loppupisteissä. Autio oli puolestaan pisteissä kahdeksas (74 pist.).
+
+Jos oli Heikki Mikkola ylivoimainen kaudella -77, niin kaudella 1978 (500cc) hän oli suorastaan murskaava. Mikkola (Yamaha) otti kauden 12 osakilpailussa (24 erää) peräti 14 erävoittoa, kun hopealle ajanut USA:n Brad Lackeylle kertyi niitä neljä! Mikkola voitti neljännen maailmanmestaruutensa 85 pisteen erolla Lackeyyn. Hän oli piirtänyt neljällä mestaruudellaan nimensä suurien mestareiden tauluun.
+
+![Matti Tarkkonen kovaa ja korkealta vuonna 1978](/images/Masa.jpg "Matti Tarkkonen kovaa ja korkealta vuonna 1978")
+
+Myös 125cc-luokassa suomalaisilla pyyhki hyvin. Nyt oli Matti Aution vuoro olla MM-sarjan loppupisteiden viides (81 pist.). Liljegren oli pisteissä nyt seitsemäs (78 pist.). Siis kaksi suomalaista jälleen kymmenen parhaan joukossa piikeissä! Suomalaisella motocrossilla pyyhki todella hyvin!
+
+250cc-luokassa nuoret Erkki Sundström ja Matti Tarkkonen osoittivat kelpo kehitystä ja ottivat myös mukavasti MM-pisteitä. Sundström oli pisteissä 20. ja Tarkkonen muutamaa sijaa huonommin.
+
+## Kaikki muuttua voi
+
+Mikkola lähti kolmanteen Yamaha-kauteensa 500cc-luokassa (1979) suurin toivein, korkealla olivat myös suomalaisten urheilufanien toiveet. Jo keväällä ennen MM-kauden alkua Mikkola loukkasi itsensä, ja MM-kausi piti aloittaa toipilaana. Niinpä kauden avauksesta Itävallassa ei tullut pisteen pistettä. Kauden edetessä hän pääsi vielä erävoittojen makuun, mutta kausi oli kaikkiaan loukkaantumisten sävyttämä, ja hän oli lopulta viides, joka sekin oli toki hyvä sijoitus, mutta nelinkertaista mestaria se ei tyydyttänyt. Kun hän vielä loukkasi polveaan ennen maajoukkueiden MM-kisaa, joka ajettiin Ruskeasannalla, päätti Mikkola laittaa ajohanskat naulaan. Loistelias ura oli ohitse. Yksi suuri luku suomalaisessa motocrossissa oli kirjoitettu kansiin.
+
+![Erkki Sundströmin tyylinäyte vuodelta 1978](/images/sunttu.jpg "Erkki Sundströmin tyylinäyte vuodelta 1978")
+
+Piikkien MM-sarjassa Matti Autio ajoi loisteliasta kautta. Hän nousi palkintopallille seitsemän erän päätteeksi. Erinomainen kausi tuotti neljännen sijan loppupisteissä (132 pist.). Göte Liljegren oli vaihtanut kaudelle italialaisen Aprilian tehdastiimiin. Pisteitä tuli tasaiseen tahtiin, mutta loistavat eräsijoitukset uupuivat. Loppupisteissä hän oli kuitenkin vielä kymmenes. Pauli Piippola oli pisteissä 15. Tampereen Horhassa ajetussa osakilpailussa Porin Seppo Isomäki onnistui hyvin ja ajoi yhteensä 11 pistettä. Ilon pilkahdusta toi myös nuori hyvinkääläinen Arto Vilkman, joka ajoi elämänsä ensimmäisessä MM-erässä kymmenenneksi, mikä toi yhden pisteen. Toisessa erässä hän oli 11. Tuohon aikaan vielä erissä jaettiin pisteitä vain kymmenelle ensimmäiselle.
+
+Erkki Sundström jatkoi 250cc-luokassa ja napsi pisteitä tasaisesti, ollen lopulta pistetaulukon 14.
