@@ -12,7 +12,7 @@ card_image: ''
 card_image_focus: center
 show_hero: true
 image_caption: Hyvinkään Moottorikerhon 1970 ydinryhmä illanistujaisissa; Tarkkonen, Liljegren, Oksanen ja Mikkola
-draft: true
+draft: false
 seo_description: Suomalaisen motocrossin kultaiset vuosikymmenet ajoittuvat 1970- ja 1980-luvuille.
 sources: 'Teksti: Tapio Vuori Kuvat:Photo and Moto'
 ---

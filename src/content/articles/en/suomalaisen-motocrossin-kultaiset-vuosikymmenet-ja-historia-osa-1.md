@@ -12,7 +12,7 @@ card_image: ''
 card_image_focus: center
 show_hero: true
 image_caption: Hyvinkää Motor Club 1970 core group at a social gathering; Tarkkonen, Liljegren, Oksanen, and Mikkola
-draft: true
+draft: false
 seo_description: The golden decades of Finnish motocross date back to the 1970s and 1980s.
 sources: 'Text: Tapio Vuori Photos: Photo and Moto'
 ---
