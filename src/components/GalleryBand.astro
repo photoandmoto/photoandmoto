@@ -14,10 +14,20 @@
  * for visitors with prefers-reduced-motion. Images for galleries not yet on
  * screen are only fetched one step ahead.
  *
+ * Video card: one YouTube card (src/data/featuredVideo.ts) sits right after
+ * the big tile. It is not part of the gallery rotation; it cycles through its
+ * own video list every 8 s (same pauses). Clicking it opens a pop-up (<dialog>)
+ * and only then loads the player (youtube-nocookie.com, privacy-enhanced mode),
+ * with sound. Under the player, "Katso myös / Watch also" lists the other
+ * videos; clicking one switches the player in place. Closing ("Sulje ✕",
+ * Esc, click outside) removes the player, which stops the video. Until the click the page makes no request to YouTube: the card
+ * shows our own copy of the thumbnail.
+ *
  * Deliberately NOT a `.section`: the global landing-page rule paints every
  * `main > .section` white, and this band is black edge to edge. It carries its
  * own bottom margin so the next section's divider keeps the 48px rhythm.
  */
+import { featuredVideos } from '../data/featuredVideo';
 interface Item { href: string; image: string; title: string; subtitle?: string; latest?: string }
 interface Props { items: Item[]; lang: 'fi' | 'en' }
 const { items, lang } = Astro.props;
@@ -31,8 +41,14 @@ const ordered = newest ? [newest, ...items.filter((i) => i !== newest)] : items;
 // manifest generator writes). Small tiles keep the light thumb.
 const large = (src: string) => src.replace('/thumbs/', '/display/').replace(/_thumb\.(\w+)$/, '_display.$1');
 const withLarge = ordered.map((g) => ({ ...g, imageLarge: large(g.image) }));
-const shown = withLarge.slice(0, 5);
-const queue = withLarge.slice(5);
+// 1 big + 6 small slots; the video card takes one small slot when present.
+const videos = featuredVideos.map((v) => ({ id: v.id, thumb: v.thumb, title: isFi ? v.title.fi : v.title.en }));
+const video = videos[0] ?? null;
+const vTitle = video ? video.title : '';
+const vLabel = isFi ? 'Toista video' : 'Play video';
+const slots = video ? 6 : 7;
+const shown = withLarge.slice(0, slots);
+const queue = withLarge.slice(slots);
 ---
 
 {shown.length > 0 && (
@@ -44,21 +60,128 @@ const queue = withLarge.slice(5);
       </div>
       <div class="gb-grid">
         {shown.map((g, i) => (
-          <a href={g.href} class:list={['gb-tile', i === 0 && 'gb-tile--big']} data-gb-tile>
-            <img src={i === 0 ? g.imageLarge : g.image} data-thumb={g.image} data-large={g.imageLarge} alt="" loading="lazy" />
-            <span class="gb-tile__text">
-              <span class="gb-tile__title">{g.title}</span>
-              {i === 0 && <span class="gb-tile__sub">{g.subtitle}</span>}
-            </span>
-          </a>
+          <Fragment>
+            <a href={g.href} class:list={['gb-tile', i === 0 && 'gb-tile--big']} data-gb-tile>
+              <img src={i === 0 ? g.imageLarge : g.image} data-thumb={g.image} data-large={g.imageLarge} alt="" loading="lazy" />
+              <span class="gb-tile__text">
+                <span class="gb-tile__title">{g.title}</span>
+                {i === 0 && <span class="gb-tile__sub">{g.subtitle}</span>}
+              </span>
+            </a>
+            {i === 0 && video && (
+              <button type="button" class="gb-tile gb-video" data-gb-video data-id={video.id} data-title={vTitle} data-label={vLabel}
+                aria-haspopup="dialog" aria-label={`${vLabel}: ${vTitle}`}>
+                <img src={video.thumb} alt="" loading="lazy" />
+                <span class="gb-video__badge" aria-hidden="true">Video</span>
+                <span class="gb-video__play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+                </span>
+                <span class="gb-tile__text"><span class="gb-tile__title">{vTitle}</span></span>
+              </button>
+            )}
+          </Fragment>
         ))}
       </div>
+      {video && (
+        <dialog class="gb-vd" data-gb-vd aria-label={vTitle}>
+          <div class="gb-vd__box">
+            <button type="button" class="gb-vd__close" data-gb-vd-close>
+              <span>{isFi ? 'Sulje' : 'Close'}</span>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path></svg>
+            </button>
+            <div class="gb-vd__frame" data-gb-vd-frame></div>
+            <a class="gb-vd__yt" data-gb-vd-yt href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">{isFi ? 'Katso YouTubessa →' : 'Watch on YouTube →'}</a>
+            {videos.length > 1 && (
+              <div class="gb-vd__more">
+                <span class="gb-vd__more-h">{isFi ? 'Katso myös' : 'Watch also'}</span>
+                <div class="gb-vd__more-list" data-gb-vd-more></div>
+              </div>
+            )}
+          </div>
+        </dialog>
+      )}
+      {videos.length > 0 && <script type="application/json" data-gb-vlist set:html={JSON.stringify(videos)}></script>}
       <script type="application/json" data-gb-queue set:html={JSON.stringify(queue.map(({ href, image, imageLarge, title, subtitle }) => ({ href, image, imageLarge, title, subtitle: subtitle || '' })))}></script>
     </div>
   </section>
 )}
 
 <script>
+  // Video pop-up. Runs for everyone (also with reduced motion).
+  document.querySelectorAll<HTMLElement>('[data-gb-band]').forEach((band) => {
+    const btn = band.querySelector<HTMLButtonElement>('[data-gb-video]');
+    const dlg = band.querySelector<HTMLDialogElement>('dialog[data-gb-vd]');
+    const frame = dlg?.querySelector<HTMLElement>('[data-gb-vd-frame]');
+    if (!btn || !dlg || !frame) return;
+    type V = { id: string; thumb: string; title: string };
+    let vids: V[] = [];
+    try { vids = JSON.parse(band.querySelector('[data-gb-vlist]')?.textContent || '[]'); } catch { vids = []; }
+    const more = dlg.querySelector<HTMLElement>('[data-gb-vd-more]');
+
+    // Load one video into the player (with sound) and list the others below.
+    const play = (v: V) => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`;
+      f.title = v.title || 'YouTube';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChildren(f);
+      const yt = dlg.querySelector<HTMLAnchorElement>('[data-gb-vd-yt]');
+      if (yt) yt.href = `https://www.youtube.com/watch?v=${v.id}`;
+      dlg.setAttribute('aria-label', v.title || 'YouTube');
+      if (more) {
+        more.replaceChildren(...vids.filter((o) => o.id !== v.id).map((o) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'gb-vd__item';
+          const im = document.createElement('img');
+          im.src = o.thumb; im.alt = ''; im.loading = 'lazy';
+          const t = document.createElement('span');
+          t.className = 'gb-vd__item-t';
+          t.textContent = o.title;
+          b.append(im, t);
+          // The clicked button is replaced, so keep keyboard focus in the pop-up.
+          b.addEventListener('click', () => { play(o); dlg.querySelector<HTMLElement>('[data-gb-vd-close]')?.focus(); });
+          return b;
+        }));
+      }
+    };
+    btn.addEventListener('click', () => {
+      play({ id: btn.dataset.id || '', thumb: btn.querySelector('img')?.getAttribute('src') || '', title: btn.dataset.title || '' });
+      dlg.showModal();
+    });
+    dlg.querySelector('[data-gb-vd-close]')?.addEventListener('click', () => dlg.close());
+    // A click on the dark backdrop lands on the <dialog> itself.
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    // Removing the player stops the video and its sound.
+    dlg.addEventListener('close', () => { frame.replaceChildren(); btn.focus(); });
+
+    // Rotate the card through the video list (not with reduced motion).
+    if (vids.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let idx = 0, visible = false;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(band);
+    const preload = (v: V) => { const im = new Image(); im.src = v.thumb; };
+    preload(vids[1]);
+    setInterval(() => {
+      if (dlg.open || !visible || document.hidden || band.matches(':hover') || band.contains(document.activeElement)) return;
+      idx = (idx + 1) % vids.length;
+      const v = vids[idx];
+      btn.classList.add('is-fading');
+      setTimeout(() => {
+        const img = btn.querySelector('img')!;
+        img.setAttribute('src', v.thumb);
+        btn.dataset.id = v.id;
+        btn.dataset.title = v.title;
+        btn.setAttribute('aria-label', `${btn.dataset.label}: ${v.title}`);
+        btn.querySelector('.gb-tile__title')!.textContent = v.title;
+        const show = () => btn.classList.remove('is-fading');
+        if (img.complete) show(); else { img.onload = show; img.onerror = show; }
+        preload(vids[(idx + 1) % vids.length]);
+      }, 350);
+    }, 8000);
+  });
+
   const INTERVAL_MS = 5000;
   const FADE_MS = 350;
   document.querySelectorAll<HTMLElement>('[data-gb-band]').forEach((band) => {
@@ -129,7 +252,7 @@ const queue = withLarge.slice(5);
 
   .gb-grid {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(180px, 1fr));
     gap: var(--space-2);
   }
@@ -150,6 +273,67 @@ const queue = withLarge.slice(5);
   .gb-tile--big .gb-tile__title { font-size: 1.5rem; }
   .gb-tile__sub { font-size: 0.9rem; line-height: 1.4; color: rgba(255,255,255,0.85); max-width: 46ch; }
   .gb-tile:hover .gb-tile__title { color: var(--brand-primary); }
+
+  /* Video card (a <button>, so reset the browser's button look). */
+  .gb-video { border: 0; padding: 0; width: 100%; font: inherit; text-align: left; cursor: pointer; }
+  .gb-video__badge {
+    position: absolute; top: 12px; left: 12px; z-index: 1;
+    background: var(--brand-primary); color: #141414;
+    font-family: var(--font-headline); font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 1px; text-transform: uppercase; padding: 3px 7px;
+  }
+  .gb-video__play {
+    position: absolute; top: 50%; left: 50%; z-index: 1; transform: translate(-50%, -60%);
+    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(0, 0, 0, 0.6); border: 2px solid #fff; color: #fff;
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+  .gb-video__play svg { margin-left: 3px; }
+  @media (hover: hover) {
+    .gb-video:hover .gb-video__play { background: var(--brand-primary); color: #141414; border-color: var(--brand-primary); }
+  }
+
+  /* Video pop-up: native <dialog> in the top layer (above the sticky menu). */
+  /* margin: auto centres it (the global reset zeroes the browser default).
+     Width is capped by the screen height too, so the close row, the 16:9
+     video and the YouTube link always fit on screen together. */
+  .gb-vd {
+    margin: auto; padding: 0; border: 0; background: transparent; overflow: visible;
+    width: min(1100px, 94vw, calc((100vh - 330px) * 16 / 9)); min-width: min(560px, 94vw);
+    max-width: none; max-height: 100dvh; overflow-y: auto;
+  }
+  .gb-vd::backdrop { background: rgba(0, 0, 0, 0.88); }
+  .gb-vd__box { display: flex; flex-direction: column; }
+  .gb-vd__frame { aspect-ratio: 16 / 9; background: #000; }
+  .gb-vd__frame :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+  /* Close button in its own row above the video, so it is always visible. */
+  .gb-vd__close {
+    align-self: flex-end; margin-bottom: 8px; min-height: 44px; padding: 0 4px;
+    display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #fff; cursor: pointer;
+    font-family: var(--font-headline); font-size: 0.85rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  }
+  @media (hover: hover) { .gb-vd__close:hover { color: var(--brand-primary); } }
+  .gb-vd .gb-vd__yt {
+    display: inline-block; margin-top: 12px; color: var(--brand-primary); text-decoration: none;
+    font-family: var(--font-headline); font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* "Katso myös": the other videos under the player. */
+  .gb-vd__more { margin-top: var(--space-3); }
+  .gb-vd__more-h {
+    display: block; margin-bottom: 12px; color: #fff;
+    font-family: var(--font-headline); font-size: 0.8rem; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .gb-vd__more-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); gap: var(--space-2); }
+  .gb-vd__more-list :global(.gb-vd__item) {
+    display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: none;
+    color: #fff; text-align: left; font: inherit; cursor: pointer;
+  }
+  .gb-vd__more-list :global(.gb-vd__item img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #2a2a2a; }
+  .gb-vd__more-list :global(.gb-vd__item-t) {
+    font-family: var(--font-headline); font-size: 0.85rem; font-weight: 800; line-height: 1.25; text-transform: uppercase;
+  }
+  @media (hover: hover) { .gb-vd__more-list :global(.gb-vd__item:hover .gb-vd__item-t) { color: var(--brand-primary); } }
 
   @media (max-width: 900px) {
     .gb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }

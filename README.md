@@ -515,6 +515,7 @@ src/
     tickerItems.ts      "Nyt luetuimmat" ticker source (8 newest articles)
   data/
     podcastEpisodes.ts  Podcast episode list (podcast page + homepage)
+    featuredVideo.ts    YouTube videos for the gallery-band video card
   content/
     articles/{fi,en}/   Markdown articles
     pikauutiset/{fi,en}/  AI-generated news flashes (Lyhyesti / In Brief)
@@ -640,6 +641,7 @@ Keep new layers inside these bands so overlays stack predictably:
 | MUUTA dropdown | 100 | `Header.astro` (inside the bar's stacking context) |
 | **Sticky main menu bar** | **500** | `Header.astro` `.header-nav-row` |
 | Floating podcast player | 800 | `fi/index.astro` `.pod-bar` |
+| Video pop-up | top layer | `GalleryBand.astro` `<dialog>` (`showModal()`, above every z-index) |
 | Photo viewers / modals (Tunnista kuva, ylläpito) | 1000–2000 | `.overlay` 1000, `.kt-modal` 1500, `.photo-viewer` 2000 |
 | Cookie banner / settings | 9000+ | `CookieConsent.astro` (9000, 9500) |
 | Gallery lightbox (PhotoSwipe default) | 100000 | PhotoSwipe `.pswp` |
@@ -743,8 +745,10 @@ on `.section-all-link` (both homepages), `.nf-pill` (`NewsFront.astro`),
 
 ### Front-page gallery band
 
-`GalleryBand.astro`: one big tile + four small ones, rotating through **all**
-galleries (fed the full `GALLERY_ORDER` set from the page).
+`GalleryBand.astro`: one big tile + six small ones (a 2fr + 3 × 1fr grid,
+two rows). Five small tiles are galleries; the first small tile, right next to
+the big one, is the **video card** (see below). The gallery tiles rotate
+through **all** galleries (fed the full `GALLERY_ORDER` set from the page).
 
 - **Order:** the gallery with the most recently added photo (newest
   `images[].added_at`) starts in the big tile; the rest follow `GALLERY_ORDER`.
@@ -758,6 +762,31 @@ galleries (fed the full `GALLERY_ORDER` set from the page).
   path). Small tiles keep the thumb.
 - Not a `.section` (that rule paints sections white); it carries its own 48px
   bottom margin.
+
+**Video card** (Dec 2026). Videos live in **`src/data/featuredVideo.ts`**
+(`id` = the 11 characters after `youtu.be/`, without the `?si=` tracking part;
+`title` FI/EN, kept short — the tile fits about two lines; `thumb`). An empty
+list hides the card and the band shows one more gallery instead.
+
+- **Thumbnails are our own copies** in `public/images/video/<id>.jpg`, so the
+  page makes **no request to YouTube until someone presses play**. To add a
+  video, save its thumbnail first (PowerShell, in the project folder):
+  `Invoke-WebRequest "https://i.ytimg.com/vi/<id>/maxresdefault.jpg" -OutFile "public\images\video\<id>.jpg"`
+  (use `hqdefault.jpg` if `maxresdefault` doesn't exist).
+- **Rotation:** the card cycles through the list every **8 s**, separately from
+  the gallery tiles, with the same pauses (hover/focus, off screen, hidden tab,
+  pop-up open) and never with `prefers-reduced-motion`.
+- **Click:** opens a pop-up (native `<dialog>`, top layer) and only then
+  inserts the player from `youtube-nocookie.com` (privacy-enhanced mode),
+  autoplay with sound (the click is the user gesture; the iframe gets
+  `allow="autoplay"`). Under the player: "Katso YouTubessa →" and **"Katso
+  myös / Watch also"** with the other videos; clicking one switches the player
+  in place.
+- **Closing:** "Sulje ✕ / Close ✕", Esc, or a click on the backdrop. The
+  player is removed, which stops the video, and focus returns to the card.
+- **Privacy:** both privacy pages (`fi/tietosuojaseloste.astro`,
+  `en/privacy-policy.astro`) have a "YouTube-video / YouTube video" paragraph
+  saying exactly this. Keep them in step if the behaviour changes.
 
 ### Podcast row and player
 
