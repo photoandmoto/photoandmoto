@@ -100,7 +100,6 @@ export default defineConfig({
         },
       },
       filter: (page) =>
-        !page.includes('/haku') &&
         !page.includes('/tilastot') &&
         !unlistedGallerySlugs.some((slug) => page.includes(`/${slug}`)),
     }),

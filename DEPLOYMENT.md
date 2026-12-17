@@ -20,7 +20,7 @@ secrets, and recover from incidents. This document is self-contained.
 | Database | **Cloudflare D1** (2 databases) | IAM (users, sessions, tokens), submissions, access requests, mystery photos, comments |
 | Image storage | **Cloudflare R2** — bucket `photoandmoto-uploads` | Planned: editorial + contributor images (see `INFRASTRUCTURE.md`). Bucket exists; no images yet. |
 | Transactional email | **Resend** | Access-request verification, provisioning links, rejection notifications |
-| AI generation | **Gemini API** (`gemini-2.5-flash`) | Pikauutinen generation (`/api/generate-article`) + site search (`/api/search`) |
+| AI generation | **Gemini API** (`gemini-2.5-flash`) | Pikauutinen generation (`/api/generate-article`) |
 | Automation | **GitHub Actions** | Image processing, OG cards, link checks, deletion auto-promote |
 | Worker → Repo writes | **GitHub App** (`Photoandmoto Publisher`) | JWT-signed atomic commits from the publish + rejection pipeline |
 
@@ -281,7 +281,7 @@ In Pages project → **Settings** → **Environment variables** → **Production
 | `GITHUB_APP_ID` | yes | Numeric ID of the `Photoandmoto Publisher` GitHub App. |
 | `GITHUB_APP_INSTALLATION_ID` | yes | Numeric installation ID for that App on the `photoandmoto` repo. |
 | `GITHUB_APP_PRIVATE_KEY` | yes | Full PEM contents of the App's private key, including the `-----BEGIN/END-----` lines. |
-| `GEMINI_API_KEY` | yes | Google AI Studio key for Gemini `gemini-2.5-flash`. Used by `generate-article.js` (JSON mode, 8192 tokens, 50 req/IP/hour) and `search.js` (no JSON mode, 1500 tokens). The MXGP scraper Action also uses this — see step 6. |
+| `GEMINI_API_KEY` | yes | Google AI Studio key for Gemini `gemini-2.5-flash`. Used by `generate-article.js` (JSON mode, 8192 tokens, 50 req/IP/hour). The MXGP scraper Action also uses this — see step 6. |
 | `RESEND_API_KEY` | yes | Resend API key. Powers all transactional email: access-request verification, provisioning links, submission confirmations, rejection notifications. Without this, emails silently fail but the operations complete (non-fatal). |
 | `DEPLOY_HOOK_STAGING` | yes | Cloudflare Pages deploy-hook URL for the staging project. ID: `03d2296b-366c-4727-bccc-4020be41f281`. Powers **Julkaise esikatseluun** (`functions/api/deploy.js`). |
 | `DEPLOY_HOOK_PRODUCTION` | yes | Cloudflare Pages deploy-hook URL for the production project. ID: `8d9229f6-2dc4-4cfd-bc4c-6ade1dbb4d74`. Powers **Julkaise tuotantoon** (`functions/api/deploy.js`) — fires the hook instead of merging dev→main. |
@@ -1158,7 +1158,7 @@ Production (`photoandmoto`) has this enabled and is unaffected.
 - **Gemini 2.5 shutdown (Oct 2026) — action needed.** Google is retiring the
   Gemini 2.5 models and already returns 404 "no longer available to new users"
   for `gemini-2.5-flash` on new keys. This repo still uses `gemini-2.5-flash`
-  in `functions/api/generate-article.js`, `functions/api/search.js`,
+  in `functions/api/generate-article.js`,
   `scripts/scrape-mxgp.py` (the scheduled MXGP scraper — it would fail quietly
   and leave stale data) and `test_gemini.py` (and the architecture table
   above). `scripts/translate-article.mjs` no longer exists. Migrate

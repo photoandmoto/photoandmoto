@@ -115,7 +115,7 @@ async function main() {
   lines.push('');
   lines.push('Photo & Moto is a community-driven archive at https://www.photoandmoto.fi covering Finnish and international motorsport history. The site combines curated photo galleries, long-form historical articles, championship statistics, an MXGP 2026 season tracker, a race calendar, and a podcast.');
   lines.push('');
-  lines.push('Two complementary search experiences are available: an AI-powered Q&A search (`/fi/haku`, `/en/haku`) and a keyword-based full-text search (`/fi/etsi`, `/en/search`).');
+  lines.push('Site-wide keyword search (full-text) is available at `/fi/etsi` and `/en/search`.');
   lines.push('');
   lines.push('Most original article content is in Finnish; English versions are provided for articles, galleries, and the MXGP season tracker. Statistics, race calendar, and podcast pages are Finnish-only.');
   lines.push('');
@@ -141,7 +141,6 @@ async function main() {
   lines.push('');
   lines.push(`- [Sitemap](${SITE}/sitemap-index.xml): XML sitemap index with all pages and hreflang alternates.`);
   lines.push(`- [Keyword search (FI)](${SITE}/fi/etsi) — English: [Keyword search (EN)](${SITE}/en/search): Static full-text search across articles and galleries.`);
-  lines.push(`- [AI search (FI)](${SITE}/fi/haku) — English: [AI search (EN)](${SITE}/en/haku): Natural-language Q&A over site content.`);
   lines.push(`- [Identify a photo (FI)](${SITE}/fi/tunnistamatta) — English: [Identify a photo (EN)](${SITE}/en/identify): Community-driven identification of unidentified historical motorsport photos.`);
   lines.push('');
 

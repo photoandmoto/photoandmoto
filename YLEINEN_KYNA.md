@@ -302,8 +302,6 @@ underlying record is already saved.
   `temperature: 0.6`. `parseGeminiJson()` also strips any fence-wrapping as a
   safety net. Strict `{title, body}` parse; non-empty validation;
   title ≤80, body ≤450–500 chars (`clamp()` at sentence boundary).
-- **`/api/search`** uses the same `gemini-2.5-flash` model without JSON mode
-  (`maxOutputTokens: 1500`) — free-form prose response, no structured output.
 - Rate limit: **50 generations per IP per hour** (in-memory, Worker-level).
   Quota exceeded → 429 with Finnish message.
 - Hardened prompt (`buildPrompt` in `generate-article.js`):
@@ -480,7 +478,7 @@ See "What Was Built" above. Production deploy pending.
   See `INFRASTRUCTURE.md`.
 
 ### AI model
-- Migrate `generate-article.js` and `search.js` off `gemini-2.5-flash` (Google
+- Migrate `generate-article.js` off `gemini-2.5-flash` (Google
   retires Gemini 2.5, Oct 2026). Not started. See `README.md` § Backlog.
 
 ### Smaller items

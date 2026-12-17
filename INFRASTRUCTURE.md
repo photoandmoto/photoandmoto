@@ -75,10 +75,10 @@ function becomes redundant. Remove it.
 - Only safe AFTER R2 subdomain confirmed working end-to-end
 
 **Migrate off `gemini-2.5-flash` (Google retires Gemini 2.5, Oct 2026)**
-Switch `functions/api/generate-article.js`, `functions/api/search.js`,
+Switch `functions/api/generate-article.js`,
 `scripts/scrape-mxgp.py` and `test_gemini.py` to a current Gemini model.
 - Backlog, not started. New keys already get 404 on `gemini-2.5-flash`.
-- Test on staging first: generate a pikauutinen, run a site search, run the
+- Test on staging first: generate a pikauutinen, run the
   MXGP scraper manually (its failure is silent — stale data)
 - Check `thinkingBudget` / JSON-schema settings per model family
 
