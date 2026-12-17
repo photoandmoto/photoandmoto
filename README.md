@@ -672,13 +672,17 @@ rules are duplicated in each page's `<style>`). Newspaper-style layout since
 Dec 2026. Top to bottom:
 
 1. **Front grid** (`NewsFront.astro`): lead story (newest article, big image +
-   headline + subtitle) | stack of articles 2–4 | right column with the
+   headline + subtitle, then its opening paragraphs in two columns that fade
+   out, and "Lue koko juttu →") | stack of articles 2–4, all three as the same
+   card (16:9 photo on top, category, headline, date; no subtitles) | right
+   column with the
    **Lyhyesti / In Brief** box (5 newest pikauutiset, black, each item links to
    its own card) and under it the **next 3 races** from
    `public/data/calendar.json` (hidden when none are upcoming). Under the middle
    and right columns (spanning both), an orange-bordered **"Tunnetko tämän
    kuvan?"** box links to the identify page; it is always shown.
-2. **Aikakone / Time Machine row** (`NewsFront.astro`): articles 5–8 as cards.
+2. **Aikakone / Time Machine row** (`NewsFront.astro`): articles 5–8 as cards
+   (3:2 photo, category, headline, date).
    Each article appears once on the page; everything is ordered by date only.
    Category labels: `/fi` shows the Finnish `label` from the `categories`
    collection, `/en` the English `name`.
@@ -706,6 +710,25 @@ Rhythm and style:
 - **Square corners** on cards and thumbnails (pills and round play buttons
   excepted).
 - Small orange text on white uses the amber `#A85D00` (see Accessibility).
+- **Category labels** in the front grid and the Aikakone row are amber
+  uppercase text (`.nf-kicker`, `.nf-chip`), not filled tags.
+
+**Phones (≤ 760px, `NewsFront.astro`).** Desktop is unchanged by these rules;
+they keep the first section to about 1.5 screens:
+
+- **Lead:** the opening-paragraph excerpt is hidden (on a phone it reads as a
+  repeat of the subtitle); subtitle clamped to 3 lines; "Lue koko juttu →"
+  sits right under the date.
+- **Articles 2–4 and the Aikakone row:** compact rows: 104px 4:3 photo left;
+  category, headline and date right; thin line between rows.
+- **Hidden:** the 3-race list and the "Tunnetko tämän kuvan?" box in the front
+  grid, because the full Tulevat kilpailut and Tunnetko näitä kuvia? sections
+  follow further down.
+- **Lyhyesti / In Brief:** 3 newest items (5 on desktop).
+
+**Hover effects** in `NewsFront.astro` (headline colour, photo zoom, box
+background) sit inside `@media (hover: hover)`, so they only apply with a
+mouse: on touch screens a tap counts as hover and the effect stayed stuck.
 
 ### Section "see all" links
 
