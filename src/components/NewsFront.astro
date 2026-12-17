@@ -96,6 +96,7 @@ function excerptOf(md: string, maxChars = 900): string[] {
 }
 const leadExcerpt = articles[0] ? excerptOf(articles[0].body || '') : [];
 const readMore = isFi ? 'Lue koko juttu →' : 'Read the full story →';
+// 3 stories beside the lead, then the next 4 in the Aikakone row.
 const secondary = articles.slice(1, 4).map(toItem);
 const row = articles.slice(4, 8).map(toItem);
 
@@ -159,13 +160,13 @@ try {
         <div class="nf-right__cols">
         {secondary.length > 0 && (
           <div class="nf-stack">
-            {secondary.map((a, i) => (
+            {secondary.map((a) => (
               <article class="nf-sec">
                 <a href={a.href} class="nf-sec__link">
-                  {/* Desktop shows only the first story's photo; on phones every
-                      story gets a small photo + date (see @media 760px). */}
+                  {/* Desktop: photo on top, like the Aikakone cards.
+                      Phone: compact row with a small photo (@media 760px). */}
                   {a.image && (
-                    <div class={i === 0 ? 'nf-sec__img' : 'nf-sec__img nf-sec__img--extra'}>
+                    <div class="nf-sec__img">
                       <img src={a.image} alt="" style={`object-position: ${a.focus}`} loading="lazy" />
                     </div>
                   )}
@@ -175,7 +176,6 @@ try {
                     <span class="nf-meta nf-sec__date">{a.date}</span>
                   </div>
                 </a>
-                {i > 0 && a.subtitle && <p class="nf-sec__sub">{a.subtitle}</p>}
               </article>
             ))}
           </div>
@@ -347,22 +347,23 @@ try {
     display: flex;
     flex-direction: column;
   }
+  /* Same card look for all three: photo on top, then category, headline, date. */
   .nf-sec { padding-bottom: var(--space-3); margin-bottom: var(--space-3); border-bottom: 1px solid #E5E5E5; }
   .nf-sec:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-  .nf-sec:first-child .nf-kicker { margin-top: 12px; }
-  .nf-sec:not(:first-child) .nf-kicker { margin-top: 0; }
-  .nf-sec__img { aspect-ratio: 3 / 2; }
-  .nf-sec__img--extra, .nf-sec__date { display: none; }
+  .nf-sec__link { display: block; }
+  .nf-sec__img { aspect-ratio: 16 / 9; }
+  .nf-sec__body { min-width: 0; }
+  .nf-sec .nf-kicker { margin: 12px 0 4px; font-size: 0.7rem; }
+  .nf-sec__date { margin-top: 6px; }
   .nf-sec__title {
     font-family: var(--font-headline);
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.25;
     font-weight: 800;
     text-transform: uppercase;
     margin: 0;
     color: #141414;
   }
-  .nf-sec__sub { font-size: 0.9rem; line-height: 1.5; color: #4a4a4a; margin: 6px 0 0; }
 
   /* In Brief sidebar */
   .nf-brief { background: #0e0e0e; color: #fff; padding: var(--space-3); }
@@ -439,12 +440,12 @@ try {
   }
   .nf-row .nf-pill:hover { background: var(--brand-primary-hover); color: #141414; }
   .nf-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
-  .nf-card__img { aspect-ratio: 4 / 3; }
+  .nf-card__img { aspect-ratio: 3 / 2; }
+  /* Category as amber text, same as the story list (was an orange tag). */
   .nf-chip {
-    display: inline-block; margin-top: 12px;
-    background: var(--brand-primary); color: #141414;
-    font-size: 0.65rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-    padding: 3px 7px;
+    display: block; margin-top: 12px; color: #A85D00;
+    font-family: var(--font-headline); font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase;
   }
   .nf-card__title {
     font-family: var(--font-headline); font-size: 1.05rem; line-height: 1.25; font-weight: 800;
@@ -472,15 +473,12 @@ try {
       font-size: 1rem; line-height: 1.5;
     }
 
-    /* B1. Three stories in one style: small photo left, category + headline +
-       date right, no summaries. */
+    /* Story rows on phones: small photo left; category, headline, date right. */
+    .nf-sec { padding-bottom: 14px; margin-bottom: 14px; }
     .nf-sec__link { display: flex; gap: 12px; align-items: flex-start; }
-    .nf-sec__img, .nf-sec__img--extra { display: block; flex: none; width: 104px; aspect-ratio: 4 / 3; }
-    .nf-sec__body { min-width: 0; }
-    .nf-sec .nf-kicker, .nf-sec:first-child .nf-kicker { margin-top: 0; font-size: 0.7rem; }
+    .nf-sec__img { flex: none; width: 104px; aspect-ratio: 4 / 3; }
+    .nf-sec .nf-kicker { margin-top: 0; }
     .nf-sec__title { font-size: 0.95rem; }
-    .nf-sec__date { display: block; margin-top: 6px; }
-    .nf-sec__sub { display: none; }
 
     /* D. Short race list + Tunnista box: the full sections follow further down. */
     .nf-races, .nf .nf-id { display: none; }
@@ -496,10 +494,8 @@ try {
     .nf-card__link { display: flex; gap: 12px; align-items: flex-start; }
     .nf-card__img { flex: none; width: 104px; aspect-ratio: 4 / 3; }
     .nf-card__body { min-width: 0; }
-    .nf-chip {
-      display: block; margin: 0 0 4px; padding: 0; background: none; color: #A85D00;
-      font-family: var(--font-headline); font-size: 0.7rem; letter-spacing: 1.5px;
-    }
+    .nf-card__img { aspect-ratio: 4 / 3; }
+    .nf-chip { margin: 0 0 4px; }
     .nf-card__title { font-size: 0.95rem; margin-top: 0; }
     .nf-card .nf-meta { margin-top: 6px; }
   }
