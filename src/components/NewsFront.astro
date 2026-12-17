@@ -162,13 +162,18 @@ try {
             {secondary.map((a, i) => (
               <article class="nf-sec">
                 <a href={a.href} class="nf-sec__link">
-                  {i === 0 && a.image && (
-                    <div class="nf-sec__img">
+                  {/* Desktop shows only the first story's photo; on phones every
+                      story gets a small photo + date (see @media 760px). */}
+                  {a.image && (
+                    <div class={i === 0 ? 'nf-sec__img' : 'nf-sec__img nf-sec__img--extra'}>
                       <img src={a.image} alt="" style={`object-position: ${a.focus}`} loading="lazy" />
                     </div>
                   )}
-                  <span class="nf-kicker">{a.category}</span>
-                  <h3 class="nf-sec__title">{a.title}</h3>
+                  <div class="nf-sec__body">
+                    <span class="nf-kicker">{a.category}</span>
+                    <h3 class="nf-sec__title">{a.title}</h3>
+                    <span class="nf-meta nf-sec__date">{a.date}</span>
+                  </div>
                 </a>
                 {i > 0 && a.subtitle && <p class="nf-sec__sub">{a.subtitle}</p>}
               </article>
@@ -236,10 +241,12 @@ try {
               <div class="nf-card__img">
                 {a.image && <img src={a.image} alt="" style={`object-position: ${a.focus}`} loading="lazy" />}
               </div>
-              <span class="nf-chip">{a.category}</span>
-              <h3 class="nf-card__title">{a.title}</h3>
+              <div class="nf-card__body">
+                <span class="nf-chip">{a.category}</span>
+                <h3 class="nf-card__title">{a.title}</h3>
+                <span class="nf-meta">{a.date}</span>
+              </div>
             </a>
-            <span class="nf-meta">{a.date}</span>
           </article>
         ))}
       </div>
@@ -297,7 +304,11 @@ try {
     width: 100%; height: 100%; object-fit: cover; display: block;
     transition: transform var(--transition-slow);
   }
-  .nf-lead__link:hover img, .nf-sec__link:hover img, .nf-card__link:hover img { transform: scale(1.03); }
+  /* Hover effects only where there is a mouse: on phones a tap counts as a
+     hover and the colour/zoom would stay stuck after it. */
+  @media (hover: hover) {
+    .nf-lead__link:hover img, .nf-sec__link:hover img, .nf-card__link:hover img { transform: scale(1.03); }
+  }
   .nf-lead__title {
     font-family: var(--font-headline);
     font-size: clamp(1.8rem, 3vw, 2.75rem);
@@ -308,9 +319,11 @@ try {
     margin: 0;
     color: #141414;
   }
-  .nf-lead__link:hover .nf-lead__title,
-  .nf-sec__link:hover .nf-sec__title,
-  .nf-card__link:hover .nf-card__title { color: #A85D00; }
+  @media (hover: hover) {
+    .nf-lead__link:hover .nf-lead__title,
+    .nf-sec__link:hover .nf-sec__title,
+    .nf-card__link:hover .nf-card__title { color: #A85D00; }
+  }
   /* Lead fills its grid row (as tall as the right-hand block); the excerpt
      takes whatever height is left (flex-basis 0, so it never makes the row
      taller) and fades out at the bottom. */
@@ -339,6 +352,7 @@ try {
   .nf-sec:first-child .nf-kicker { margin-top: 12px; }
   .nf-sec:not(:first-child) .nf-kicker { margin-top: 0; }
   .nf-sec__img { aspect-ratio: 3 / 2; }
+  .nf-sec__img--extra, .nf-sec__date { display: none; }
   .nf-sec__title {
     font-family: var(--font-headline);
     font-size: 1.1rem;
@@ -366,7 +380,7 @@ try {
   .nf-brief__item:first-child { border-top: 0; padding-top: 0; }
   .nf-brief__date { flex: none; min-width: 44px; font-size: 0.75rem; font-weight: 700; color: #a3a3a3; padding-top: 2px; }
   .nf .nf-brief__title { color: #fff; font-weight: 600; }
-  .nf .nf-brief__title:hover { color: var(--brand-primary); }
+  @media (hover: hover) { .nf .nf-brief__title:hover { color: var(--brand-primary); } }
   .nf .nf-brief__all {
     display: inline-block; margin-top: var(--space-2);
     font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
@@ -398,7 +412,7 @@ try {
     padding: var(--space-2) var(--space-3); color: #141414;
     transition: background var(--transition-fast);
   }
-  .nf .nf-id:hover { background: #FFF5E6; }
+  @media (hover: hover) { .nf .nf-id:hover { background: #FFF5E6; } }
   .nf-id__h {
     flex: none; font-family: var(--font-headline); font-size: 0.95rem; font-weight: 900;
     letter-spacing: 1.5px; text-transform: uppercase;
@@ -448,6 +462,46 @@ try {
     .nf-right__cols { grid-template-columns: minmax(0, 1fr); }
     .nf-lead__excerpt { column-count: 1; }
     .nf-stack { border-top: 1px solid #E5E5E5; padding-top: var(--space-3); }
+
+    /* A. Lead: no opening-paragraph excerpt (it repeats the summary), summary
+       max 3 lines, "Read the full story" right under the date. */
+    .nf-lead__title { font-size: 1.65rem; }
+    .nf-lead__excerpt { display: none; }
+    .nf-lead__sub {
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      font-size: 1rem; line-height: 1.5;
+    }
+
+    /* B1. Three stories in one style: small photo left, category + headline +
+       date right, no summaries. */
+    .nf-sec__link { display: flex; gap: 12px; align-items: flex-start; }
+    .nf-sec__img, .nf-sec__img--extra { display: block; flex: none; width: 104px; aspect-ratio: 4 / 3; }
+    .nf-sec__body { min-width: 0; }
+    .nf-sec .nf-kicker, .nf-sec:first-child .nf-kicker { margin-top: 0; font-size: 0.7rem; }
+    .nf-sec__title { font-size: 0.95rem; }
+    .nf-sec__date { display: block; margin-top: 6px; }
+    .nf-sec__sub { display: none; }
+
+    /* D. Short race list + Tunnista box: the full sections follow further down. */
+    .nf-races, .nf .nf-id { display: none; }
+
+    /* E. In Brief: 3 newest items. */
+    .nf-brief__item:nth-child(n+4) { display: none; }
+
+    /* Aikakone / Time Machine: same compact rows as the story list above
+       (small photo left; category, headline, date right). */
+    .nf-cards { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .nf-card { padding: 14px 0; border-top: 1px solid #E5E5E5; }
+    .nf-card:first-child { border-top: 0; padding-top: 0; }
+    .nf-card__link { display: flex; gap: 12px; align-items: flex-start; }
+    .nf-card__img { flex: none; width: 104px; aspect-ratio: 4 / 3; }
+    .nf-card__body { min-width: 0; }
+    .nf-chip {
+      display: block; margin: 0 0 4px; padding: 0; background: none; color: #A85D00;
+      font-family: var(--font-headline); font-size: 0.7rem; letter-spacing: 1.5px;
+    }
+    .nf-card__title { font-size: 0.95rem; margin-top: 0; }
+    .nf-card .nf-meta { margin-top: 6px; }
   }
   @media (max-width: 480px) {
     .nf-cards { grid-template-columns: minmax(0, 1fr); }
